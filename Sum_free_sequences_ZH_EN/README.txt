@@ -1,5 +1,6 @@
 无和数列的增长上界与级数判据的精确适用范围
 Growth bounds for sum-free sequences and a sharp series criterion
+鲁益凡（Yifan Lu）  ·  ChatGPT
 2026-12-26
 
 阅读说明
@@ -14,7 +15,7 @@ source 文件夹内有两个独立的 UTF-8 源文件，各自包含正文和完
 第 11 节集中讨论 n⁷、带常数的幂次上界以及固定层和变层迭代对数。
 第 12 节讨论按大 O 比较时最小增长量级是否存在。
 本文约定每个下标在同一个和中至多出现一次，具体定义见式 (1.1)。
-本文为未署名研究稿，未经独立同行评审。
+本研究稿未经独立同行评审。
 
 Reader’s guide
 
@@ -30,7 +31,7 @@ the counterexample at the big-O endpoint. Section 11 treats the bound n⁷,
 polynomial growth with a constant, and iterated logarithms of fixed and
 variable depth. Section 12 addresses the existence of a least growth order.
 Each index may occur at most once in a sum, as specified in (1.1).
-This unsigned research manuscript has not undergone independent peer review.
+This research manuscript has not undergone independent peer review.
 
 章节起始页 / Section starting pages
 
@@ -67,7 +68,9 @@ etoolbox, hyperref
 
 字体 / Fonts
 Latin Modern Roman, Latin Modern Roman Caps
-Noto Serif CJK SC (中文另需常规体和粗体 / regular and bold for Chinese)
+Noto Serif CJK SC（两版均需常规体，中文版另需粗体）
+Both editions use the regular weight of Noto Serif CJK SC for the Chinese name.
+The Chinese edition also uses its bold weight.
 
 中文 / Chinese
 xelatex -interaction=nonstopmode -halt-on-error Growth_ZH.tex
