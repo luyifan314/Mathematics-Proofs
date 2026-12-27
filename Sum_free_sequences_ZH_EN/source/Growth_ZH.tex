@@ -1,0 +1,946 @@
+% UTF-8. Compile twice with XeLaTeX. All references and proofs are in this file.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[left=1.12in,right=1.12in,top=1.04in,bottom=1.12in,headheight=14pt,headsep=14pt,footskip=29pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,mathtools,fancyhdr,etoolbox}
+\usepackage[unicode,hidelinks,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1]{hyperref}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont[ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
+\newfontfamily\romantext{Latin Modern Roman}
+\newcommand{\lat}[1]{{\romantext #1}}
+\newcommand{\stitle}[1]{\textbf{#1}}
+\newcommand{\manutitle}{无和数列的增长上界与级数判据}
+\newcommand{\displaytitle}{无和数列的增长上界与级数判据的精确适用范围}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\linespread{1.18}
+\newcommand{\authorline}{鲁益凡（\lat{Yifan Lu}）\quad \lat{ChatGPT}}
+\hypersetup{pdfauthor={鲁益凡（Yifan Lu）、ChatGPT},pdftitle={无和数列的增长上界与级数判据的精确适用范围},pdfsubject={加法数论},pdflang={zh-CN}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE,CO]{\small\manutitle}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.4ex plus -1ex minus -.3ex}{1.55ex plus .25ex}{\normalfont\normalsize\centering\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.2ex plus -.35ex minus -.2ex}{-0.55em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\newtheoremstyle{claimStyle}{.78\baselineskip}{.59\baselineskip}{\normalfont}{}{\bfseries}{.}{.42em}{}
+\newtheoremstyle{uprightStyle}{.72\baselineskip}{.53\baselineskip}{}{}{\bfseries}{.}{.42em}{}
+\theoremstyle{claimStyle}
+\newtheorem{mainthm}{定理}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{prop}[theorem]{命题}
+\newtheorem{cor}[theorem]{推论}
+\theoremstyle{uprightStyle}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{definition}[theorem]{定义}
+\renewcommand\proofname{证明}
+\patchcmd{\proof}{\itshape}{\bfseries}{}{}
+\renewcommand\refname{{\normalfont\bfseries 参考文献}}
+\numberwithin{equation}{section}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\adm}{\mathcal{A}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm{e}}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\Sec}[1]{第~\ref{#1}~节}
+\newcommand{\Th}[1]{定理~\ref{#1}}
+\newcommand{\Lm}[1]{引理~\ref{#1}}
+\newcommand{\Prp}[1]{命题~\ref{#1}}
+\newcommand{\Cor}[1]{推论~\ref{#1}}
+\newcommand{\Step}[1]{\par\medskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\beginsection}[2]{\section{#1}\label{#2}}
+\begin{document}
+\thispagestyle{firstpage}
+\vspace*{-42bp}
+\begin{center}
+{\large\bfseries\displaytitle\par}
+\vspace{.4em}
+{\normalsize\authorline\par}
+\vspace{.14em}
+{\small 2026 年 12 月 26 日\par}
+\end{center}
+\vspace{.12em}
+\begin{list}{}{\setlength\leftmargin{3.35em}\setlength\rightmargin{\leftmargin}\setlength\topsep{0pt}}
+\item\relax\small\stitle{摘要.}\enspace
+若严格递增的正整数列中没有一项等于至少两个不同的较早项之和，则称之为无和数列。设 \(F\ge1\) 非递减且 \(F(t)=o(t^{\sqrt2-1})\)。本文证明，存在满足 \(a_n=O(n^2F(n))\) 的无和数列，当且仅当 \(\sum_n 1/(nF(n))\) 收敛。在临界幂次上，我们构造一个连续非递减函数 \(F(t)\le t^{\sqrt2-1}\)，使级数发散而增长上界仍可实现。对每个级数发散的反例，\(a_n/n^{1+\sqrt2}\) 的下极限为零，上极限有绝对正常数下界。我们用有限傅里叶分析直接证明必要性论证中所需的完备性命题，并确定任意固定层迭代对数的临界指数。
+\end{list}
+
+\beginsection{引言}{intro}
+
+如果一个无穷正整数列的各项互异，且每一项都不能写成至少两个其他项之和，每个下标至多使用一次，那么它可以增长得多慢？由正性，参与表示的每个加数都小于被表示的项。因而可以研究严格递增数列 \(A=(a_n)_{n\ge1}\)，要求
+\begin{equation}\label{avoid}
+ a_n\ne a_{i_1}+\cdots+a_{i_r}
+ \qquad(2\le r,\quad 1\le i_1<\cdots<i_r<n).
+\end{equation}
+本文所说的无和性一律指 \eqref{avoid}，对加数个数没有预先给定的上限。如果原数列尚未排序，且 \(a_n\le U(n)\)，其中 \(U\) 非递减，那么原来的前 \(n\) 项是 \(n\) 个不超过 \(U(n)\) 的不同整数。于是重新排序后的第 \(n\) 项也不超过 \(U(n)\)，增长上界得以保留。
+
+对非递减函数 \(F\colon[1,\infty)\to[1,\infty)\)，记 \(\adm(F)\) 为如下命题。存在满足 \eqref{avoid} 的数列和常数 \(C>0\)，使得对所有 \(n\ge1\) 都有 \(a_n\le C n^2F(n)\)。其中 \(C\) 可以依赖 \(F\)。记
+\begin{equation}\label{constants}
+ J(F)=\sum_{n=1}^{\infty}\frac1{nF(n)},\qquad
+ \lambda=\sqrt2,\qquad p=1+\lambda,\qquad s=\lambda-1.
+\end{equation}
+
+\begin{mainthm}[级数判据]\label{ta}
+若 \(F(t)=o(t^s)\)，则 \(\adm(F)\) 成立当且仅当 \(J(F)<\infty\)。更精确地，对任意非递减函数 \(F\ge1\)，无须另设增长限制，下列结论成立。
+\begin{enumerate}
+\item[(i)]
+若 \(J(F)<\infty\)，则可以取 \(C=48J(F)\)。还可以另行构造一条无和数列，使充分大的 \(n\) 满足 \(a_n\le n^2F(n)\)，且 \(n^2F(n)-a_n=o(nF(n))\)。
+\item[(ii)]
+若 \(J(F)=\infty\)，则每条满足 \(a_n=O(n^2F(n))\) 的无和数列都满足
+\begin{equation}\label{peak}
+ \liminf_{n\to\infty}\frac{a_n}{n^p}=0,\qquad
+ \limsup_{n\to\infty}\frac{a_n}{n^p}\ge\frac{1}{8\cdot6^p}.
+\end{equation}
+\end{enumerate}
+\end{mainthm}
+
+由于 \(p=2+s\)，定理开头的等价关系由 (i) 和 (ii) 推出。事实上，若 \(a_n=O(n^2F(n))\) 且 \(F(n)=o(n^s)\)，则 \(a_n/n^p\to0\)，这与 \eqref{peak} 中的上极限估计矛盾。式 \eqref{peak} 右边给出一个可用的绝对常数，本文不主张它是最佳常数。
+
+\begin{mainthm}[临界反例]\label{tb}
+存在定义在 \([1,\infty)\) 上的连续非递减函数 \(F\)，满足
+\begin{equation}\label{counter}
+ 1\le F(t)\le t^s,\qquad
+ \limsup_{t\to\infty}\frac{F(t)}{t^s}=1,\qquad J(F)=\infty,
+\end{equation}
+同时 \(\adm(F)\) 成立。特别地，\eqref{peak} 中的上极限可以是有限正数。
+\end{mainthm}
+
+\begin{mainthm}[判据的精确适用范围]\label{tc}
+固定 \(\delta>0\)。要求等价关系 \(\adm(F)\Longleftrightarrow J(F)<\infty\) 对满足指定增长条件的每个非递减函数 \(F\ge1\) 成立，则 \(\delta\) 的精确取值范围为
+\begin{equation}\label{range}
+ \begin{array}{lll}
+   F(t)=o(t^\delta) &\qquad&0<\delta\le\sqrt2-1,\\[2pt]
+   F(t)=O(t^\delta) &&0<\delta<\sqrt2-1 .
+ \end{array}
+\end{equation}
+\end{mainthm}
+
+\begin{proof}[由定理 A 和定理 B 推出定理 C]
+若 \(\delta<s\)，则 \(F(t)\le Ct^\delta\) 蕴含 \(F(t)/t^s\le Ct^{\delta-s}\to0\)。当 \(\delta=s\) 时，\Th{ta} 给出小 \(o\) 的结论，\Th{tb} 排除大 \(O\) 的结论。若 \(\delta>s\)，则 \Th{tb} 的反例满足 \(0\le F(t)/t^\delta\le t^{s-\delta}\to0\)，从而同时属于这两类函数。这就证明了 \eqref{range} 的两行结论。
+\end{proof}
+
+这里对函数的全称量词不可省略。例如，纯幂 \(F(t)=t^s\) 本身给出收敛级数 \(\sum n^{-1-s}\)。\Th{tb} 中的函数反复达到这个幂次，并在一系列足够长的区间内保持常值，由此使级数发散。
+
+\subsection{相关工作.}
+\lat{Deshouillers}、\lat{Erdős} 和 \lat{Melfi} \cite{DEM} 构造了具有多项式增长且 \(a_{n+1}/a_n\to1\) 的无和数列。记 \(A(x)=\#\{n:a_n\le x\}\)。\lat{Łuczak} 和 \lat{Schoen} \cite[定理~3 与第~3 节]{LS} 证明每个无和集在任意大的某些 \(x\) 上满足 \(A(x)\ll\sqrt{x\log x}\)，并构造了对所有充分大的 \(x\) 满足 \(A(x)\gg_\varepsilon\sqrt{x}/(\log x)^{1/2+\varepsilon}\) 的例子。\Sec{selection} 采用他们指定小数部分的思路。为了在临界反例的不同有限阶段改换旋转参数，我们先给出适用于单个区间的选数引理。
+
+\lat{Korsky} \cite[定理~1.1]{K} 对非递减慢变函数 \(F\) 研究了相邻间距 \(a_{n+1}-a_n=O(nF(n))\) 的问题。把间距上界相加可得 \(a_n=O(n^2F(n))\)。仅用项的上界直接估计差时，只能先写出 \(a_{n+1}-a_n\le a_{n+1}\)。本文不假定每个相邻间距都有指定的上界。我们使用 \lat{Erdős} 的平移计数法 \cite{E} 以及文献 \cite[引理~3.2]{K} 的同余论证，并把例外项的计数限制在一个明确给定的有限前缀内。\Sec{extension} 的扩充方法还受到了文献 \cite[第~4.2 节]{K} 中另一种同余构造的启发。
+
+\lat{Bergelson} 和 \lat{Simmons} 的完备性定理 \cite[主定理~2.1]{BS} 把旋转条件与同余条件转化为对所有充分大整数的表示。\Sec{fourier} 直接证明本文所用的变体。多留一组间隔有界的子集和后，可以只使用有限傅里叶和完成论证。
+
+\subsection{证明结构与记号.}
+\Sec{selection} 证明 \Th{ta} 的构造部分。第~\ref{prefix} 至~\ref{necessity} 节给出必要性与定量估计。第~\ref{extension} 至~\ref{finish} 节证明 \Th{tb}。第~\ref{logs}、\ref{least} 节讨论迭代对数以及最小增长量级为何不存在。
+
+取 \(\N=\{1,2,\ldots\}\)。未标底数的对数均为自然对数。记 \(\fr{t}=t-\fl{t}\)，\(\dist{t}=\min_{m\in\Z}|t-m|\)，并将 \(\R/\Z\) 看成周长为一的圆。对集合 \(X\subset\N\) 定义
+\[
+ \Sigma(X)=\left\{\sum_{x\in U}x:U\subset X,\ |U|<\infty\right\}.
+\]
+空和为零。对 \(U,V\subset\Z\)，记 \(U+V=\{u+v:u\in U,v\in V\}\)。将几组子集和相加时，必须保证各组所用的原始元素没有重复。记号 \(f\ll g\) 与 \(f=O(g)\) 同义，\(f=o(g)\) 表示 \(f/g\to0\)，\(f\sim g\) 表示 \(f/g\to1\)。
+
+由 \(\lambda^2=2\) 及 \eqref{constants} 直接得到
+\begin{equation}\label{ident}
+ p=2+s,\qquad ps=1,\qquad \lambda p=p+1,\qquad
+ p^2=2p+1,\qquad 0<s<1.
+\end{equation}
+函数 \(f(t)=1/(tF(t))\) 单调递减。在每个区间 \([n,n+1]\) 上有 \(f(n+1)\le\int_n^{n+1}f(t)\,dt\le f(n)\)。把这些不等式相加得到
+\begin{equation}\label{int}
+ \int_1^\infty\frac{dt}{tF(t)}\le J(F)
+ \le \frac1{F(1)}+\int_1^\infty\frac{dt}{tF(t)}.
+\end{equation}
+因此即使 \(F\) 有跳跃，积分与级数也同敛散。
+
+\beginsection{利用旋转逐项选数}{selection}
+
+\begin{lemma}[有限网格]\label{grid}
+设 \(b,q\) 为互素整数，\(q\ge1\)，且 \(|\theta-b/q|\le q^{-2}\)。对任意整数 \(u\)，点 \(\fr{(u+r)\theta}\)（\(0\le r<q\)）与一组间距为 \(1/q\) 的平移网格点逐一对应，每对点的圆周距离小于 \(1/q\)。因此
+\begin{enumerate}
+\item[(a)]
+若 \(0<w<1/4\) 且 \(q>3/w\)，则这段连续整数中有一个 \(a\) 满足 \(w<\fr{\theta a}<2w\)，
+\item[(b)]
+若 \(0<\delta<1/2\)，则这段连续整数中至多 \(2q\delta+3\) 个整数 \(a\) 满足 \(\dist{a\theta}\le\delta\)。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+把第 \(r\) 个点与 \(\fr{u\theta+rb/q}\) 配对。乘以 \(b\) 会置换模 \(q\) 的剩余类，故后一组点正是等距网格平移 \(u\theta\) 后的结果。每对点的距离至多为 \(r|\theta-b/q|\le(q-1)/q^2<1/q\)。在 (a) 中，开区间 \((w+1/q,2w-1/q)\) 的长度为 \(w-2/q>1/q\)，因而不可能落在网格的一个空隙内。取其中一个网格点，它所对应的旋转点必落在 \((w,2w)\) 内。
+
+在 (b) 中，相配的网格点到零点的距离至多为 \(\delta+1/q\)。长度为 \(l<1\) 的弧至多包含 \(ql+1\) 个网格点，因为连续 \(k\) 个网格点至少占据 \((k-1)/q\) 的弧长。代入 \(l=2\delta+2/q\) 得 \(2q\delta+3\)。若 \(l\ge1\)，这个上界已经不小于 \(q\)。
+\end{proof}
+
+\begin{lemma}[一族旋转参数]\label{rot}
+给定整数 \(Q\ge1\)，从 \((P_0,D_0)=(0,1)\)、\((P_1,D_1)=(1,Q)\) 出发，定义
+\begin{equation}\label{rec}
+ (P_{i+1},D_{i+1})=(P_i+P_{i-1},D_i+D_{i-1})\quad(i\ge1).
+\end{equation}
+取 \(j\ge3\)，令 \(\theta=P_j/D_j\)。若 \(0<w<1/4\) 且 \(Q<3/w<D_j\)，则每个区间 \((V,V+6/w]\) 都含有整数 \(a\) 满足 \(w<\fr{\theta a}<2w\)。此外，
+\[
+      \gcd(P_j,D_j)=1,\qquad \frac1{Q+1}<\theta<\frac1Q .
+\]
+对于 \(\rho=(\sqrt5-1)/2\)，上述选数结论对一切 \(0<w<1/4\) 成立。
+\end{lemma}
+\begin{proof}
+行列式 \(P_i D_{i-1}-P_{i-1}D_i\) 在 \(i=1\) 时为 \(1\)，由 \eqref{rec} 知每递推一步就改变一次符号。\(P_i,D_i\) 的任何公因子都整除这个行列式，故两者互素。相邻分数相差 \(1/(D_iD_{i+1})\)。新分数是前两个分数以其分母为权的严格加权平均值。因此以相邻分数为端点的闭区间逐次嵌套。最先两个正分数为 \(1/Q\)、\(1/(Q+1)\)，此后所有分数都严格介于二者之间。对 \(1\le i<j\)，
+\[
+       |\theta-P_i/D_i|\le 1/(D_iD_{i+1})\le D_i^{-2}.
+\]
+在 \(i=j\) 时，逼近误差为零，上界仍成立。因 \(D_i\) 非递减且对 \(i\ge1\) 有 \(D_{i+1}\le2D_i\)，第一个超过 \(3/w\) 的 \(D_i\) 至多为 \(6/w\)。以 \(V\) 为左端点、长度至少为整数 \(D_i\) 的左开右闭区间，包含从 \(\fl{V}+1\) 开始的连续 \(D_i\) 个整数。应用 \Lm{grid}(a) 即可。
+
+当 \(Q=1\) 时，由 \(D_{i+2}\ge2D_i\) 知分母趋于无穷。嵌套闭区间的长度趋于零，确定唯一极限 \(x\)。这时归纳可得 \(P_i=D_{i-1}\)（\(i\ge1\)），故 \(P_{i+1}/D_{i+1}=1/(1+P_i/D_i)\)。方程 \(x=1/(1+x)\) 的正根为 \(\rho\)。极限对每个 \(i\) 仍满足上述逼近误差界，故选取 \(D_i\) 时不再有末项分母的限制。
+\end{proof}
+
+\begin{lemma}[和的小数部分]\label{carry}
+设 \((z_i)\) 为有限或无限严格递增正整数列，记 \(f_i=\fr{\theta z_i}\)。若 \(\sum_i f_i<1\)，则
+\[
+ \fr{\theta\sum_{i\in I}z_i}=\sum_{i\in I} f_i
+ \qquad(I\text{ 为任意有限下标集}).
+\]
+特别地，若 \(f_n<2w\) 且每个 \(i<n\) 都满足 \(f_i>w>0\)，则 \(z_n\) 不能表示成至少两个不同的较早项之和。
+\end{lemma}
+\begin{proof}
+对 \(i\in I\) 把等式 \(\theta z_i=\fl{\theta z_i}+f_i\) 相加。整数部分的和为整数，小数部分的和在 \([0,1)\) 中。若 \(I\subset\{1,\ldots,n-1\}\) 且含至少两个下标，后一和就大于 \(2w\)，不可能等于 \(f_n\)。
+\end{proof}
+
+\begin{prop}[全局常数]\label{uniform}
+若 \(S=J(F)<\infty\)，则存在无和数列对每个 \(n\) 都满足 \(a_n\le48S n^2F(n)\)。
+\end{prop}
+\begin{proof}
+令 \(U_0=0\)、\(U_n=48S n^2F(n)\)、\(w_n=1/(8S nF(n))\)。权重非递增且和为 \(1/8\)，特别地 \(0<w_n<1/4\)。当 \(n\ge2\) 时使用 \(F(n-1)\le F(n)\)，在 \(n=1\) 时直接代入，得到
+\[
+ U_n-U_{n-1}\ge 48S(2n-1)F(n)\ge48S n F(n)=6/w_n.
+\]
+由 \Lm{rot}，可取 \(a_n\in(U_{n-1},U_n]\) 使 \(w_n<\fr{\rho a_n}<2w_n\)。区间有序且互不相交，数列严格递增。小数部分总和小于 \(2\sum w_n=1/4\)。当 \(i<n\) 时，\(\fr{\rho a_i}>w_i\ge w_n\)。对每个目标下标 \(n\) 使用 \Lm{carry} 即得结论。
+\end{proof}
+
+\begin{lemma}[缩小收敛因子]\label{shrink}
+若 \(J(F)<\infty\)，则存在非递减函数 \(G\ge1\) 使 \(J(G)<\infty\) 且 \(G(t)=o(F(t))\)。
+\end{lemma}
+\begin{proof}
+定义
+\[
+ R_j=\sum_{k=j}^\infty\frac1{kF(k)},\qquad
+ G(t)=\max\left(1,\max_{1\le j\le t} F(j)\sqrt{R_j}\right)
+ \quad(j\in\N).
+\]
+前缀最大值非递减。若 \(F\) 有界，则相应级数有发散的调和级数下界，故由单调性知 \(F(t)\to\infty\)。固定 \(\varepsilon>0\)，取 \(j_0\) 使 \(j\ge j_0\) 时 \(\sqrt{R_j}<\varepsilon\)。下标小于 \(j_0\) 的各项与 \(1\) 都由常数 \(B\) 控制。对 \(j_0\le j\le t\)，各项至多为 \(\varepsilon F(t)\)。于是 \(G(t)/F(t)\le\max(B/F(t),\varepsilon)\)，令 \(t\to\infty\) 后再令 \(\varepsilon\downarrow0\) 即得所需极限。最后，
+\begin{align*}
+ \frac{1}{nG(n)}
+ &\le\frac{R_n-R_{n+1}}{\sqrt{R_n}}\\
+ &= (\sqrt{R_n}-\sqrt{R_{n+1}})
+       \left(1+\sqrt{R_{n+1}/R_n}\right)
+ \le2(\sqrt{R_n}-\sqrt{R_{n+1}}).
+\end{align*}
+从 \(1\) 加至 \(m\) 后，中间项两两抵消，部分和至多为 \(2(\sqrt{R_1}-\sqrt{R_{m+1}})\le2\sqrt{R_1}\)，故级数收敛。
+\end{proof}
+
+\begin{proof}[定理 A(i) 的其余部分]
+对 \Lm{shrink} 所给的 \(G\)，级数收敛同样蕴含 \(G(n)\to\infty\)。选 \(N\ge3\)，使 \(\sum_{n\ge N}1/(nG(n))<1/8\)，并使 \(n\ge N\) 时同时有 \(G(n)\ge8\)、\(F(n)\ge100\)、\(6G(n)\le F(n)\)。由刚才证明的极限，可取这四个条件所需下标的最大值。记 \(M_n=n^2F(n)\)。应用 \Lm{rot}，在下列限制下选取 \(w_n<\fr{\rho a_n}<2w_n\) 的整数 \(a_n\)，
+\[
+\begin{array}{lll}
+ n<N & w_n=1/(8N) & a_n\in(48N(n-1),48Nn],\\
+ n\ge N & w_n=1/(nG(n)) & a_n\in(M_n-6nG(n),M_n].
+\end{array}
+\]
+两类区间的长度都等于 \(6/w_n\)。在两段交界处，\(n=N\) 的区间左端点至少为 \(N(N-1)F(N)>48N(N-1)\)。在此之后，\(M_n-M_{n-1}\ge nF(n)\ge6nG(n)\)，故选出的整数严格递增。交界处有 \(w_N\le1/(8N)\)，所以权重一直非递增，权重总和小于 \(1/8+1/8\)。由 \Lm{carry} 得 \eqref{avoid}。当 \(n\ge N\) 时，选数区间给出
+\[
+             0\le M_n-a_n <6nG(n)=o(nF(n)).\qedhere
+\]
+\end{proof}
+
+\beginsection{有限前缀给出的约束}{prefix}
+
+为了得到定量结论，本节直接使用一个固定的系数。设 \(X=(x_j)_{j\ge1}\) 是严格递增的无和数列，且
+\begin{equation}\label{cap}
+      x_j\le \kappa j^p\quad(j\ge j_0),\qquad \kappa=1/8 .
+\end{equation}
+取子集和时，我们把数列与其值集等同。任一子列仍有无和性。若把各项除以同一个正公因子，无和性也保持不变，因为一旦出现禁用等式，乘回公因子就得到原数列中的禁用等式。
+
+\begin{lemma}[平移计数]\label{count}
+对有限或无限严格递增无和数列，记 \(S_0=0\)，\(S_j=x_1+\cdots+x_j\)。若 \(0\le r<n\) 且前 \(n\) 项存在，则
+\begin{equation}\label{trans}
+                  (r+1)(n-r)\le x_n+S_r .
+\end{equation}
+\end{lemma}
+\begin{proof}
+对 \(0\le i\le r\) 作平移集合 \(S_i+\{x_{r+1},\ldots,x_n\}\)。若其中两组相交，就有 \(i<j\le r\) 以及 \(k,l>r\) 使 \(S_i+x_k=S_j+x_l\)。移项得到 \(x_k=x_l+x_{i+1}+\cdots+x_j\)。由于附加的和为正，有 \(x_k>x_l\)，故 \(k>l\)。右边的下标两两不同且全都小于 \(k\)，矛盾。每一组在 \([1,x_n+S_r]\) 中占据 \(n-r\) 个整数位置。对互不相交的各组计数即得 \eqref{trans}。
+\end{proof}
+
+\begin{lemma}[子集和的间隔有界]\label{synd}
+在 \eqref{cap} 下，对所有充分大的 \(n\) 都有 \(x_n\le S_{n-1}\)。因此把 \(\Sigma(X)\) 按大小排列后，相邻两数之差有统一上界。
+\end{lemma}
+\begin{proof}
+取 \(r=\fl{n^s}\)。因 \(0<s<1\)，有 \(r\to\infty\)、\(r/n\to0\) 和 \(r/n^s\to1\)。由 \(sp=1\)，充分大时 \(x_r\le\kappa r^p\le\kappa n\)。把 \(S_r\le r x_r\) 代入 \eqref{trans}，再用 \(1+s=\lambda\)，可得
+\[
+ \frac{x_n}{n^\lambda}\ge
+ \frac{r+1}{n^s}\left(1-\frac rn\right)-\kappa\frac{r}{n^s}
+ \ \longrightarrow\ 1-\kappa
+ \quad\text{（右边的极限）}.
+\]
+对任意 \(0<\varepsilon<1-\kappa\)，所有充分大的 \(j\) 均满足 \(x_j\ge(1-\kappa-\varepsilon)j^\lambda\)。由递增函数 \(t^\lambda\) 的积分比较，
+\[
+ \frac{(n-1)^{1+\lambda}}{1+\lambda}
+ \le \sum_{j=1}^{n-1}j^\lambda
+ \le \frac{n^{1+\lambda}-1}{1+\lambda}
+\]
+其中左、右两式分别通过在 \([j-1,j]\)、\([j,j+1]\) 上积分并相加得到。略去有限个初始项，除以 \(n^p\)，先令 \(n\to\infty\)，再令 \(\varepsilon\downarrow0\)，得到
+\[
+ \liminf_{n\to\infty}\frac{S_{n-1}}{n^p}\ge
+          \frac{1-\kappa}{p}=\frac7{8p}>\kappa .
+\]
+比较 \eqref{cap} 即得第一条结论。再令 \(U\) 为前 \(n-1\) 项的子集和集，其两端为 \(0,S_{n-1}\)。加入 \(x_n\) 后变为 \(U\cup(x_n+U)\)。若 \(x_n\le S_{n-1}\)，两组点张成的区间相交。并集中相邻两点形成的空隙包含在其中至少一个区间内，因为若严格跨越区间端点，则这个端点就是空隙内部的并集元素。在任一区间内，该空隙内部没有相应一组的点，所以长度不超过原最大间隔。归纳可知，充分长的有限前缀所给的最大间隔都有同一上界。无限并集中的任意相邻两点已经同时出现在某个有限前缀中，在该前缀中也必相邻。
+\end{proof}
+
+\begin{lemma}[各模数所需的有限前缀]\label{prefixlemma}
+在 \eqref{cap} 下，对每个充分大的整数 \(d\)，令 \(m=\fl{d^\lambda}\)。则前 \(m+d\) 项中不能被 \(d\) 整除的项超过 \(d\) 个。
+\end{lemma}
+\begin{proof}
+反设存在无界的一列 \(d\) 使结论失效。对于每个这样的 \(d\)，该前缀内至少有 \(m\) 个倍数。取最先出现的 \(m\) 个倍数，除以 \(d\) 后记为 \(u_1<\cdots<u_m\)。被跳过的项至多有 \(d\) 个，故 \(1\le i\le m\) 时 \(u_i\le x_{i+d}/d\)。由于 \(m/d\to\infty\)，可在这段有限无和数列上以 \(r=d,n=m\) 使用 \Lm{count}。由 \eqref{cap}，
+\begin{align}
+ (d+1)(m-d)&\le u_m+\sum_{i=1}^d u_i
+ \le u_m+d u_d\notag\\
+ &\le \kappa\left(\frac{(m+d)^p}{d}+(2d)^p\right).
+ \label{modine}
+\end{align}
+两边同除以 \(d^p\)。左边成为 \((1+1/d)(m/d^\lambda-d^{1-\lambda})\to1\)。又因 \(\lambda p=p+1\)，有 \((m+d)^p/d^{p+1}=(m/d^\lambda+d^{1-\lambda})^p\to1\)。故右边趋于 \((1+2^p)/8<1\)，其中使用了 \(p<5/2\) 和 \(2^{5/2}<7\)。矛盾。
+\end{proof}
+
+\begin{remark}
+这个引理指明了例外项出现的位置。只知道整条数列中例外项的总数，无法控制这些项的大小。下一节正要使用对其大小的控制。
+\end{remark}
+
+\beginsection{无理旋转与发散级数}{rotation}
+
+\begin{lemma}[逼近分母的位置]\label{loc}
+假设 \(X\) 满足 \Sec{prefix} 的条件。若无理数 \(\theta\) 满足
+\begin{equation}\label{finitedist}
+                        \sum_{j\ge1}\dist{x_j\theta}<\infty ,
+\end{equation}
+则对于每个充分大的整数 \(T\)，都存在既约分数 \(b/q\)，使
+\begin{equation}\label{window}
+                 T<q\le T^4,\qquad
+                 |\theta-b/q|\le\frac1{qT^4}\le\frac1{q^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+把 \([0,1)\) 分成 \(T^4\) 个等长的半开区间。\(T^4+1\) 个小数部分 \(\fr{j\theta}\)（\(0\le j\le T^4\)）中，至少两个落在同一区间。作差得到 \(1\le q_0\le T^4\) 及整数 \(b_0\)，使 \(|q_0\theta-b_0|\le T^{-4}\)。约分得 \(b/q=b_0/q_0\)，且
+\[
+ |\theta-b/q|\le 1/(q_0T^4)\le1/(qT^4).
+\]
+当 \(T\to\infty\) 时，这样选得的分母必趋于无穷。事实上，对任意固定 \(B\)，由无理性知 \(\dist{u\theta}\) 在 \(1\le u\le B\) 中的最小值为正，而 \(\dist{q\theta}\le T^{-4}\)。
+
+若对任意大的某些 \(T\) 有 \(q\le T\)，取 \(m=\fl{q^\lambda}\)。\Lm{prefixlemma} 中前缀的最后一项满足
+\[
+ x_{m+q}\le\kappa(2q^\lambda)^p
+ =\kappa 2^p q^{2+\lambda}\le\kappa 2^p T^{2+\lambda}<T^4/2
+\]
+对所有充分大的上述 \(T\) 成立，因为 \(2+\lambda<4\)。前 \(m+q\) 项中有超过 \(q\) 个下标 \(i\) 满足 \(q\nmid x_i\)，对每个这样的下标，由互素性得 \(\dist{x_i b/q}\ge1/q\)。一个数到整数集的距离的变化量至多为该数本身的变化量。因此
+\[
+ \dist{x_i\theta}\ge\dist{x_i b/q}-x_i|\theta-b/q|
+                   \ge 1/q-\frac{x_i}{qT^4}\ge1/(2q).
+\]
+由 \eqref{finitedist} 取 \(J\) 使 \(\sum_{i>J}\dist{x_i\theta}<1/4\)。在 \(q>2J\) 时，删去前 \(J\) 个下标后，剩下的贡献仍大于 \((q-J)/(2q)>1/4\)，矛盾。故 \(q>T\)。由 \(q\le T^4\) 即得 \eqref{window} 的最后一个不等式。
+\end{proof}
+
+\begin{prop}[无理旋转距离和的发散性]\label{div}
+设 \(X\) 满足 \Sec{prefix} 的条件。另设 \(G\ge1\) 非递减，\(G(t)=O(t^s)\)，\(J(G)=\infty\)，且 \(x_n\le K n^2G(n)\)，其中 \(K\ge1\)。则
+\begin{equation}\label{rotd}
+       \sum_{n=1}^\infty \dist{x_n\theta}=\infty
+       \qquad(\theta\in\R\setminus\mathbb Q).
+\end{equation}
+\end{prop}
+\begin{proof}
+假设 \eqref{finitedist} 成立，选取满足 \eqref{window} 的 \(b/q\)。对 \(Z\ge q\)，可用 \(\cl{Z/q}\le2Z/q\) 段连续 \(q\) 个整数覆盖从 \(1\) 到 \(\fl Z\) 的整数，末段允许超过 \(Z\)。由 \Lm{grid}(b)，对 \(0<\delta<1/2\)，
+\begin{equation}\label{gridbound}
+ \#\{1\le a\le Z:a\in\N,\ \dist{a\theta}\le\delta\}
+       \le (2Z/q)(2q\delta+3)=4Z\delta+6Z/q .
+\end{equation}
+
+\Step{第一步. 一个下标区间.}
+在 \([q^{1/2},q^{2/3}]\) 内选取二的整数次幂 \(N\)，令
+\[
+                Z=4KN^2G(2N),\qquad \delta=\frac{N}{16Z}.
+\]
+于是 \(Z\ge q\)，\(0<\delta<1/2\)，且 \(N<n\le2N\) 对应的 \(N\) 个互异整数 \(x_n\) 都在 \([1,Z]\) 中。\eqref{gridbound} 右边第一项为 \(N/4\)。对另一项，利用 \(N\le q^{2/3}\) 及单调性，得到
+\[
+ \frac{6Z}{qN}=\frac{24KNG(2N)}q
+ \le24K q^{-1/3}G(2q^{2/3})
+ =O(q^{2\lambda/3-1})\longrightarrow0.
+\]
+这里 \(-1/3+2s/3=2\lambda/3-1<0\)，因为 \(2\sqrt2<3\)。这个估计对所选范围内的 \(N\) 一致。因此 \(T\) 充分大时，每个区间都有 \(6Z/q\le N/4\)。至少 \(N/2\) 个下标满足 \(\dist{x_n\theta}>\delta\)。又因 \(T\ge8\) 时 \(2N\le2T^{8/3}\le T^3\)，故
+\begin{equation}\label{oneblock}
+ \sum_{N<n\le2N}\dist{x_n\theta}
+ \ge\frac{N\delta}{2}
+ =\frac{1}{128K G(2N)}
+ \ge\frac{1}{128K G(T^3)} .
+\end{equation}
+
+\Step{第二步. 固定分母，累加各段.}
+整数指数 \(\log_2 N\) 遍历一个长度为 \((\log_2q)/6\) 的区间内的所有整数。当 \(T\) 充分大时，其个数至少为 \((\log_2q)/6-1\ge(\log T)/(12\log2)\)。各半开区间 \((N,2N]\) 互不相交，且包含于 \((\sqrt T,T^3]\)。把 \eqref{oneblock} 相加，得到
+\begin{equation}\label{onescale}
+ \sum_{\sqrt T<n\le T^3}\dist{x_n\theta}\ge
+          \frac{\log T}{1536K(\log2)G(T^3)} .
+\end{equation}
+
+\Step{第三步. 选取互不相交的下标范围.}
+令 \(T_j=2^{8^j}\)，则 \(T_{j+1}=T_j^8\)。在 \eqref{onescale} 中，下一段左端点为 \(T_j^4>T_j^3\)，没有任何一项被重复计算。对积分则使用首尾相接的区间 \([T_j^3,T_{j+1}^3]\)。由单调性，
+\[
+ \int_{T_j^3}^{T_{j+1}^3}\frac{dt}{tG(t)}
+ \le\frac{\log(T_j^{24})-\log(T_j^3)}{G(T_j^3)}
+ =\frac{21\log T_j}{G(T_j^3)}.
+\]
+由 \eqref{int} 和 \(J(G)=\infty\)，左边的积分对 \(j\) 求和发散。因此 \eqref{onescale} 的下界对 \(j\) 求和也发散。这与 \eqref{finitedist} 矛盾。
+\end{proof}
+
+\beginsection{子集和的同余条件}{residues}
+
+对 \(d\ge1\)，令 \(e_X(d)=\#\{x\in X:d\nmid x\}\)，允许取值 \(+\infty\)。下面的引理把有限群中的论证与数列大小的估计分开。
+\begin{lemma}[缺少的剩余类]\label{missing}
+若 \(\Sigma(X)\) 模 \(k\) 缺少某个剩余类，则存在 \(k\) 的约数 \(d>1\)，使 \(\Sigma(X)\) 模 \(d\) 仍缺少某个剩余类，且 \(e_X(d)\le d-2\)。
+\end{lemma}
+\begin{proof}
+在 \(k\) 的约数中取仍然缺少某个剩余类的最小模数 \(d\)。因 \(0\in\Sigma(X)\)，有 \(d>1\)。记 \(S\) 为 \(\Sigma(X)\) 在 \(\Z/d\Z\) 中的像。若存在 \(0<t<d\) 使 \(S+t=S\)，重复平移可知 \(S\) 在 \(t\) 生成的子群下保持不变。令 \(h=\gcd(d,t)\)。一方面，\(t\) 的每个倍数都是 \(h\) 的倍数。另一方面，由裴蜀等式，模 \(d\) 时 \(h\) 是 \(t\) 的某个倍数。所以该子群恰由 \(h\) 的所有倍数组成。只要一个模 \(h\) 的剩余类在 \(S\) 中出现，与它对应的所有模 \(d\) 的剩余类就都在 \(S\) 中。因 \(S\) 是真子集，必有某个模 \(h\) 的剩余类缺失。这与 \(h<d\) 且 \(h\mid k\) 矛盾。
+
+枚举 \(X\) 的元素，从余数集合 \(\{0\}\) 出发。加入 \(x\) 后，当前集合 \(V\) 变为 \(V\cup(V+x)\)。若大小没有增加，由平移保持元素个数可知 \(V+x=V\)。此时以后每一步都保持这种平移不变性，因为平移不变的集合的各个平移的并仍保持同样的不变性。最终的并集 \(S\) 也会保持不变。第一段已经排除了 \(d\nmid x\) 时的这种可能性。因此每个这样的 \(x\) 都让余数个数至少增加一。余数个数由一开始，最多达到 \(d-1\)，故这类项至多有 \(d-2\) 个。
+\end{proof}
+
+\begin{prop}[归一化与分组]\label{parts}
+设 \(A\) 是满足 \(\limsup a_n/n^p<\kappa/6^p\) 的无和数列。存在正整数 \(D\)，使 \(W=\{a/D:a\in A,\ D\mid a\}\) 是一个无穷无和集，且存在不交分解
+\[
+                   W=E\sqcup B_1\sqcup B_2\sqcup B_3\sqcup B_4\sqcup R
+\]
+其中六组均为无穷集。\(E\) 的子集和对每个正整数模数都代表全部剩余类。存在固定非负整数 \(c\)，使六组各自的第 \(j\) 小元素均至多为 \(a_{6j+c}\)，且每组最终都满足 \eqref{cap}。
+\end{prop}
+\begin{proof}
+由上极限的严格不等式，\(A\) 本身满足 \eqref{cap}。\Lm{prefixlemma} 表明满足 \(e_A(d)\le d\) 的 \(d\) 只有有限个。因其中包含 \(1\)，可取最大的一个 \(D\)。集合 \(W\) 由 \(A\) 删去至多 \(D\) 项后再除以 \(D\) 得到，故仍然无穷且有无和性。若 \(\Sigma(W)\) 缺少任一模数的余数，由 \Lm{missing} 得 \(d>1\) 使 \(e_W(d)\le d-2\)。\(A\) 中不能被 \(Dd\) 整除的元素，要么不能被 \(D\) 整除，要么能被 \(D\) 整除而商不能被 \(d\) 整除。两种情况互斥，故
+\[
+       e_A(Dd)=e_A(D)+e_W(d)\le D+d-2\le Dd.
+\]
+最后一个不等式来自 \(Dd-D-d+2=(D-1)(d-1)+1\)。因 \(Dd>D\)，这与最大性矛盾。
+
+将 \(W\) 的元素按从小到大的次序轮流分给 \(Y,B_1,B_2,B_3,B_4,R\)。任一组的第 \(j\) 项至多是 \(W\) 的第 \(6j\) 项，故至多为 \(a_{6j+D}\)。对任意固定的 \(c\ge0\)，
+\begin{equation}\label{loss}
+ \limsup_{j\to\infty}\frac{a_{6j+c}}{j^p}
+ \le 6^p \limsup_{n\to\infty}\frac{a_n}{n^p}<\kappa,
+\end{equation}
+因为 \((6j+c)^p/j^p\to6^p\)。特别地，可以对 \(Y\) 使用 \Lm{prefixlemma}。对满足 \(e_Y(d)\le d\) 的有限多个模数 \(d\)，为每个剩余类选取 \(W\) 的一个有限子集，使其和代表该剩余类。由上段结论，所有这些选择都能实现。所选子集只有有限个，且每个均为有限集，故它们的并 \(U\) 有限。
+
+把 \(U\) 移入 \(Y\)，记所得集合为 \(E=Y\cup U\)，并从其余五组删去 \(U\)。各组仍为无穷集。删去至多 \(|U|\) 项后，新第 \(j\) 项至多是原第 \(j+|U|\) 项，故六组可以统一取 \(c=D+6|U|\)。由 \eqref{loss} 得 \eqref{cap}。若 \(\Sigma(E)\) 缺少余数，\Lm{missing} 给出仍缺少余数的模数 \(d>1\)，满足 \(e_Y(d)\le e_E(d)\le d-2\)。这个模数已经由 \(U\) 处理过，矛盾。
+\end{proof}
+
+\beginsection{子集和完备性的有限傅里叶证明}{fourier}
+
+记 \(\ee(t)=\exp(2\pi\mathrm{i}t)\)。对整数上有限支撑的概率分布 \(\mu\)，定义 \(\widehat\mu(t)=\sum_v\mu(v)\ee(vt)\)。这个函数连续、以一为周期，且由三角不等式其绝对值至多为一。若随机变量 \(V\) 服从 \(\mu\)，则 \(\widehat\mu(t)=\E\,\ee(tV)\)。对于相互独立的整数值随机变量，把各个期望对应的有限和相乘即可看出，和的变换等于各自变换之积。
+
+\begin{lemma}[有限多个频率]\label{damping}
+设 \(E\subset\N\) 满足以下两个条件。
+\begin{enumerate}
+\item[(a)]
+对每个 \(q\in\N\)，\(\Sigma(E)\) 在 \(\Z/q\Z\) 中的像是整个群。
+\item[(b)]
+对每个无理数 \(\theta\)，都有 \(\sum_{x\in E}\dist{x\theta}=\infty\)。
+\end{enumerate}
+给定有限集 \(\Theta\subset\R\) 和 \(\eta>0\)，存在支撑在 \(\Sigma(E)\) 的一个有限子集上的概率分布 \(\mu\)，满足
+\begin{equation}\label{control}
+         |\ee(\theta)-1|\,|\widehat\mu(\theta)|<\eta
+                    \qquad(\theta\in\Theta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+对整数频率，第一因子已经为零。取 \(\Theta\) 中所有非整数有理数的一个公分母 \(q\)，若无此类频率就取 \(q=1\)。由 (a) 对 \(0\le r<q\) 各取 \(b_r\equiv r\pmod q\) 的子集和，并为每个 \(b_r\) 固定一种有限表示。令 \(V_0\) 在这些代表元中等概率选择。若 \(\theta=h/q\notin\Z\)，则
+\[
+ \E\,\ee(\theta V_0)
+ =\frac1q\sum_{r=0}^{q-1}\ee(hr/q)
+ =\frac{1-\ee(h)}{q(1-\ee(h/q))}=0.
+\]
+把所有表示用过的元素都保留下来。由于只随机选用一个代表元，这些表示可以相互重叠。以后的选择不再使用其中出现的任何元素。
+
+固定 \(\Theta\) 中的一个无理数 \(\theta\)。删去任意有限集后，(b) 中的级数仍发散。我们先证明，可以从未用元素中取出非空有限组，使其和 \(b\) 满足 \(\dist{b\theta}\ge1/4\)。若某个单项已满足条件，就只取这一项。否则，对每个剩余的 \(x\) 取距 \(x\theta\) 最近的整数 \(m_x\)，写 \(x\theta=m_x+\varepsilon_x\)，于是 \(|\varepsilon_x|<1/4\)。由于 \(\sum|\varepsilon_x|\) 发散，按 \(\varepsilon_x>0\) 和 \(\varepsilon_x<0\) 拆出的两个子级数中至少有一个发散。选取该符号的一侧，依次累加绝对值，直至首次达到 \(1/4\)。最后增加的值小于 \(1/4\)，所以此时总和小于 \(1/2\)。由同号性，带符号的和到整数集的距离至少为 \(1/4\)。断言得证。
+
+每次删去刚用过的一组，再重复上述步骤，就得到若干互不相交的有限组。对和为 \(b\) 的一组，以 \(1/2\) 的概率全选，否则全不选。它在目标频率处贡献的因子的模为
+\[
+       \left|\frac{1+\ee(b\theta)}2\right|
+       =|\cos(\pi b\theta)|=\cos(\pi\dist{b\theta})\le2^{-1/2}.
+\]
+取正整数 \(m\) 满足 \(2\cdot2^{-m/2}<\eta\)，对每个无理频率均取 \(m\) 个这样的组，每次避开此前已用的所有元素。各次选择相互独立，且与 \(V_0\) 独立。令 \(V\) 为 \(V_0\) 加上所有选中组的和。它只有有限种取值，都属于 \(\Sigma(E)\)。新增因子在任何频率处的模都至多为一，所以已建立的上界始终保留。由 \(|\ee(\theta)-1|\le2\) 知 \(V\) 的分布满足 \eqref{control}。
+\end{proof}
+
+\begin{prop}[完备性]\label{complete}
+设 \(E\) 满足 \Lm{damping} 的条件 (a)、(b)。设 \(S_1,\ldots,S_4\) 是四个含零的非负整数无穷集，各自的相邻间隔有界。则
+\[
+                S_1+S_2+S_3+S_4+\Sigma(E)
+\]
+包含所有充分大的正整数。
+\end{prop}
+\begin{proof}
+\Step{第一步. 统一的平方和估计.}
+对 \(1\le i\le4\)，取整数 \(H_i\ge1\) 作为 \(S_i\) 的间隔上界。把零编为第零项，归纳可知第 \(j\) 项至多为 \(jH_i\)。对 \(1\le i\le3\) 和 \(N\in\N\)，令 \(T_i=S_i\cap[0,N]\)，则 \(|T_i|\ge1+\fl{N/H_i}\ge N/H_i\)。取 \(M=5N\)，对 \(0\le k<M\) 令 \(\theta_k=k/M\)，并定义
+\[
+ f_i(t)=|T_i|^{-1}\sum_{u\in T_i}\ee(tu).
+\]
+对整数 \(v\)，若 \(M\mid v\)，则 \(\sum_{k=0}^{M-1}\ee(kv/M)=M\)，否则由有限等比数列求和公式其值为零。将此恒等式用于 \(v=u-u'\)，注意到 \(|u-u'|\le N<M\)，得到
+\begin{equation}\label{parse}
+ \sum_{k=0}^{M-1}|f_i(\theta_k)|^2
+ =\frac{\sum_{u,u'\in T_i}\sum_k \ee(k(u-u')/M)}{|T_i|^2}
+ =\frac{M}{|T_i|}\le K,\qquad K=5\max_{i\le3}H_i .
+\end{equation}
+
+\Step{第二步. 选择不随大模数变化的概率分布.}
+固定所需长度 \(L\in\N\)，取 \(\eta=1/(4KL)\)。由 \eqref{parse}，满足 \(|f_3(\theta_k)|\ge\eta\) 的频率个数至多为 \(K/\eta^2\)。此个数只有有限种可能值，故可选取 \(N\) 的一个无穷子列，使其恒为某个整数 \(r\)。对每个这样的 \(N\)，按大小排列这 \(r\) 个频率。所得向量属于紧立方体 \([0,1]^r\)，再取子列即可使每个坐标均有极限。允许不同坐标有相同极限。把所有极限坐标组成集合 \(\Theta\)，对 \(\Theta,\eta\) 使用 \Lm{damping} 选取 \(\mu\)。
+
+取极限时只对固定的连续函数 \(t\mapsto|\ee(t)-1|\,|\widehat\mu(t)|\) 使用连续性。该函数在 \(\Theta\) 上小于 \(\eta\)，所以沿所取子列，在充分大的 \(N\) 对应的全部选中频率上小于 \(2\eta\)。坐标只有有限个，可以取统一的下标界。其余频率满足 \(|f_3|<\eta\)，再由 \(|\widehat\mu|\le1\) 和 \(|\ee-1|\le2\) 可得同一估计。综合两种情况，并使用选中频率处的 \(|f_3|\le1\)，得到
+\begin{equation}\label{allfreq}
+ |(\ee(\theta_k)-1)f_3(\theta_k)\widehat\mu(\theta_k)|\le2\eta
+                  \qquad(0\le k<M).
+\end{equation}
+
+\Step{第三步. 在普通整数中得到长区间.}
+令 \(U_i\) 在 \(T_i\) 上均匀分布（\(1\le i\le3\)），令 \(V\) 服从 \(\mu\)，并取这四个变量相互独立。令 \(Z=U_1+U_2+U_3+V\)，\(g(x)=M\PP(Z\equiv x\pmod M)\)。对 \(Z-x\) 使用第一步的等比数列求和公式，再取期望，得到
+\[
+ g(x)=\sum_{k=0}^{M-1}\ee(-x\theta_k)
+          f_1(\theta_k)f_2(\theta_k)f_3(\theta_k)\widehat\mu(\theta_k).
+\]
+相邻自变量对应的两式相减会产生因子 \(\ee(-\theta_k)-1\)，其模等于 \(|\ee(\theta_k)-1|\)。依次用 \eqref{allfreq}、柯西不等式和 \eqref{parse}，得到
+\begin{align*}
+ |g(x+1)-g(x)|
+ &\le 2\eta\sum_k |f_1(\theta_k)f_2(\theta_k)|\\
+ &\le 2\eta\left(\sum_k |f_1(\theta_k)|^2\right)^{1/2}
+             \left(\sum_k |f_2(\theta_k)|^2\right)^{1/2}
+ \le 2\eta K=\frac1{2L}.
+\end{align*}
+因为 \(\sum_{x=0}^{M-1}g(x)=M\)，存在 \(x_0\in[0,M-1]\) 使 \(g(x_0)\ge1\)。逐次累加差值的下界得 \(g(x_0+j)\ge1-j/(2L)>0\)（\(0\le j<L\)）。分布 \(\mu\) 的支撑已在第二步固定，可沿子列把 \(N\) 取到足够大，使 \(3N+\max\supp\mu<M-1\)。于是 \(0\le Z<M-1\)，故 \(g(M-1)=0\)。连续的正值不可能跨过余数 \(M-1\)，每个正值对应的余数都必须是 \(Z\) 的实际整数取值。因此
+\[
+         [x_0,x_0+L-1]\cap\Z\subset S_1+S_2+S_3+\Sigma(E).
+\]
+
+\Step{第四步. 覆盖整个尾部.}
+取 \(L\ge H_4\)，用 \(S_4\) 中从小到大的各个数分别平移所得区间。因 \(0\in S_4\)，首个区间起点是 \(x_0\)。相邻起点之差至多为 \(L\)，所以区间之间没有遗漏整数。又因 \(S_4\) 无界，并集包含从 \(x_0\) 开始的每个整数。
+\end{proof}
+
+\beginsection{定量必要性的证明}{necessity}
+\begin{proof}[定理 A(ii) 的证明]
+假设 \(J(F)=\infty\) 且 \(a_n\le C n^2F(n)\)。若 \(\liminf a_n/n^p>0\)，则存在 \(c>0\)，使得充分大时 \(a_n\ge c n^p\)。于是 \(F(n)\ge(c/C)n^s\)，从而 \(J(F)\) 的尾和由 \((C/c)\sum n^{-1-s}<\infty\) 控制，与发散矛盾。再由正性即得 \eqref{peak} 中的下极限。
+
+再反设 \(\limsup a_n/n^p<\kappa/6^p\)。把有限个初始项吸收到常数中，就有 \(a_n\le C_1 n^p\) 对所有 \(n\) 成立。令 \(F_0(t)=\min(F(t),t^s)\)。这个函数非递减且至少为一，并满足 \(J(F_0)\ge J(F)=\infty\)。两种上界合并得 \(a_n\le\max(C,C_1)n^2F_0(n)\)。使用 \Prp{parts}。各组的第 \(j\) 小元素 \(x_j\) 满足 \eqref{cap}，并且当 \(j\ge c\) 时，
+\[
+ x_j\le a_{6j+c}\le a_{7j}\le 49\max(C,C_1)j^2 F_0(7j).
+\]
+如有必要，再增大系数以覆盖其余有限个 \(j\)。取 \(G(t)=F_0(7t)\)，则 \(G(t)\le7^s t^s\)。由 \eqref{int} 及换元 \(u=7t\)，
+\[
+ \int_1^\infty\frac{dt}{tG(t)}
+       =\int_7^\infty\frac{du}{uF_0(u)}=\infty .
+\]
+因此，\Prp{div} 对 \(E\) 给出 \eqref{rotd}。其同余条件已由 \Prp{parts} 证明。由 \Lm{synd}，\(S_i=\Sigma(B_i)\) 的间隔有界。它们含零，并且因各自包含 \(B_i\) 而都是无穷集。\Prp{complete} 的条件全部满足。
+
+从 \(R\) 中取一个超过所得阈值的元素 \(r\)。它可由四个 \(S_i\) 和 \(\Sigma(E)\) 表示。由于五组互不相交，表示中用到的 \(W\) 的元素两两不同。又因 \(R\) 与这五组均不相交，没有一个加数是 \(r\)。由正性可知表示非空，如果只有一个加数它就必须等于 \(r\)。故表示至少使用两项，与 \(W\) 的无和性矛盾。这就证明了 \eqref{peak} 的第二个估计，\Th{ta} 得证。
+\end{proof}
+
+\begin{remark}
+\Prp{complete} 中第四个间隔有界的集合只用于第四步。也可直接对 \(B_1,B_2,B_3,E\) 应用文献 \cite[主定理~2.1]{BS}。该定理要求的部分和条件由 \Lm{synd} 给出。如果模 \(q\) 的零剩余类需要非空表示，则在 \(E\) 包含零的最先 \(q+1\) 个部分和中，必有两个模 \(q\) 同余。较大者减去较小者即得到能被 \(q\) 整除的非空子集和。
+\end{remark}
+
+\beginsection{利用一个剩余类扩充前缀}{extension}
+
+下面构造 \Th{tb} 的反例。每一轮开始时，已有的有限数列对某个整数 \(d\) 具有指定性质。每轮结束时，新前缀对于更大的整数 \(D\) 具有相同性质。下面的定义列出各轮之间需要保留的全部信息。
+
+\begin{definition}\label{state}
+对整数 \(d\ge64\)，令 \(N_d=\fl{d^p}\)。称前缀具有性质 \(\calP(d)\)，若它是长度为 \(N_d\) 的严格递增正整数无和数列，且
+\begin{align}
+ a_{N_d}&\le2d^{p+1},\label{size}\\
+ u\in\Sigma(\{a_1,\ldots,a_{N_d}\}),\quad u>0,\quad d\mid u
+ &\quad\Longrightarrow\quad u\ge4d^{p+1}.\label{large}
+\end{align}
+\end{definition}
+
+条件 \eqref{large} 约束所有非空子集，不限制其元素个数。特别地，结合 \eqref{size} 可知，没有一个单项能被 \(d\) 整除。下一轮将先添加 \(d\) 的倍数。如果其中某个新项有禁用表示，则来自旧前缀的全部加数之和必须被 \(d\) 整除。这也是条件必须约束整个子集和的原因。
+
+\begin{lemma}[每轮末尾的扩充]\label{lift}
+设 \(D\ge64\)，\(P\) 为与 \(D\) 互素的正整数。用 \([v]_D\) 表示 \(v\) 模 \(D\) 的最小非负剩余。假设已有一个长度 \(M\le D/4\) 的严格递增无和前缀，各项均小于 \(D^2\)，且
+\begin{equation}\label{budget}
+            r_i=[Pa_i]_D>0\quad(1\le i\le M),\qquad
+                          \sum_{i=1}^M r_i<D/4.
+\end{equation}
+允许 \(M=0\)。可以保留现有全部元素，把该前缀扩充至满足 \(\calP(D)\)。最先添加的 \(\fl{D/4}\) 项在 \([D^2,2D^2)\) 内，其后所加的每项均满足 \(16D^p\le a_n<16D^p+Dn\)。
+\end{lemma}
+
+\begin{proof}
+由于 \(P\) 在模 \(D\) 下可逆，条件 \(Px\equiv1\pmod D\) 指定唯一一个剩余类。所有新项只从这个类里选。令 \(h=\fl{D/4}\)。区间 \([D^2,2D^2)\) 中共有 \(D^2\) 个整数，每个剩余类恰有 \(D\) 个。按递增次序添加该类最先出现的 \(h\) 项。由于 \(M+h\le D/2 < \fl{D^p}\)，还有位置需要填充。
+
+取该类中不小于 \(16D^p\) 的最小整数 \(y\)。则 \(16D^p\le y<16D^p+D\)，由 \(p>2\) 还有 \(y>2D^2\)。其余位置依次放入 \(y,y+D,y+2D,\ldots\)，直到第 \(N_D\) 项。在 \(n=M+h+l\)（\(l\ge1\)）处，这一项小于 \(16D^p+lD\le16D^p+nD\)。整个前缀严格递增，末项满足
+\[
+             a_{N_D}<16D^p+DN_D
+                \le (16/D+1)D^{p+1}\le2D^{p+1}.
+\]
+
+假设某个新项等于至少两个不同的较早项之和。设加数中有 \(b\) 个本次添加的项，来自原前缀的各项所对应的 \(r_i\) 之和为 \(v\)。则 \(0\le v<D/4\)，并且 \(b+v\ge2\)，因为每个加数都对这个整数贡献至少一。将等式乘以 \(P\) 后模 \(D\) 化简，得到 \(b+v\equiv1\pmod D\)。因此 \(b+v\ge D+1\)，即 \(b>3D/4\)。这些加数中至多有 \(h\le D/4\) 个来自第一个区间。其余项之和已经至少为
+\begin{equation}\label{largesum}
+                (D/2)\cdot16D^p=8D^{p+1}.
+\end{equation}
+这个数超过整个前缀的最大项，矛盾。由于新项全都大于旧项，任何旧项也不可能得到新的表示。
+
+最后，取任意一个和能被 \(D\) 整除的非空子集，按同样的方法定义 \(b,v\)。这时 \(b+v\ge1\) 且 \(b+v\equiv0\pmod D\)，故 \(b+v\ge D\)。由 \(v<D/4\) 仍得 \(b>3D/4\)。估计 \eqref{largesum} 再次成立，并且强于 \eqref{large}。引理得证。
+\end{proof}
+
+\begin{remark}[指数之间的平衡]
+取 \(N=N_d\)。由 \eqref{size} 得 \(\sum_{i\le N}a_i\le2d^{2p+1}\)，而此时允许的增长上界 \(N^p\) 与 \(d^{p^2}\) 同阶。恒等式 \(p^2=2p+1\) 使新旋转参数的倒数能够同时与这两个上界同阶。同一恒等式的另一种写法 \(ps=1\) 将用于控制下一节过渡部分的权重总和。这些等式解释了构造的尺度选择，最优性则要由构造和必要性证明共同给出。
+\end{remark}
+
+\beginsection{两个模数之间的过渡}{transition}
+
+设 \(d\ge64\) 为整数，已有满足 \(\calP(d)\) 的前缀。第一轮开始前，从空前缀出发，在 \Lm{lift} 中取 \(D=d\)、\(P=1\)，并在 \(1\le n\le N_d\) 上设 \(F(n)=n^s\)。在以后的轮次中，除单调性和已经建立的上界外，只需要端点处的等式 \(F(N_d)=N_d^s\)。
+
+\subsection{参数的选取顺序.}
+以下四个常数在各轮中保持不变，
+\begin{equation}\label{numeric}
+          \varepsilon=10^{-4},\qquad \eta=10^{-7},
+            \qquad K=10^8,\qquad C_0=10^9.
+\end{equation}
+令 \(N=N_d\)、\(Q=\cl{64d^{2p+1}}\)，并在 \(N,2N,4N,\ldots\) 中取第一个满足 \(B^{p-1}\ge10^{-5}Q\) 的数 \(B\)。由于二的幂趋于无穷，这样的数存在。它严格大于 \(N\)，因为
+\[
+   \frac{N^{p-1}}{Q}\le\frac{d^{p(p-1)}}{64d^{2p+1}}
+             =\frac1{64d^p}<10^{-5}\qquad (d\ge64).
+\]
+用此 \(Q\) 生成 \eqref{rec} 中的数对，取充分大的 \(j\ge3\)，令
+\begin{equation}\label{params}
+ P=P_j,\quad D=D_j,\quad \theta=P/D,\quad
+ H=\log D,\quad M=\fl{\frac{\eta D}{16H}},\quad A_*=\cl{H^{1/s}} .
+\end{equation}
+除 \(D>d\) 外，要求
+\begin{equation}\label{req}
+ B+1<H^{1/s}<M<D/4,\qquad M^p>D^2,\qquad
+                 \frac1H\log\frac{M+1}{A_*}\ge\frac12 .
+\end{equation}
+为验证能同时满足这些要求，固定 \(d,Q,B\)，让 \(j\to\infty\)。由 \eqref{rec} 知 \(D_{i+2}\ge2D_i\)，故 \(D\to\infty\)。因 \(D/H\to\infty\)，取整带来的相对误差趋于零，所以 \(M\sim\eta D/(16H)\)。于是 \(M/H^{1/s}\to\infty\)、\(M/D\to0\)，且
+\[
+       M^p/D^2\sim(\eta/16)^p\,D^{p-2}/H^p\longrightarrow\infty .
+\]
+以上极限使用了 \(D=e^H\) 及 \(p>2\)。又有 \(A_*\sim H^{1/s}\)，从而
+\[
+      \log\frac{M+1}{A_*}
+           =H-(1+1/s)\log H+\log(\eta/16)+o(1).
+\]
+两边除以 \(H\)，右边趋于一。因此在选取任何新项之前就能满足 \eqref{req}。
+
+在本轮新增的整数下标上规定
+\begin{equation}\label{Fn}
+ F(n)=\begin{cases}
+      \min(n^s,H),&N<n\le M,\\
+      n^s,&M<n\le N_D .
+       \end{cases}
+\end{equation}
+第一式在 \(B+1\) 及以前的新增位置等于 \(n^s\)，从 \(A_*\) 到 \(M\) 等于 \(H\)。在 \(M+1\) 处有 \((M+1)^s>H\)。所以函数在两处交界都不下降，并有 \(F(n)\le n^s\) 和 \(F(N_D)=N_D^s\)。本轮检验涉及新项的等式时，直至第 \(M\) 项都使用同一个 \(\theta\)，包括对旧前缀重新计算小数部分。
+
+\subsection{旧前缀的估计.}
+记 \(S_N=\sum_{i\le N}a_i\)。由 \eqref{size} 和 \Lm{rot}，
+\[
+  S_N\le2N d^{p+1}\le2d^{2p+1},\qquad
+      0<\theta S_N<\frac{2d^{2p+1}}Q\le\frac1{32}.
+\]
+因此当 \(i\le N\) 时，\(\theta a_i\) 的小数部分就是它本身，且至少为 \(1/(Q+1)\)。更重要的是，若旧前缀中一个非空子集的和 \(u\) 能被 \(d\) 整除，则由 \eqref{large} 和 \(Q+1\le66d^{2p+1}\)，
+\begin{equation}\label{oldfloor}
+ \theta u\ge\frac{4d^{p+1}}{Q+1}
+       \ge\frac{4}{66d^p}\ge\frac1{33N}>\frac1{64N}.
+\end{equation}
+倒数第二个不等式使用了 \(N=\fl{d^p}\ge d^p/2\)。这个下界远大于 \(1/(Q+1)\)。为了能用到它，我们先只选取 \(d\) 的倍数。
+
+\begin{prop}[从 \(N+1\) 到 \(B\) 的过渡段]\label{bridge}
+可以添加 \(a_{N+1},\ldots,a_B\)，使前缀仍严格递增且有无和性，所有新增项均能被 \(d\) 整除，并满足
+\begin{align}
+ a_n&\le C_0 n^2F(n),\quad
+ \fr{\theta a_n}>10d/Q \quad(N<n\le B),\label{bridgeineq}\\
+ \sum_{N<n\le B}\fr{\theta a_n}&<1/100.\label{bridgebudget}
+\end{align}
+\end{prop}
+\begin{proof}
+对每个 \(L=N,2N,\ldots,B/2\)，在 \(L<n\le2L\) 的 \(L\) 个位置中，选取 \(L\) 个不同的整数 \(a\)，要求
+\begin{equation}\label{choices}
+ KL^p<a\le K(2L)^p,\qquad d\mid a,\qquad
+ w_L<\fr{\theta a}<2w_L,\qquad
+ w_L=\frac{\varepsilon d}{L^{p-1}} .
+\end{equation}
+由 \(B\) 的最小性，\(L^{p-1}<10^{-5}Q\)。由 \(N\ge d^p/2\) 和 \(ps=1\)，得 \(N^s\ge d/2^s\ge d/2\)。再用 \(p-1=1+s\)，得到
+\begin{equation}\label{wsize}
+             10d/Q<w_L\le w_N\le 2\varepsilon/N<1/4.
+\end{equation}
+
+\Step{候选数的计数.}
+令 \(R=1/\theta\)，则 \(Q<R<Q+1\)。\eqref{choices} 的实数区间长为 \(V=K(2^p-1)L^p\)。由 \(p^2=2p+1\)，
+\[
+ V\ge K(1-2^{-p})d^{p^2}
+     >\tfrac12 K d^{2p+1}>4R ,
+\]
+这里使用了 \(R<66d^{2p+1}\) 和 \(K=10^8\)。把实轴分成 \([kR,(k+1)R)\) 这样的区间，左右两端至多损失两段，总长度至多为 \(2R\)。因而至少含有 \(V/R-2\ge V/(2R)\) 个完整区间。每个完整区间中，小数部分条件对应开区间 \(((k+w_L)R,(k+2w_L)R)\)。长为 \(l\) 的开区间至少含 \(l/d-1\) 个 \(d\) 的倍数，这只需把两个端点除以 \(d\) 后数严格位于其间的整数。由于 \(w_L R/d>10\)，每个完整区间至少提供 \(w_L R/(2d)\) 个候选数。总数至少为
+\[
+       \frac{V}{2R}\frac{w_LR}{2d}
+          =\frac{K(2^p-1)\varepsilon L}{4}
+          \ge\frac{K\varepsilon L}{4}>L.
+\]
+依次取最小的 \(L\) 个候选数。首个区间的左端点 \(KN^p\ge K2^{-p}d^{2p+1}\) 大于 \(2d^{p+1}\)。相邻区间的公共端点仅属于前一区间，故新前缀严格递增。对 \(n>L\)，
+\[
+         a_n\le K(2L)^p<2^p K n^p<C_0 n^2F(n),
+\]
+其中 \(2^p<8\) 且 \(F(n)=n^s\)。这就给出 \eqref{bridgeineq}。
+
+\Step{排除禁用表示.}
+新增各项的小数部分之和小于
+\[
+  2\sum_L Lw_L
+    \le 2\varepsilon d N^{-s}\sum_{j=0}^\infty 2^{-js}
+    \le\frac{4\varepsilon}{1-2^{-s}}<1/100.
+\]
+事实上 \(s>1/3\) 且 \(2^{-1/3}<4/5\)，分母大于 \(1/5\)。加入旧项的贡献后，总和仍小于 \(1/32+1/100<1\)。假设 \(L\) 所在段的某个目标项是不同较早项之和。若有旧项参与，则旧项之和 \(u\) 必被 \(d\) 整除，因为目标项与下标超过 \(N\) 的所有加数都是 \(d\) 的倍数。由 \eqref{oldfloor} 和 \eqref{wsize}，旧项的贡献已大于 \(1/(64N)>4\varepsilon/N\ge2w_L\)。若没有旧项参与，则至少有两个新增项参与。权重非递增，所以每个新增加数的贡献都大于 \(w_L\)。两种情况均由 \Lm{carry} 得到与目标条件 \eqref{choices} 矛盾的结论。
+\end{proof}
+
+\beginsection{完成临界反例的构造}{finish}
+
+\begin{lemma}[从 \(B+1\) 到 \(M\) 的选数]\label{plateau}
+沿用 \Sec{transition} 的参数，可把 \Prp{bridge} 所得前缀延长至 \(M\) 项，保持严格递增及 \eqref{avoid}，并使每个新下标都满足 \(a_n\le C_0 n^2F(n)\)。所得前缀对 \eqref{params} 中选定的整数 \(P,D\) 满足 \Lm{lift} 的全部条件。
+\end{lemma}
+\begin{proof}
+对 \(B<n\le M\) 令 \(v_n=\eta/(nF(n))\)，对 \(B\le n\le M\) 令 \(U_n=C_0 n^2F(n)\)。由 \(M\) 的定义，\(nF(n)\le MH\le\eta D/16\)。利用 \eqref{req} 与 \(B\) 的选法，还有 \(nF(n)\ge BF(B)=B^{p-1}\ge10^{-5}Q\)。所以
+\begin{equation}\label{vsize}
+                  \frac{16}D\le v_n\le\frac1{100Q}.
+\end{equation}
+特别地，\(Q<3/v_n<D\) 且 \(v_n<1/4\)。另一方面，
+\[
+ U_n-U_{n-1}\ge C_0(2n-1)F(n)\ge C_0nF(n)\ge 6/v_n,
+\]
+其中使用了 \(C_0\eta=100\)。应用 \Lm{rot}，可取 \(a_n\in(U_{n-1},U_n]\)，满足
+\begin{equation}\label{vsel}
+                         v_n<\fr{\theta a_n}<2v_n .
+\end{equation}
+前一段已有 \(a_B\le U_B\)，故交界处也严格递增。在这一段选数时无须再限制被 \(d\) 整除。
+
+在 \eqref{Fn} 中对正数 \(u,v\) 使用 \(1/\min(u,v)=\max(1/u,1/v)\le1/u+1/v\)，得到
+\begin{align}
+ \sum_{B<n\le M}\fr{\theta a_n}
+  &< 2\eta\sum_{B<n\le M}\frac1{nF(n)}\notag\\
+  &\le 2\eta\left(\sum_{n>B}n^{-1-s}
+                    +\frac1H\sum_{n=1}^M\frac1n\right)\notag\\
+  &\le2\eta\left(\frac{B^{-s}}s+\frac{1+\log M}{H}\right)<1/100.
+  \label{latebudget}
+\end{align}
+这里分别用 \(\int_B^\infty t^{-1-s}\,dt\) 和 \(1+\int_1^M dt/t\) 估计第一项级数与调和和。又因 \(M<D\)、\(H>1\)，有 \(B^{-s}/s<3\) 和 \((1+\log M)/H<2\)。对整个前缀，有
+\begin{equation}\label{totbudget}
+  \sum_{i=1}^M\fr{\theta a_i}<\frac1{32}+\frac1{100}+\frac1{100}<\frac14 .
+\end{equation}
+
+考虑任意目标下标 \(B<n\le M\)。当 \(i\le N\) 时，有 \(\fr{\theta a_i}\ge1/(Q+1)>1/(100Q)\)。当 \(N<i\le B\) 时，由 \eqref{bridgeineq} 有 \(\fr{\theta a_i}>10d/Q>1/(100Q)\)。当 \(B<i<n\) 时，由 \(iF(i)\le nF(n)\) 知 \(\fr{\theta a_i}>v_i\ge v_n\)。结合 \eqref{vsize}，可见每个较早项的小数部分都大于 \(v_n\)。目标满足 \eqref{vsel}，由 \Lm{carry} 可排除任何禁用表示。所有新增项都更大，因此此前的目标也不会出现新的表示。
+
+最后验证同余条件。以上各段的每个小数部分都为正。由带余除法，对任意整数 \(a\) 有 \(D\fr{Pa/D}=[Pa]_D\)。把 \eqref{totbudget} 乘以 \(D\) 即得 \eqref{budget}。同时 \(M<D/4\)，并且
+\[
+ a_M\le C_0 M^2H\le \frac{C_0\eta^2}{256H}D^2<D^2,
+\]
+这里 \(C_0\eta^2=10^{-5}\)。由严格递增知前面各项也都小于 \(D^2\)，且由 \Lm{rot} 得 \(\gcd(P,D)=1\)。
+\end{proof}
+
+\begin{proof}[定理 B 的证明]
+对刚构造的前缀应用 \Lm{lift}。还需验证本轮最后一次扩充期间的增长上界、\(J(F)\) 的发散性，以及从各个有限前缀过渡到无穷数列的过程。
+
+\Step{各轮共用的常数.}
+对先添加的 \(\fl{D/4}\) 个下标 \(n>M\)，由 \eqref{req} 得 \(a_n<2D^2<2M^p<2n^p\)。对其余下标，\(n\ge M+\fl{D/4}+1>D/4\)，所以 \(D<4n\)，进而
+\[
+ a_n<16D^p+Dn<16\cdot4^p n^p+4n^2
+             \le(16\cdot4^p+4)n^p<C_0 n^p.
+\]
+这里 \(2<p<3\)。两部分均有 \(F(n)=n^s\)，故 \(n^p=n^2F(n)\)。结合 \Prp{bridge} 与 \Lm{plateau}，本轮的每个新增项都满足同一个上界。新前缀的长度为 \(N_D\)，满足 \(\calP(D)\)，且 \(F(N_D)=N_D^s\)，正好具备进入下一轮的所有条件。
+
+\Step{每轮对级数的固定贡献.}
+当 \(A_*\le n\le M\) 时，\(F(n)=H\)。在 \([n,n+1]\) 上有 \(1/t\le1/n\)，故由 \eqref{req}，
+\begin{equation}\label{contrib}
+ \sum_{n=A_*}^M\frac1{nF(n)}
+ =\frac1H\sum_{n=A_*}^M\frac1n
+ \ge\frac1H\int_{A_*}^{M+1}\frac{dt}t
+ =\frac1H\log\frac{M+1}{A_*}\ge\frac12 .
+\end{equation}
+这与 \eqref{latebudget} 并不冲突，因为后者估计小数部分时乘有因子 \(2\eta\)。下一轮的旋转参数会改变，旧前缀的估计将由 \(\calP(D)\) 重新给出。不同轮次的小数部分总和无须累加。
+
+\Step{无限迭代与插值.}
+从一个固定的 \(d_0\ge64\) 开始，每轮都把 \(d\) 换成 \(D>d\) 并重复以上步骤。每一轮的选择只涉及有限集，或已经证明能够满足 \eqref{req} 的充分大整数 \(j\)。前缀长度 \(N_d\) 趋于无穷。后一个前缀保留此前所有项和已指定的 \(F\) 值。任一禁用等式都只涉及有限个下标，若它存在，必已在某个证明了无和性的有限前缀中出现，矛盾。全程可统一取
+\[
+               C=\max\left(C_0,\max_{1\le n\le N_{d_0}}\frac{a_n}{n^p}\right).
+\]
+\eqref{contrib} 中的区间位于各轮互不相交的新增下标集内，故 \(m\) 轮后 \(J(F)\) 的部分和至少为 \(m/2\)。在相邻正整数间对 \(F\) 作线性插值。每段保持非递减。由于 \(s(s-1)t^{s-2}<0\)，函数 \(t^s\) 为凹函数。于是对 \(0\le u\le1\)，
+\[
+ F(n+u)=(1-u)F(n)+uF(n+1)
+       \le(1-u)n^s+u(n+1)^s\le(n+u)^s.
+\]
+在趋于无穷的各轮端点上有 \(F(N_d)=N_d^s\)，所以 \eqref{counter} 中的上极限为一。插值后的函数连续。最后，由 \(a_n\le Cn^p\) 及 \eqref{peak} 可知归一化后的上极限为有限正数。
+\end{proof}
+
+\beginsection{幂次与迭代对数}{logs}
+
+\begin{cor}[多项式指数]\label{powers}
+对实数 \(\alpha\)，存在满足 \(a_n=O(n^\alpha)\) 的无和数列，当且仅当 \(\alpha>2\)。特别地，允许常数因子时的最小整数指数为 \(3\)。
+\end{cor}
+\begin{proof}
+若 \(\alpha\le2\)，则所求数列满足 \(a_n=O(n^2)\)。对 \(F=1\) 使用 \Th{ta}，由于 \(1=o(t^s)\) 且调和级数发散，此种数列不存在。若 \(\alpha>2\)，取 \(F(t)=t^{\alpha-2}\)。此时 \(J(F)=\sum n^{1-\alpha}\) 由积分法知收敛，\Th{ta}(i) 对每个这样的 \(\alpha\) 都适用。
+\end{proof}
+
+\begin{remark}[系数为一的一个例子]
+若要求所有 \(n\) 都有 \(a_n\le n^7\)，则可直接构造，无须把有限初始段吸收到常数中。取 \(a_1=1\)、\(\rho=(\sqrt5-1)/2\)，对 \(n\ge2\) 令
+\[
+      w_n=\frac{6}{n^7-(n-1)^7}.
+\]
+由于 \(t^7\) 在 \(t>0\) 上严格凸，分母递增。又由 \((n-1)^7\le(n-1)n^6\) 可知分母至少为 \(n^6\)。故 \(w_n\le6/64<1/4\)，并且 \(w_n<\rho\)。用 \Lm{rot} 在 \(((n-1)^7,n^7]\) 中取 \(a_n\)，使 \(w_n<\fr{\rho a_n}<2w_n\)。由于 \(1/2<\rho<2/3\)，
+\[
+ \sum_{n\ge1}\fr{\rho a_n}
+ <\rho+12\sum_{n\ge2}n^{-6}
+ \le\rho+12\left(\frac1{64}+\int_2^\infty t^{-6}\,dt\right)
+ <\frac23+12\left(\frac1{64}+\frac1{160}\right)<1 .
+\]
+对每个 \(n\ge2\)，包括 \(a_1\) 在内的所有较早项的小数部分都大于 \(w_n\)。应用 \Lm{carry} 即得无和性。这个例子的系数为一，\Cor{powers} 所分类的增长条件则允许任意固定正常数。
+\end{remark}
+
+\subsection{固定层数.}
+记 \(\ell_0(t)=t\)、\(\ell_{j+1}(t)=\log\ell_j(t)\)，并令 \(P_0(t)=1\)、\(P_m(t)=\prod_{j=1}^m\ell_j(t)\)。当层数固定时，仅在充分大的 \(t\) 上考虑相应表达式，使涉及的所有因子均不小于一。
+
+\begin{cor}\label{fixed}
+对任意整数 \(m\ge1\) 和实数 \(\gamma\)，增长条件
+\begin{equation}\label{tower}
+           a_n=O\!\left(n^2 P_{m-1}(n)\ell_m(n)^\gamma\right)
+\end{equation}
+可以由无穷无和数列实现，当且仅当 \(\gamma>1\)。
+\end{cor}
+\begin{proof}
+先设 \(\gamma\ge0\)。对充分大的 \(T\)，函数 \(F(t)=P_{m-1}(t)\ell_m(t)^\gamma\) 在 \(t\ge T\) 上非递减且至少为一。在左侧用 \(F(T)\) 作常值延拓。每个对数因子都至多为 \(\log t\)，故在尾部 \(F(t)\le(\log t)^{m-1+\gamma}=o(t^s)\)。令 \(y=\log t\) 即可看出这一极限，因为 \(e^{sy}\) 的增长快于 \(y\) 的任意固定次幂。反复使用链式法则得到
+\[
+ \ell'_1(t)=1/t,\qquad
+ \ell'_{j+1}(t)=\ell'_j(t)/\ell_j(t),\qquad
+ \ell'_m(t)=1/(tP_{m-1}(t)).
+\]
+因而，对 \(X>T\) 令 \(u=\ell_m(t)\)，得到
+\[
+ \int_T^X\frac{dt}{tP_{m-1}(t)\ell_m(t)^\gamma}
+  =\int_{\ell_m(T)}^{\ell_m(X)}u^{-\gamma}\,du
+  =\begin{cases}
+    \displaystyle\frac{\ell_m(X)^{1-\gamma}-\ell_m(T)^{1-\gamma}}{1-\gamma},
+               &\gamma\ne1,\\[5pt]
+    \log\ell_m(X)-\log\ell_m(T),&\gamma=1 .
+   \end{cases}
+\]
+当 \(X\to\infty\) 时，右边恰好在 \(\gamma>1\) 时有有限极限。应用 \eqref{int} 和 \Th{ta} 即得结论。若 \(\gamma<0\)，则对充分大的 \(n\) 有 \(\ell_m(n)^\gamma\le\ell_m(n)\)，所以 \eqref{tower} 会蕴含已排除的 \(\gamma=1\) 情形。
+\end{proof}
+
+特别地，由 \((1+\log n)/\log n\to1\)，在上界 \(Cn^2(1+\log n)^\gamma\) 中，指数的下确界为一且不能取到。再深入一层，对 \(n^2\log n\) 所乘的 \(\log\log n\) 的指数也有相同结论。
+
+\subsection{随自变量增长的层数.}
+定义 \(T_0=1\)、\(T_{k+1}=\exp T_k\)。在 \(T_k\le t<T_{k+1}\) 上令 \(h(t)=k\)、\(P(t)=P_k(t)\)。由 \(e^x\ge1+x\) 知 \(T_k\) 趋于无穷。在每个分界点 \(T_k\)（\(k\ge1\)），新添的因子为 \(\ell_k(T_k)=1\)，所以 \(P\) 在该点连续。每段上的乘积非递减，故 \(P\) 在整个定义域上非递减。
+
+\begin{prop}\label{moving}
+设 \(B\colon\{0,1,\ldots\}\to[1,\infty)\) 非递减，且对某个固定的 \(b\ge0\) 有 \(B(k)=O((k+1)^b)\)。则
+\[
+ \adm\big(P(\,\cdot\,)B(h(\,\cdot\,))\big)
+ \quad\Longleftrightarrow\quad
+              \sum_{k\ge0}\frac1{B(k)}<\infty .
+\]
+\end{prop}
+\begin{proof}
+先明确核对增长条件。在 \(1\le t<e\) 上有 \(P(t)=1\)。当 \(t\ge e\) 时，去掉第一层对数可得 \(P(t)=(\log t)P(\log t)\)。函数 \((\log t)^2/t\) 在 \(t\ge1\) 时的导数为 \((\log t)(2-\log t)/t^2\)，故其最大值为 \(4/e^2<1\)。对 \(h(t)\) 归纳，若 \(P(\log t)\le\log t\)，就有 \(P(t)\le(\log t)^2\le t\)，从而归纳成立。若 \(h(t)=k\ge1\)，则 \(\log t\ge T_{k-1}\ge k\)。因此 \(P(t)B(h(t))\ll(1+\log t)^{2+b}=o(t^s)\)。
+
+由前面得到的导数公式以及端点等式 \(\ell_{k+1}(T_k)=0\)、\(\ell_{k+1}(T_{k+1})=1\)，可得
+\[
+ \int_{T_k}^{T_{k+1}}\frac{dt}{tP(t)}
+       =\int_{T_k}^{T_{k+1}}\ell'_{k+1}(t)\,dt=1.
+\]
+单个端点处的取值不影响积分。在每个区间上乘以 \(1/B(k)\) 后相加，得到精确恒等式
+\begin{equation}\label{movint}
+          \int_1^\infty\frac{dt}{tP(t)B(h(t))}
+             =\sum_{k=0}^\infty\frac1{B(k)}.
+\end{equation}
+再用 \eqref{int} 和 \Th{ta} 即得结论。
+\end{proof}
+
+对 \(B(k)=(k+1)^\gamma\)、\(\gamma\ge0\)，\eqref{movint} 的收敛条件仍为 \(\gamma>1\)。作为一个具体例子，取 \(B(k)=(k+1)(1+\log(k+1))^2\)。该函数至多按某个固定幂次增长，且令 \(u=1+\log t\) 可算出 \(1/(t(1+\log t)^2)\) 从一到无穷的积分等于一。因此级数收敛，\Th{ta}(i) 给出
+\begin{equation}\label{fast}
+ a_n\sim n^2P(n)(h(n)+1)\big(1+\log(h(n)+1)\big)^2.
+\end{equation}
+事实上，相对于 \(n^2F(n)\) 的误差为 \(o(1/n)\)。固定 \(m\ge1\) 和 \(\varepsilon>0\)，令 \(u=\ell_m(n)\)。由分段定义，对充分大的 \(n\) 有 \(h(n)=m+h(u)\) 和 \(P(n)=P_m(n)P(u)\)。于是 \eqref{fast} 中的同一条数列满足
+\[
+ \frac{a_n}{n^2P_m(n)\ell_m(n)^\varepsilon}
+ \sim\frac{P(u)B(m+h(u))}{u^\varepsilon}\longrightarrow0 .
+\]
+右边分子由 \(1+\log u\) 的某个固定幂乘以仅依赖 \(m\) 的常数控制。因此这同一条数列的增长量级严格小于 \eqref{tower} 中每一个可行的固定层幂次上界。
+
+\beginsection{不存在最小增长量级}{least}
+
+对一个给定函数族求临界指数，与在全体数列中寻找最小增长量级，是两个不同的问题。下面明确说明所用的比较关系。
+
+\begin{prop}[同时改进可数多个上界]\label{countable}
+设 \(F_i\ge1\) 非递减，且 \(J(F_i)<\infty\)，其中 \(i\in\N\)。存在同一条无和数列满足
+\[
+                  a_n=o(n^2F_i(n))\qquad(\text{每个固定的 }i).
+\]
+\end{prop}
+\begin{proof}
+令 \(c_i=2^{-i}/(1+J(F_i))\)，定义
+\[
+                     \frac1{H(t)}=\sum_{i=1}^{\infty}\frac{c_i}{F_i(t)}.
+\]
+右边为正且不超过 \(\sum 2^{-i}=1\)。每一项关于 \(t\) 非递增，所以 \(H\ge1\) 且非递减。二重级数各项均非负，两种求和次序都给出有限矩形部分和的上确界。因此
+\[
+         J(H)=\sum_{i=1}^\infty c_i J(F_i)
+             \le\sum_{i=1}^\infty 2^{-i}=1.
+\]
+单取第 \(i\) 项即得 \(H(t)\le F_i(t)/c_i\)。对 \(H\) 用 \Lm{shrink} 得 \(G=o(H)\) 且 \(J(G)<\infty\)，再对 \(G\) 使用 \Prp{uniform}。取 \(C=48J(G)\)，则对每个固定的 \(i\)，
+\[
+       0\le\frac{a_n}{n^2F_i(n)}
+       \le\frac{C}{c_i}\frac{G(n)}{H(n)}\longrightarrow0.\qedhere
+\]
+\end{proof}
+
+\begin{prop}[不存在最小元]\label{noleast}
+不存在一条严格递增的无穷无和数列 \(A=(a_n)\)，使得对每条严格递增的无穷无和数列 \(B=(b_n)\) 都有 \(a_n=O(b_n)\)。这里允许比较常数依赖于 \(B\)。
+\end{prop}
+\begin{proof}
+假设存在这样的 \(A\)。由 \eqref{int}，函数 \(F_*(t)=(1+\log t)^2\) 满足 \(J(F_*)<\infty\)，故 \Prp{uniform} 给出一条增长上界为 \(O(n^2F_*(n))\) 的无和数列。根据所假设的最小性，有 \(a_n=O(n^2F_*(n))\)。定义非递减函数
+\begin{equation}\label{majorant}
+             U(t)=\max\left(1,\max_{1\le j\le t}\frac{a_j}{j^2}\right).
+\end{equation}
+略去有限项的上界可通过增大常数改为对所有 \(j\) 有效。由 \(F_*\) 的单调性，\(U(t)=O(F_*(t))=o(t^s)\)。因为 \(a_n\le n^2U(n)\)，\Th{ta} 强制 \(J(U)<\infty\)。依次使用 \Lm{shrink} 和 \Prp{uniform}，得到非递减的 \(G\ge1\) 满足 \(G=o(U)\)，以及一条满足 \(b_n=O(n^2G(n))\) 的无和数列 \(B\)。若 \(a_n=O(b_n)\)，则取足够大的 \(C\ge1\) 后，对每个 \(j\) 都有 \(a_j/j^2\le C G(j)\)。在 \eqref{majorant} 中取最大值得 \(U(t)\le C G(t)\)，与 \(G(t)/U(t)\to0\) 矛盾。
+\end{proof}
+
+\begin{remark}
+上一命题排除了按大 \(O\) 比较时的最小元。它没有断言对每一条给定的无和数列都可以找到一条与之相比为小 \(o\) 的数列。\Prp{countable} 的假设是各给定级数收敛。\Th{tb} 的反例说明了这一假设与上界本身可以实现之间的区别。
+\end{remark}
+
+\begingroup
+\small
+\romantext
+\phantomsection
+\pdfbookmark[1]{参考文献}{bibliography}
+\begin{thebibliography}{9}
+\bibitem{BS} V.~Bergelson and D.~Simmons,
+\href{https://doi.org/10.4064/aa8221-10-2016}{New examples of complete sets, with connections to a Diophantine theorem of Furstenberg},
+\emph{Acta Arith.} \textbf{177} (2017), 101--131.
+\bibitem{DEM} J.-M.~Deshouillers, P.~Erdős and G.~Melfi,
+\href{https://doi.org/10.1016/S0012-365X(98)00322-7}{On a question about sum-free sequences},
+\emph{Discrete Math.} \textbf{200} (1999), 49--54.
+\bibitem{E} P.~Erdős, Számelméleti megjegyzések III. Néhány additív számelméleti problémáról,
+\emph{Mat. Lapok} \textbf{13} (1962), 28--38 (in Hungarian).
+\bibitem{K} S.~Korsky,
+\href{https://hexagonmath.org/pdf/2612.00286v1}{An integral criterion for gaps in sum-free sequences},
+preprint, Hexagon 2612.00286v1 (2026).
+\bibitem{LS} T.~Łuczak and T.~Schoen,
+\href{https://doi.org/10.4064/aa-95-3-225-229}{On the maximal density of sum-free sets},
+\emph{Acta Arith.} \textbf{95} (2000), 225--229.
+\end{thebibliography}
+\endgroup
+\end{document}
