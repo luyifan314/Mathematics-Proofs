@@ -1,0 +1,452 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,mathtools}
+\usepackage[paperwidth=194mm,paperheight=246mm,left=20mm,right=20mm,top=22mm,bottom=20mm,headheight=24pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fancyhdr,booktabs,xcolor}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={模素数的不同阶乘值个数：四点计数与三元组筛选},pdfsubject={Erdős 第 478 题的幂次下界},pdfkeywords={factorial residues, finite fields, point-line incidences}}
+\setmainfont{Noto Serif CJK SC}[BoldFont=Noto Serif CJK SC Bold,ItalicFont=Noto Serif CJK SC]
+\setsansfont{Noto Sans CJK SC}[BoldFont=Noto Sans CJK SC Bold]
+\newfontfamily\lat{DejaVu Serif}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.6pt
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt plus 0.5pt}
+\linespread{1.36}
+\emergencystretch=1.8em
+\definecolor{ink}{HTML}{16344D}
+\definecolor{sea}{HTML}{086855}
+\definecolor{mid}{HTML}{456070}
+\definecolor{wash}{HTML}{EDF6F4}
+\newcommand{\Erdos}{{\lat Erdős}}
+\newcommand{\Holder}{{\lat Hölder}}
+\newcommand{\LW}{{\lat Loomis–Whitney}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\color{sea}\sffamily\bfseries\fontsize{9}{12}\selectfont \Erdos{}\enspace / \enspace 478}
+\rhead{\color{mid}\sffamily\fontsize{9}{12}\selectfont 模素数的不同阶乘值个数\qquad 研究稿}
+\lfoot{\color{mid}\sffamily\fontsize{9}{12}\selectfont 2026 年 12 月 28 日}
+\rfoot{\color{ink}\lat\small\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .48pt\hfill}}
+\raggedbottom
+\newcommand{\sect}[3]{\clearpage\pdfbookmark[1]{#3}{sec#1}\noindent{\sffamily\bfseries\fontsize{17}{24}\selectfont{\color{sea}#1}\quad{\color{ink}#2}}\par\vspace{3pt}}
+\newcommand{\para}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{ink}#1}\quad}
+\newcommand{\minor}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\bl}{\mathbf{1}}
+\newcommand{\doneproof}{\hfill$\square$}
+\newcommand{\refitem}[2]{\par\noindent\hangindent=2.4em\makebox[2.4em][l]{[#1]}#2\par}
+\begin{document}
+\setlength{\abovedisplayskip}{7.5pt plus 1pt}
+\setlength{\belowdisplayskip}{7.5pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3.5pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\pdfbookmark[1]{主要结论}{main}
+\noindent{\sffamily\bfseries\fontsize{23}{30}\selectfont\color{ink} 模素数的不同阶乘值个数}\par
+\vspace{2pt}
+\noindent{\sffamily\large\color{sea} 四点计数与三元组筛选}\par
+\vspace{7pt}
+\noindent 设 $p$ 是素数，$I\subseteq\{1,\ldots,p-1\}$ 是含 $L\ge1$ 个整数的连续区间。记
+\[
+ A(I)=\{n!\bmod p:n\in I\},\qquad A_p=A(\{1,\ldots,p-1\}).
+\]
+\noindent\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\vspace{5pt}\hspace{7pt}{\sffamily\bfseries\color{sea}定理 1}\quad 以下估计中的隐常数均为绝对常数。
+\[
+ |A(I)|\gg\min\left\{L^{14/25},\ (pL^{42})^{1/77},\
+                                     (pL^{23})^{1/43}\right\}.       \tag{1}
+\]
+\hspace{7pt}特别地，$|A(I)|\gg L^{24/43}$，且 $\displaystyle |A_p|\gg p^{24/43}$。\par\vspace{5pt}
+\end{minipage}}\par
+\medskip
+\noindent 式 (1) 的三项分别在下列范围内取到最小值。交界处两侧相等。
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+{\sffamily 素数与区间长度的关系} & {\sffamily 下界} & {\sffamily 左端点处的 $L$ 指数} \\
+\midrule
+$L\le p\le L^{35/34}$ & $(pL^{23})^{1/43}$ & $24/43$\\
+$L^{35/34}\le p\le L^{28/25}$ & $(pL^{42})^{1/77}$ & $19/34$ \\
+$p\ge L^{28/25}$ & $L^{14/25}$ & $14/25$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent 全区间的指数从前稿的 $102/185$ 提高到
+\[
+ \frac{24}{43}=0.55813953\ldots,\qquad
+ \frac{24}{43}-\frac{102}{185}=\frac{54}{7955}.
+\]
+证明沿用连续三个阶乘给出的仿射关系 [2,3] 及前稿的点线表示。新的步骤是在四元组上按仿射不变量计数，同时在三元组上筛选顶点。一个仿射映射能连接多少对保留下来的三元组，决定了它对四点计数的贡献。
+
+\para{问题范围} \Erdos{} 第 478 题 [1] 所问的渐近式 $|A_p|\sim(1-e^{-1})p$ 仍未得到。本稿未作首创性认定。附录讨论六个阶乘的乘积表示。
+
+\sect{1}{从阶乘到仿射映射}{1 从阶乘到仿射映射}
+\noindent 设 $X,Y\subseteq\Fp$，$C\subseteq\Fp^\times$，三者的大小均不超过整数 $m\ge 1$。令
+\[
+ g_c(x)=c+c^2x,\qquad h_c=|\{x\in X:g_c(x)\in Y\}|,\quad
+ N=\sum_{c\in C}h_c .
+\]
+\para{定理 2} 若 $p\ge m^{43/24}$，则
+\[
+ N\ll\max\left\{m^{25/14},\ (m^{77}/p)^{1/42},\
+                                      (m^{43}/p)^{1/23}\right\}.       \tag{2}
+\]
+\para{由定理 2 推出定理 1} 取 $m=|A(I)|$，$X=A(I)^{-1}$，$C=Y=A(I)$。若 $p<m^{43/24}$，则 $m>p^{24/43}\ge(pL^{23})^{1/43}$，已经足够。否则，对每个 $n,n+1,n+2\in I$，记 $F_n=n!\bmod p$，取
+\[
+   x=F_n^{-1},\qquad c=F_{n+1},\qquad
+   cx=n+1,\qquad g_c(x)=c(1+cx)=F_{n+2}.
+\]
+由 $cx$ 能恢复下标，故 $N\ge L-2$。当 $L\ge4$ 时，(2) 右边至少一项 $\gg L$，逐项反解即得 (1)。当 $L<4$ 时用 $m\ge1$ 即可。\doneproof
+
+\para{参数} 证明 (2) 时可设 $m$ 充分大，其余情况用 $N\le m^2$ 调整常数。定义
+\[
+ \begin{aligned}
+ U&=\max(1,m^2/p),&
+ R&=\min\big\{(m^5/U)^{1/23},\ (m^9/U)^{1/42}\big\},\\
+ D&=m/R^3,& d&=m/R^4,\qquad K=m^2/R^9.
+ \end{aligned}                                                       \tag{3}
+\]
+于是 (2) 等价于 $N\ll m^2/R$。事实上，将 $U=\max(1,m^2/p)$ 代入后，额外出现的 $m^{41/23}$ 不超过 $m^{25/14}$。由 $1\le U\le m^{5/24}$ 可得
+\[
+       m^{5/24}\le R\le m^{3/14},\qquad
+       m^{1/14}\le K\le m^{1/8},\qquad D\ge m^{5/14}.                \tag{4}
+\]
+这里 $U$ 不小于 $|X||Y|/p$。若 $|X|,|Y|,|C|$ 均约为 $m$，且每个标号有约 $m/R$ 个输入，则三元组图和四元组图的平均度分别约为 $D$ 和 $d$。证明最后会看到，(3) 中 $R$ 的两个限制恰好使 $UR^2/K$ 和 $UR^3/K^3$ 不超过 $d^3$。
+
+\sect{2}{按标号截取等量输入}{2 按标号截取等量输入}
+\noindent 将 $h_c$ 从大到小排列。对任意 $r$ 个标号，若每个标号都有至少 $H$ 个允许输入，则各任取恰好 $H$ 个，记为 $X_c$。令 $\rho=H/m$，下文只用这 $r$ 个标号。我们将证明
+\[
+                          r\rho^3\ll D .                             \tag{5}
+\]
+一旦得到 (5)，第 $j$ 大的 $h_c$ 至多为 $O(m(D/j)^{1/3})$。故
+\[
+       N\ll mD^{1/3}\sum_{j=1}^{m}j^{-1/3}
+          \ll m^{5/3}D^{1/3}=m^2/R.
+\]
+这一步直接对秩求和，避免了按 $h_c$ 分层后再损失对数。
+
+\para{同时作用于多个坐标} 用 $X^{(k)}$ 表示 $X$ 中坐标两两不同的有序 $k$ 元组全体，类似定义 $Y^{(k)}$。分别在三元组和四元组上建立二部图 $G_3,G_4$，左右两侧使用不交副本。对每个标号 $c$，只要所有 $x_i\in X_c$，就连边
+\[
+          (x_1,\ldots,x_k)\ \longleftrightarrow\
+                       (g_c(x_1),\ldots,g_c(x_k)).
+\]
+每个标号给出一个匹配。边数为 $r(H)_k$，其中 $(H)_k=H(H-1)\cdots(H-k+1)$。由于两个不同输入及其输出确定唯一仿射映射，截距又确定 $c$，故没有重边。
+
+\para{允许删去的三元组} 若 $r\rho^3<D$ 则 (5) 已得。下设 $r\rho^3\ge D$，于是 $\rho\ge1/R$，可设 $H\ge6$。由 $G_3$ 删除一些顶点及其关联边，得到诱导子图 $\cH$。在 $G_4$ 中只保留四个三坐标投影全在 $\cH$ 对应侧的顶点。
+
+每条被删三元组边，至多对应 $4H$ 条四元组边，因为缺少的坐标有四个位置，补入的输入至多有 $H$ 种。后文共作五轮筛选，每轮删边至多 $3\varepsilon m^3D$，取 $\varepsilon=10^{-4}$。所以剩下的四元组边数 $E_4$ 满足
+\[
+       E_4\ge r(H)_4-60\varepsilon Hm^3D
+            \ge (1/4-60\varepsilon)rH^4\gg rH^4.                   \tag{6}
+\]
+这里用了 $(H)_4\ge H^4/4$ 及 $m^3D\le rH^3$。
+
+\sect{3}{固定仿射不变量后的点线表示}{3 固定仿射不变量后的点线表示}
+\noindent 证明定理 2 的主要外部输入为 Lewko 的素域点线关联定理 [4, 定理 1]。对 $u$ 个点及 $v$ 条不同直线，关联数满足
+\[
+                  I\le 3(uv)^{2/3}+u+v+uv/p.                       \tag{7}
+\]
+对有序 $k$ 元组 $\boldsymbol x$，定义
+\[
+ \lambda(\boldsymbol x)=
+ \left(\frac{x_i-x_1}{x_2-x_1}\right)_{3\le i\le k}.
+\]
+两个元组的 $\lambda$ 相同，当且仅当存在可逆仿射映射把前者逐坐标送到后者。该映射由前两个坐标唯一确定。特别地，每条边保持 $\lambda$，且固定 $\lambda$ 后每侧至多有 $m^2$ 个顶点。
+
+\para{引理 1} 固定 $\lambda$，在 $G_3$ 或 $G_4$ 的两侧任取大小为 $a,b$ 的顶点集，则边数满足
+\[
+                        e\ll (ab)^{2/3}+a+b.                        \tag{8}
+\]
+\para{证明} 可设 $p$ 为奇素数。由 $y_1-y_2=c^2(x_1-x_2)$，两端差值属于同一平方类。每类固定代表 $\kappa$，并对每个差值固定一次开方选择，写为
+\[
+       x_1-x_2=\kappa t^2,\qquad y_1-y_2=\kappa s^2 .
+\]
+于是 $c=\pm s/t$。原边条件给出关联
+\[
+                 \frac{y_1}{s}=\frac{x_1}{t^2}s\ \pm\frac1t .
+\]
+右顶点给出点 $(s,y_1/s)$，左顶点给出斜率 $x_1/t^2$、截距 $\pm1/t$ 的两条直线。点确定 $y_1,y_2$，截距的平方确定 $t^2$，斜率再确定 $x_1,x_2$。固定的 $\lambda$ 确定其余坐标。因此同类内点不重、线不重，每个关联至多对应一条边。由于 $ab\le m^4$ 且 $p\ge m^{43/24}$，有 $ab/p\le (ab)^{2/3}$。分两类应用 (7) 即得 (8)。\doneproof
+
+\noindent 任意删点后，保留下来的边数仍受 (8) 控制。这个估计对两侧大小对称，故第 7 节中从任何一侧出发都可使用。
+
+\sect{4}{四元组边数与三元组计数}{4 四元组边数与三元组计数}
+\noindent 设 $\cH$ 是筛选中某一步留下的三元组图，顶点集为 $\cV$。令 $A_0=X,A_1=Y$，引入带有出发侧、到达侧的仿射映射
+\[
+ \ell=(i,j,f),\qquad i,j\in\{0,1\},\quad f(x)=ax+b,\quad a\ne0 .
+\]
+允许 $i=j$。令 $s_\ell=|\{x\in A_i:f(x)\in A_j\}|$，并定义
+\[
+ W_{\cH}(\ell)=\#\{v\in\cV_i:f(v)\in\cV_j\},\quad
+ \sigma_{\cH}(\ell)=W_{\cH}(\ell)^{1/3},\quad
+ Q(\cH)=\sum_\ell \sigma_{\cH}(\ell)^4 .                             \tag{9}
+\]
+其中 $f(v)$ 表示逐坐标作用，$\cV_i$ 表示第 $i$ 侧。显然 $\sigma_{\cH}(\ell)\le s_\ell$。每对 $\lambda$ 相同的有序顶点 $(v,w)$ 恰对应一个 $\ell$，记为 $\ell(v,w)$。交换两点得到逆映射，且 $W_{\cH}(\ell^{-1})=W_{\cH}(\ell)$。
+
+\para{引理 2} 按第 2 节规则保留下来的四元组边数满足
+\[
+                E_4\ll m^{8/3}Q(\cH)^{1/3}+m^4 .                    \tag{10}
+\]
+\para{证明} 对固定的 $\lambda$，记两侧留下的四元组数为 $a_\lambda,b_\lambda$。由 (8) 和 \Holder{} 不等式，
+\[
+ \begin{aligned}
+ E_4&\ll\sum_\lambda(a_\lambda b_\lambda)^{2/3}+m^4\\
+ &\ll \Big(\sum_\lambda a_\lambda\sum_\lambda b_\lambda
+                    \sum_\lambda a_\lambda b_\lambda\Big)^{1/3}+m^4,
+ \end{aligned}
+\]
+其中最后一个和数出所有同 $\lambda$ 的左右四元组对。按对应的 $\ell$ 分组，记某组的左四元组集合为 $B_\ell$。删去任一坐标后的投影均至多有 $W_{\cH}(\ell)$ 种。离散 \LW{} 不等式给出
+\[
+            |B_\ell|^3\le\prod_{i=1}^4|\pi_{\widehat i}B_\ell|
+                       \le W_{\cH}(\ell)^4.
+\]
+故 $\sum a_\lambda b_\lambda\le Q(\cH)$。另两项各不超过 $m^4$，引理得证。\doneproof
+
+\minor{为什么要保留 $W$} 删点后，仍把一个映射能连接的三元组数估为 $s_\ell^3$ 会丢掉筛选的效果。后文的递推始终使用当前图上的 $W_{\cH}(\ell)$。它既能控制四元组投影，也能在一次延伸中直接计数。
+
+\sect{5}{重合数的初始估计}{5 重合数的初始估计}
+\para{补证投影不等式} 取 $B$ 的四个投影的示性函数 $f_i(\boldsymbol x_{\widehat i})$。则
+\[
+ |B|\le\sum_{\boldsymbol x}\prod_{i=1}^4 f_i(\boldsymbol x_{\widehat i})
+ \le\prod_{i=1}^4\left(\sum_{\boldsymbol x_{\widehat i}} f_i^3\right)^{1/3}.
+\]
+第二步依次对 $x_1,x_2,x_3,x_4$ 求和。每次提出省略该变量的因子，对另三个因子用指数为 $3,3,3$ 的 \Holder{} 不等式。先前得到的立方根在下一次取立方时恰好消去，最终每个因子都是在其三个变量上的三次范数。
+
+\para{按仿射映射分层} 省略 $\cH$ 下标时，均表示当前图。定义
+\[
+ F_{\cH}(T)=\sum_{\sigma_{\cH}(\ell)\ge T} W_{\cH}(\ell),\qquad
+ S_0=8U .
+\]
+对任意 $T\ge S_0$，有
+\[
+   \#\{\ell:\sigma_{\cH}(\ell)\ge T\}\ll m^4/T^3,\qquad
+   \sum_{T\le\sigma_{\cH}(\ell)<2T} W_{\cH}(\ell)\ll m^4.             \tag{11}
+\]
+事实上，只需考虑 $T\le m$。在每对固定侧上，把 $s_\ell\ge T$ 的 $n$ 条仿射直线与 $A_i\times A_j$ 关联。由 (7)，
+\[
+ Tn\le 3m^{4/3}n^{2/3}+m^2+(1+m^2/p)n.
+\]
+最后一项至多为 $Tn/4$。解得 $n\ll m^4/T^3+m^2/T\ll m^4/T^3$。由 $\sigma\le s$ 得第一式，乘以 $(2T)^3$ 得第二式。按二倍区间求和即得 $F_{\cH}(S_0)\ll m^4\log(2m)$。
+
+\para{低于阈值的部分} 对于固定的出发侧和到达侧，一对不同输入和一对不同输出确定唯一可逆仿射映射，故 $\sum_\ell s_\ell(s_\ell-1)\le4m^4$。只要 $W>0$ 就有 $s\ge3$，因而
+\[
+        \sum_{\sigma<S_0}\sigma^4
+          \le S_0^2\sum_{W>0}s^2\ll m^4 U^2 .                      \tag{12}
+\]
+
+\sect{6}{一次筛选如何提高阈值}{6 一次筛选如何提高阈值}
+\noindent 对当前三元组图 $\cH$，定义
+\[
+ Z_{\cH}(v,T)=
+ |\{w\in\cV:\lambda(w)=\lambda(v),\ \sigma_{\cH}(\ell(v,w))\ge T\}|.
+\]
+每一对顶点恰好计入对应映射，故 $\sum_v Z_{\cH}(v,T)=F_{\cH}(T)$。删除顶点不会增加留下的顶点的 $Z$ 值。以下固定
+\[
+                M=m^3,\qquad J=64R,\qquad S_i=S_0 J^i .
+\]
+\para{引理 3} 设在当前图 $\cH$ 上给定权重 $B(v)\ge0$，且 $\sum_v B(v)\le B$，$B>0$。可删去至多 $3\varepsilon MD$ 条边及相应顶点，得到诱导子图 $\cH'$，使对所有满足
+\[
+          T>0,\qquad l\ge1,\qquad Z_{\cH}(v,T)\le l B(v)\quad(\forall v)
+\]
+的参数同时有
+\[
+       \boxed{\quad F_{\cH'}(JT)\ll
+                 \frac{l^2 B^2}{MD^3}+\frac{l B}{D}.\quad}          \tag{13}
+\]
+\noindent 这个引理把阈值从 $T$ 提高到 $JT$。若某些顶点能到达的终点很多，就给它们较大的 $B(v)$，要求它们在筛选后留下较高的度数。这使终点数不均匀时仍可求和。
+
+\para{证明} 设 $a(v)=1+MB(v)/B$。逐次删去当前度数小于 $\varepsilon D a(v)$ 的顶点，直至不能继续。因 $|\cV|\le2M$，有 $\sum_v a(v)\le3M$，故删边量符合要求。将剩余顶点的度数记为 $d_v$，则
+\[
+               d_v\ge\varepsilon D a(v),\qquad
+               Z_{\cH'}(v,T)\le (lB/M)a(v).                          \tag{14}
+\]
+下文的 $W,\sigma,F,Z$ 均在 $\cH'$ 上计算，权重 $a(v)$ 在删点过程中保持不变。
+
+\minor{选择方向} 令 $P=F(JT)$。在被计数的 $P$ 对有序顶点 $(v,w)$ 中，保留 $a(w)\ge a(v)$ 的那些。逆映射给出交换两点的双射，故至少保留 $P/2$ 对。对每对沿 $w$ 的每一条边走到 $z$，赋予这一步权重 $1/d_w$。同一对的所有延伸权重之和恰为 $1$。
+
+\sect{7}{按重合数估计延伸的权重}{7 按重合数估计延伸的权重}
+\noindent 固定 $\ell=\ell(v,w)=(i,j,f)$ 及末边标号 $c$。映射 $\ell'=\ell(v,z)$ 由这两个数据唯一确定，其函数部分为
+\[
+                 g_c\circ f\quad(j=0),\qquad
+                 g_c^{-1}\circ f\quad(j=1).
+\]
+若 $\sigma(\ell')<T$，在这个固定的 $(\ell,c)$ 下，延伸的数目至多为 $W(\ell')<T^3$。这是因为 $(v,z)$ 决定 $w=f(v)$，给定 $w,c$ 后末边也唯一。由 (14)，单次权重至多为 $1/(\varepsilon D)$。原映射最多有 $P/(JT)^3$ 个，故这部分权重至多为
+\[
+       \frac{P}{(JT)^3}\cdot\frac{mT^3}{\varepsilon D}
+       =\frac{P}{64^3\varepsilon}<\frac P8 .                         \tag{15}
+\]
+这里使用 $D=m/R^3$。因此至少 $3P/8$ 的权重落在 $\sigma(\ell')\ge T$ 的延伸上。
+
+\minor{固定起点再数末边} 记 $P_v$ 为从 $v$ 出发且通过方向筛选的 $w$ 数，$Z_v=Z(v,T)$。上述延伸对应于这两个集合之间的边。它们全在同一 $\lambda$ 类中。两集合均可能跨越左右两侧，故按 $w$ 所在侧分两次用 (8)。每条延伸的权重至多为 $1/(\varepsilon D a(v))$，从而
+\[
+ P\ll\frac1D\sum_v
+       \frac{(P_vZ_v)^{2/3}+P_v+Z_v}{a(v)}.
+\]
+由 $a(v)\ge1$、(14) 以及 $\sum_v P_v\le P$，上式主和满足
+\[
+ \sum_v\frac{(P_vZ_v)^{2/3}}{a(v)}
+       \le(lB/M)^{2/3}\sum_v P_v^{2/3}
+       \le(lB/M)^{2/3}(2M)^{1/3}P^{2/3}.
+\]
+两个线性项的和至多为 $P+2lB$。综上，
+\[
+       P\ll\frac{(lB)^{2/3}}{D M^{1/3}}P^{2/3}
+                       +\frac{P}{D}+\frac{lB}{D}.
+\]
+因 $D\ge m^{5/14}$，当 $m$ 足够大时可将 $O(P/D)$ 移至左边。若剩下的主项较大，除以 $P^{2/3}$ 再立方，否则直接用 $O(lB/D)$。这就证明了 (13)，$P=0$ 时结论显然。\doneproof
+
+\sect{8}{在第一层消去对数}{8 在第一层消去对数}
+\noindent 为估计 $Q$，直接累加 (11) 会留下 $\log(2m)$。我们先在 $S_1$ 以上取得幂次节省，再对 $S_0$ 到 $S_1$ 之间的区间赋予递增权重。这样做的依据是，(11) 在每个二倍区间内给出相同的上界，而四次矩比三次矩多出一个 $\sigma$ 因子，足以支付这些权重。
+
+\para{第一次筛选} 在原图 $G_3$ 上取 $B(v)=Z(v,S_0)$，由 (11) 可取 $B=C_0m^4\log(2m)$，其中 $C_0$ 是足够大的绝对常数。用引理 3，令 $l=1$，得到图 $\cH_0$，满足
+\[
+ F_{\cH_0}(S_1)
+      \ll m^4\left(\frac{\log^2(2m)}K+
+                         \frac{\log(2m)}D\right)\ll m^4 .            \tag{16}
+\]
+这里 $MD^3=m^4K$，且 (4) 保证 $K,D$ 都有固定的正幂下界。
+
+\para{带权求和} 取
+\[
+              b_0=\frac1{32},\qquad b_1=\frac18,\qquad
+              b_2=\frac38,\qquad b_3=\frac78.
+\]
+相邻两项满足 $2b_i<b_{i+1}$，并且全部小于 $1$。在任一图 $\cH$ 上定义
+\[
+ \begin{aligned}
+ \psi_i(t)&=\bl_{t\ge S_i}\min\{1,(t/S_{i+1})^{b_i}\},\\
+ B_i(v)&=\sum_{w:\lambda(w)=\lambda(v)}
+                   \psi_i\big(\sigma_{\cH}(\ell(v,w))\big),\\
+ J_i(\cH)&=\sum_v B_i(v)=\sum_{\ell} W_{\cH}(\ell)\psi_i(\sigma_{\cH}(\ell)).
+ \end{aligned}                                                        \tag{17}
+\]
+每个 $\psi_i$ 单调不减，故若继续删点，则 $J_i$ 不增。我们有
+\[
+                             J_0(\cH_0)\ll m^4.                      \tag{18}
+\]
+事实上，$\sigma\ge S_1$ 的贡献由 (16) 控制。对 $j\ge0$，在 $[2^{-j-1}S_1,2^{-j}S_1)$ 和 $[S_0,S_1)$ 的交集上，用 (11) 得到 $O(m^4 2^{-jb_0})$。若左端被截到 $S_0$，该交集仍包含于 $[S_0,2S_0)$。对 $j$ 求和即得 (18)。
+
+\sect{9}{其余四轮筛选}{9 其余四轮筛选}
+\noindent 记 $A^{*}_0=1$。用 $A^{*}_i$ 记录第 $i$ 层带权和相对于 $m^4$ 的上界。把 (13) 的两项分别除以 $m^4$，得到递推
+\[
+     A^{*}_{i+1}=\frac{(A^{*}_i)^2}{K}+\frac{A^{*}_i}{D}
+                      \qquad (0\le i\le3).                           \tag{19}
+\]
+依次从 $\cH_i$ 取得 $\cH_{i+1}$，使得
+\[
+ \begin{aligned}
+ J_i(\cH_i)&\ll m^4 A^{*}_i &&(0\le i\le3),\\
+ F_{\cH_4}(S_4)&\ll m^4 A^{*}_4 . &&
+ \end{aligned}                                                        \tag{20}
+\]
+\para{归纳证明} 初始情形是 (18)。假设已知 $J_i(\cH_i)$ 的上界，取权重 (17) 的 $B_i(v)$，再取 $B=C_i m^4 A^{*}_i$，使 $\sum_v B_i(v)\le B$。对 $S_i\le T\le S_{i+1}$，每个被 $Z(v,T)$ 计入的 $w$ 在 $B_i(v)$ 中至少贡献 $(T/S_{i+1})^{b_i}$。因此在引理 3 中可以取
+\[
+                 l=(S_{i+1}/T)^{b_i}.
+\]
+同一次筛选对所有这些 $T$ 都有效。令 $s=JT$，由 $MD^3=m^4K$ 得
+\[
+ F_{\cH_{i+1}}(s)\ll
+        m^4 A^{*}_{i+1}(S_{i+2}/s)^{2b_i},
+             \qquad S_{i+1}\le s\le S_{i+2}.                         \tag{21}
+\]
+当 $i\le2$ 时，在 $[2^{-j-1}S_{i+2},2^{-j}S_{i+2})$ 内，只考察 $\sigma\ge S_{i+1}$ 的部分。令 $s$ 等于截断后的左端，则 (21) 乘上权重上界后给出的贡献至多为
+\[
+           O\left(m^4 A^{*}_{i+1}\,
+                     2^{2b_i(j+1)-jb_{i+1}}\right).
+\]
+因 $b_{i+1}>2b_i$，级数收敛。$\sigma\ge S_{i+2}$ 的部分直接取 $s=S_{i+2}$，即得下一层的 $J_{i+1}$ 界。当 $i=3$ 时，只需在引理 3 中取 $T=S_3$、$l=1$，直接得到 $F_{\cH_4}(S_4)$ 的估计。这就完成了 (20)。\doneproof
+
+\minor{筛选次数} 从 $G_3$ 到 $\cH_0$ 用一次。从 $\cH_0$ 到 $\cH_4$ 再用四次。式 (21) 中改变 $s$ 只改变估计时用的 $l$，每轮删点的依据始终是该轮事先固定的 $B_i(v)$。
+
+\sect{10}{合并四次矩，完成证明}{10 合并四次矩，完成证明}
+\noindent 在最终图 $\cH_4$ 上，若 $S_i\le\sigma<S_{i+1}$，则 $\sigma\le S_{i+1}\psi_i(\sigma)$，因为 $b_i<1$。由单调性、(12)、(20) 及 $\sigma\le m$，
+\[
+ \begin{aligned}
+ Q(\cH_4)
+ &\ll m^4 U^2+\sum_{i=0}^3 S_{i+1}J_i(\cH_i)+m F_{\cH_4}(S_4)\\
+ &\ll m^4\left(U^2+\sum_{i=0}^3 UR^{i+1} A^{*}_i + m A^{*}_4\right).
+ \end{aligned}                                                        \tag{22}
+\]
+现证括号内为 $O(d^3)$。由 (4) 有 $D\ge K^2$、$D\ge R$、$K^4\ge R$。代入 (19) 得
+\[
+ A^{*}_1\ll K^{-1},\qquad A^{*}_2\ll K^{-3},\qquad
+ A^{*}_3\ll K^{-7}+D^{-1}K^{-3}\ll R^{-1}K^{-3}.
+\]
+第三式中间的两项也分别为 $O(m^{-1/2})$。故 $A^{*}_4\ll m^{-1}/K + m^{-1/2}/D\ll m^{-6/7}$，从而 $m A^{*}_4\ll m^{1/7}\le d^3$。因 $U\le R$ 且 $K\le R$，其余各项的和至多为常数乘以
+\[
+       \frac{UR^2}{K}+\frac{UR^3}{K^3}.
+\]
+这两项与 $d^3$ 的比值分别为
+\[
+       \frac{UR^{23}}{m^5}\le1,\qquad
+       \frac{UR^{42}}{m^9}\le1,                                      \tag{23}
+\]
+正好对应 (3) 中 $R$ 的两个限制。于是 $Q(\cH_4)\ll m^4d^3$。
+
+\para{回到标号数} 筛选五轮后，(6) 和 (10) 给出
+\[
+    rH^4\ll E_4\ll m^4d,\qquad r\rho^4\ll d.
+\]
+因此 $r\rho^3=r^{1/4}(r\rho^4)^{3/4}\ll m^{1/4}d^{3/4}=D$，这就证明了 (5)。由第 2 节的秩求和及第 1 节的下标单射，定理 2 与定理 1 均成立。\doneproof
+
+\sect{11}{指数从哪里来}{11 指数从哪里来}
+\noindent 先给出只用三元组的较短证明，再说明四元组估计里哪一项决定全区间的指数。
+
+\para{只用三元组可得 $5/9$} 暂令 $m=|A(I)|$。若 $p<m^{5/3}$，则 $m>L^{3/5}$。否则 $p\ge m^{5/3}$，仍足以吸收 (8) 证明中的 $ab/p$。用全部允许输入建立 $G_3$，在每个 $\lambda$ 类应用 (8) 并像 (10) 那样求和。三元组对直接由 $W$ 计数，故
+\[
+ \sum_c(h_c)_3\ll m^2\left(\sum_\ell W(\ell)\right)^{1/3}+m^3 .
+\]
+当 $\sigma<S_0$ 时用 $\sigma^3\le S_0s^2$，其余用 (11)，得到 $\sum_\ell W(\ell)\ll m^4(U+\log(2m))$。由 $h^3\ll(h)_3+1$ 和 \Holder{} 不等式，
+\[
+ N^9\ll m^{16}\big(U+\log(2m)\big)
+        \ll m^{18}/p +m^{16}\log(2m).
+\]
+对 $L\ge4$，在第一项占优时 $L\ll N$ 和 $p\ge L$ 给出 $L^{10}\ll m^{18}$。在第二项占优时用 $\log(2m)\ll m^{1/5}$，亦得 $L^9\ll m^{81/5}$。故总有 $m\gg L^{5/9}$，有界的 $L$ 直接处理即可。
+
+\para{四元组的关键项} 按 $p=m^{43/24}$ 的幂次边界计算，$U=R=m^{5/24}$，$K=m^{1/8}$，$D=m^{3/8}$，$d=m^{1/6}$。下表把 (22) 中除去 $m^4$ 后各项写成 $m$ 的幂，列出可取的指数上界。
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+$U^2$ & $UR$ & $UR^2 A^{*}_1$ & $UR^3 A^{*}_2$ & $UR^4 A^{*}_3$ & $m A^{*}_4$\\
+\midrule
+$5/12$ & $5/12$ & $\boldsymbol{1/2}$ & $11/24$ & $7/24$ & $-1/8$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent 所以第一轮带权筛选后的 $UR^2 A^{*}_1$ 恰与 $d^3$ 同阶。只改进后面几轮的估计，仍会留下 (23) 的第一个限制。这里说的是这套证明给出的上界，并未断言存在同时达到各步等号的集合。
+
+\sect{附录}{六个阶乘的乘积表示}{附录 六个阶乘的乘积表示}
+\para{推论} 对充分大的素数 $p$ 和每个 $\lambda\in\Fp^\times$，存在正整数 $n_i<p$ 使
+\[
+              \lambda\equiv n_1!\cdots n_6!\pmod p,\qquad
+              \max_i n_i\ll p^{1301/1414}.                            \tag{24}
+\]
+\noindent 这里将文献 [3, 第 3 节] 中的两项估计与定理 1 结合。该文由 $6/11$ 下界得到的下标指数是 $187/202$。
+
+\para{证明} 对 $2\le h<p/2$，记 $A=A([1,h])$，$a=|A|$，$b=|AA|$。由 [3] 式 (3)，
+\[
+                    ha\ll b^3/p + p^{1/4}b^{3/2}.
+\]
+由同文式 (5)、(6)，只要 $b h^{1/2}>C_1p^{5/4}$，每个非零剩余类就能表示成六个下标不超过 $2h$ 的阶乘之积，其中 $C_1$ 是绝对常数。若该条件不成立，则
+\[
+ ha\ll p^{11/4}h^{-3/2}+p^{17/8}h^{-3/4}
+            \ll p^{17/8}h^{-3/4}\qquad(h\ge p^{5/6}).
+\]
+令 $\beta=1301/1414$，取 $h=\lceil C_2 p^\beta\rceil$，其中 $C_2$ 为充分大的绝对常数。因 $25/28<\beta<34/35$，对充分大的 $p$ 有 $h^{35/34}\le p\le h^{28/25}$，且 $p^{5/6}\le h<p/2$。由 (1) 的中间一段，$a\gg p^{1/77}h^{42/77}$。从而
+\[
+ h^{7/4+42/77}\ll p^{17/8-1/77},\qquad
+              \frac{17/8-1/77}{7/4+42/77}=\frac{1301}{1414}.
+\]
+这与 $C_2$ 充分大矛盾，故上述充分条件成立。\doneproof
+
+\smallskip
+\noindent{\sffamily\bfseries\color{ink} 参考文献}\par
+\begingroup\small\linespread{1.19}\selectfont\raggedright
+\refitem{1}{T. F. Bloom, \href{https://www.erdosproblems.com/478}{\Erdos{} Problem \#478}. 题源为 \Erdos{} 与 Graham (1980)，第 96 页。}
+\refitem{2}{X. Hu, \href{https://arxiv.org/abs/2608.01781}{Factorial residues modulo a prime: beyond the square-root bound}, arXiv:2608.01781.}
+\refitem{3}{O. A. Agustín-Aquino and J. Hernández Santiago, \href{https://hexagonmath.org/pdf/2612.00593v1}{An all-prime $6/11$ bound for factorial residues and representation by products of six factorials}, Hexagon 2612.00593v1, §§2–3.}
+\refitem{4}{M. Lewko, \href{https://arxiv.org/abs/2609.27023v3}{A Szemerédi–Trotter Theorem in Arbitrary Fields}, arXiv:2609.27023v3, Theorem 1, (4).}
+\endgroup
+\end{document}

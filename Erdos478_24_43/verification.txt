@@ -1,0 +1,15 @@
+u = 0   R exponent = 3/14   terms in (22) after m^4: 0 3/14 5/14 3/7 5/14 1/7
+u = 3/19   R exponent = 4/19   terms in (22) after m^4: 6/19 7/19 9/19 9/19 6/19 -1/19
+u = 5/24   R exponent = 5/24   terms in (22) after m^4: 5/12 5/12 1/2 11/24 7/24 -1/8
+Full interval 24/43. Gain 54/7955. Six factorials: 1301/1414
+Factorial intervals: 9988 injected positions: 141472
+cases 48
+E3 9888
+E4 25488
+removed3 162
+kept4 25008
+pairs4 155592
+oriented 201132
+low_extensions 5364
+high_extensions 931794
+All checks passed.
