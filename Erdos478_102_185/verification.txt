@@ -1,0 +1,4 @@
+B powers: 66/17 12/5 11/3 11/3   Factorial power: 102/185
+Cases: 88   Total paired walks: 1634372
+Retained forward/reverse: 601232 677888   Below threshold: 1218
+All checks passed.

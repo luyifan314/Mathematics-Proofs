@@ -1,0 +1,250 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,mathtools}
+\usepackage[paperwidth=200mm,paperheight=257mm,left=22mm,right=22mm,top=21mm,bottom=19mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Noto Serif CJK SC}[BoldFont=Noto Serif CJK SC Bold,ItalicFont=Noto Serif CJK SC]
+\setsansfont{Noto Sans CJK SC}[BoldFont=Noto Sans CJK SC Bold]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.6pt
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3.1pt plus 0.4pt}
+\newfontfamily\latinfont{DejaVu Serif}
+\linespread{1.32}
+\emergencystretch=1.5em
+\newcommand{\Erdos}{{\latinfont Erdős}}
+\pagestyle{empty}\raggedbottom
+\newcommand{\sect}[1]{\par\noindent{\sffamily\bfseries\fontsize{16}{23}\selectfont #1}\par\vspace{3pt}}
+\newcommand{\para}[1]{\par\smallskip\noindent{\bfseries #1}\quad}
+\newcommand{\refitem}[2]{\par\noindent\hangindent=2.9em\makebox[2.9em][l]{[#1]}#2\par}
+\begin{document}
+\newcommand{\FT}{\mathbb F_p}
+\newcommand{\XX}{X^{(2)}}
+\newcommand{\YY}{Y^{(2)}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cW}{\mathcal W}
+\begin{center}
+{\sffamily\bfseries\fontsize{21}{29}\selectfont 模素数的不同阶乘值个数}\\[6pt]
+{\large 共用标号的三步游走与 $102/185$ 下界}\\[6pt]
+{\small \Erdos{} 第 478 题研究稿\qquad 2026 年 12 月 28 日}
+\end{center}
+
+\noindent 对素数 $p$ 及 $\{1,\ldots,p-1\}$ 中任意含 $L$ 个整数的区间 $I$，记
+\[
+ A(I)=\{n!\bmod p:n\in I\},\qquad A_p=A(\{1,\ldots,p-1\}).
+\]
+本文证明，对所有素数和上述区间，以绝对隐常数一致地有
+\[
+       \boxed{\quad |A(I)|\gg L^{102/185},\qquad
+                      |A_p|\gg p^{102/185}.\quad}                       \tag{1}
+\]
+文献 [3] 给出初始区间上的 $6/11$ 下界。本文的指数提高了 $12/2035$。第 478 题 [1] 所问的线性渐近式 $|A_p|\sim(1-e^{-1})p$ 仍未解决。
+
+\para{一般计数定理} 设 $m\ge1$ 为整数，$p\ge m^{5/3}$。设 $X,Y\subset\FT$ 和 $C\subset\FT^\times$ 的大小均至多为 $m$。令
+\[
+  g_c(x)=c+c^2x,\qquad
+  N=\#\{(x,c)\in X\times C:g_c(x)\in Y\}.
+\]
+则有
+\[
+                         N\ll m^{185/102}.                            \tag{2}
+\]
+由连续三个阶乘的恒等式 [2,3]，式 (2) 即可推出式 (1)，详见第 6 节。
+
+\para{证明思路} 在带标号的二部图上，同时走两条标号完全相同的三步游走。记这样的有序对数为 $B$，要求两个起点不同。第 1 节把目标归结为 $B\ll m^{66/17}$。第 2、3 节考察这些游走的前两步，按中间边选择方向。第 4 节用三步合成的仿射映射限制可到达的终点。第 5 节再对最后一步使用点线关联界，将两种限制合并。
+
+\para{外部输入} 全文的主要外部定理是 Lewko 的素域点线关联界 [4]。本稿供独立复核，未作首创性认定。
+\clearpage
+\sect{1\quad 两条游走共用三个标号}
+在 $X$ 和 $Y$ 的不交副本上建立二部图 $G$。对每个满足 $g_c(x)\in Y$ 的 $(x,c)$，从 $x$ 向 $g_c(x)$ 连一条标号为 $c$ 的无向边。边数为 $N$。保留不同标号的平行边。每个 $g_c$ 都可逆，因此给定顶点和标号，下一步至多有一种走法。
+
+令 $\tau=(c,b,a)\in C^3$。用 $t_\tau$ 表示下列游走的个数，允许立即沿原边返回。
+\[
+          x\xrightarrow{\ c\ } y_1
+           \xleftarrow{\ b\ } x_2
+           \xrightarrow{\ a\ } y.
+\]
+固定 $\tau$ 后，游走由起点唯一确定。令 $T=\sum_\tau t_\tau$。若 $N>0$，逐次删除当前度数小于 $N/(4m)$ 的顶点，删去的边数至多为 $N/2$。在剩余图上，先选从左侧出发的第一条边，再各走两步，得到
+\[
+                     T\ge \frac{N^3}{32m^2}.                         \tag{3}
+\]
+当 $N=0$ 时结论显然，以下可设 $N>0$。
+
+\para{成对顶点图} 令 $\XX=\{(x,x')\in X^2:x\ne x'\}$，类似定义 $\YY$。在这两侧之间建图 $K$。如果
+\[
+                (y,y')=(g_c(x),g_c(x')) ,
+\]
+就在 $(x,x')$ 与 $(y,y')$ 之间连一条标号 $c$ 的边。每条边都按标号计数。可逆性保证两个不同起点在同一步后仍然不同。
+
+从 $\XX$ 出发的三步游走总数 $B$ 因而满足精确等式
+\[
+       B=\sum_{\tau\in C^3} t_\tau(t_\tau-1)
+        =\sum_{\{v,w\}\in E(K)} d_v d_w .                           \tag{4}
+\]
+其中 $d_v$ 为顶点 $v$ 在 $K$ 中的度数。第二个等号按中间边计数，第一步和第三步各有一端可自由选择。倒转游走也表明从 $\YY$ 出发的总数为 $B$。
+
+对非负整数 $t$ 有 $t^2\le 2t(t-1)+1$。故由 (3) 和 Cauchy 不等式，
+\[
+      \frac{N^6}{m^7}\ll \frac{T^2}{m^3}
+                \le\sum_\tau t_\tau^2\le 2B+m^3.                    \tag{5}
+\]
+\clearpage
+\sect{2\quad 成对顶点图的点线表示}
+下文可设 $p$ 为奇素数。对素域中的 $u$ 个点与 $v$ 条不同直线，文献 [4] 的定理 1 给出关联数上界
+\[
+       I\ll (uv)^{2/3}+u+v+uv/p .
+\]
+本文用到的每一组点线都满足 $uv\le 2m^5$。由 $p\ge m^{5/3}$，最后一项被第一项吸收。
+
+\para{引理 1} 对 $K$ 两侧任意大小为 $u,v$ 的顶点子集，二者之间的边数满足
+\[
+                    e_K\ll (uv)^{2/3}+u+v.                           \tag{6}
+\]
+
+\para{证明} 由 $y-y'=c^2(x-x')$，边的两端对应的非零差属于同一平方类。对两个平方类分别固定代表 $\kappa$，对每个非零差固定一次平方根选择，写成
+\[
+                  x-x'=\kappa d^2,\qquad y-y'=\kappa e^2 .
+\]
+此处 $d,e$ 是域元素。于是 $c=\pm e/d$，所以
+\[
+                     y/e=(x/d^2)e\pm 1/d.
+\]
+右边顶点给出点 $(e,y/e)$，左边顶点给出斜率为 $x/d^2$、截距为 $\pm1/d$ 的两条直线。由点可恢复右顶点。由截距的平方恢复 $d^2$，进而由斜率恢复 $x$ 和 $x'$，固定的根选择又确定符号。因此同一类内没有重线。每一关联至多给出一个 $c$。分两类应用点线关联界即得 (6)。\hfill$\square$
+
+\para{立即回退的代价} 取两侧全部顶点得 $|E(K)|\ll m^{8/3}$。由于固定一个标号时每个顶点至多有一条边，$d_v\le m$。相邻两个标号相同等价于立即沿原边返回。从 $\XX$ 出发的游走中，第一、二步回退者和第二、三步回退者的总数至多为
+\[
+             \sum_{v\in V(K)} d_v^2
+                \le 2m|E(K)|\ll m^{11/3}.                          \tag{7}
+\]
+这里允许把连续两次回退的游走重复计入上界。此后只对不立即回退的游走限制二步终点的重数。
+\clearpage
+\sect{3\quad 根据中间边选择计数方向}
+\para{引理 2} 若 $B>0$，可将 $K$ 的每条边分配给它的一个端点，使每个顶点获配的边数至多为 $D=O(B^{1/6})$。
+
+\para{证明} 考虑 $K$ 的任一非空子图，记顶点数为 $q$，最小度数为 $d$。由 (6)，
+\[
+                   qd/2\le |E_{\rm sub}|\ll q^{4/3}+q .
+\]
+若 $d$ 大于某个绝对常数，则 $q\gg d^3$。由 (4)，子图的每条边对全图的 $B$ 至少贡献 $d^2$，因此
+\[
+                 B\ge |E_{\rm sub}|d^2\ge qd^3/2\gg d^6 .
+\]
+若 $d$ 有界，由 $B\ge1$ 也得 $d\ll B^{1/6}$。逐次移除当前度数最小的顶点，并把它在移除时的所有剩余边分配给它，即得结论。\hfill$\square$
+
+\para{方向规则} 每条从 $\XX$ 出发的三步游走，按其中间边的分配结果，取使获配端点成为第一个中间顶点的方向。必要时将游走倒转。于是每条游走在以下两个方向中恰好计一次。
+\[
+ \XX\longrightarrow\YY\longrightarrow\XX\longrightarrow\YY,
+ \qquad
+ \YY\longrightarrow\XX\longrightarrow\YY\longrightarrow\XX .
+\]
+固定其中一个方向。令 $f(w)$ 为顶点 $w$ 获配的边数。对该方向的每个起点 $v$，令 $P_v$ 为从 $v$ 到 $w$ 后沿 $w$ 获配的边再走一步的走法总数。允许回退，以便得到上界。按重数求和有
+\[
+             P_v=\sum_{w\sim v} f(w)\le Dd_v,\qquad
+             \sum_v d_v P_v\le \sum_{v\sim w}d_vd_w=B .
+\]
+后一个求和中 $v$ 限定在出发侧，每条边只出现一次，且 $f(w)\le d_w$。相乘求和并用出发侧至多有 $m^2$ 个顶点，得到
+\[
+       \boxed{\ \sum_v P_v^2\ll B^{7/6},\qquad
+                  \sum_v P_v\ll mB^{7/12}.\ }                       \tag{8}
+\]
+这一步不要求各顶点的度数相近。
+\clearpage
+\sect{4\quad 许多起点共用的仿射映射}
+仍从 $\XX$ 一侧定义标号三元组 $\tau=(c,b,a)$，记
+\[
+       L_\tau=g_a\circ g_b^{-1}\circ g_c,\qquad
+       A=\tfrac12(B/m^3)^{1/2}.
+\]
+先丢去所有 $t_\tau<A$ 的游走对。由 (4)，它们至多占
+\[
+                    \sum_{t_\tau<A} t_\tau(t_\tau-1)
+                      \le m^3 A^2=B/4 .                              \tag{9}
+\]
+令 $\cL$ 为其余三元组产生的\textbf{不同}仿射映射的集合。设
+\[
+                  s(L)=|\{x\in X:L(x)\in Y\}| .
+\]
+真实游走的起点必在这个集合中，因此 $s(L_\tau)\ge t_\tau$。每个 $L\in\cL$ 均有 $s(L)\ge A$，且 $|\cL|\le m^3$。
+
+\para{引理 3} 上述映射满足
+\[
+                  \sum_{L\in\cL}s(L)^2\ll m^4/A.                    \tag{10}
+\]
+\para{证明} 对 $\cL$ 中任意 $n>0$ 个映射，把它们的图像直线与点集 $X\times Y$ 关联，得到
+\[
+          \sum_L s(L)\ll m^{4/3}n^{2/3}+m^2+n
+                        \ll m^{4/3}n^{2/3}\quad(m\le n\le m^3).
+\]
+当 $n<m$ 时，用 $nm\le m^{4/3}n^{2/3}$ 得同样结论。故满足 $s(L)\ge t$ 的映射数至多为 $O(m^4/t^3)$。按区间 $[2^j A,2^{j+1} A)$ 求和，各段至多贡献 $O(m^4/(2^j A))$，由几何级数得 (10)。\hfill$\square$
+
+\para{两种方向的终点} 对第 3 节任一固定方向，记 $Z_v$ 为从 $v$ 出发、用上述映射同时作用于两个坐标后可到达的不同终点数。正向用 $L$，反向用 $L^{-1}$，只保留落在对侧顶点集中的终点。可逆性保证反向也有恰好 $s(L)$ 个允许的单点起点。于是
+\[
+       \boxed{\ \sum_v Z_v\le\sum_{L\in\cL}s(L)(s(L)-1)
+                         \ll m^{11/2} B^{-1/2}.\ }                   \tag{11}
+\]
+同一终点可由多个三元组产生。下一节对最后一条边计数，处理这一重数。
+\clearpage
+\sect{5\quad 最后一步的关联数与指数合并}
+\para{二步终点至多两重} 在 $K$ 中固定起点和走两步后的顶点，要求这两步不立即回退。若从 $\XX$ 出发，两个不同输入及其输出唯一确定仿射映射
+\[
+         g_b^{-1}g_c(x)=r^2x+(r-1)/b,\qquad r=c/b\ne1 .
+\]
+斜率至多给出两个 $r$，对每个 $r$，非零截距唯一确定 $b$ 和 $c$。从 $\YY$ 出发时，同理使用
+\[
+         g_b g_c^{-1}(y)=r^2y+b(1-r),\qquad r=b/c\ne1.
+\]
+给定标号和起点后，两步游走唯一。故两个方向的重数都至多为二。
+
+\para{只数最后一条边} 丢去式 (7)、(9) 中的游走，按第 3 节的方向规则分类。固定一个方向和起点 $v$。第二步结束时的顶点至多有 $P_v$ 个，最后一步结束时的顶点至多有 $Z_v$ 个。由 (6)，这两集合之间的边至多有
+\[
+                   O\big((P_v Z_v)^{2/3}+P_v+Z_v\big)
+\]
+条。每条这样的末边至多接在两种允许的前两步之后。用 Hölder 不等式、(8) 和 (11)，对主项求和得
+\[
+ \begin{aligned}
+      \sum_v(P_v Z_v)^{2/3}
+      &\le \left(\sum_v P_v^2\right)^{1/3}
+             \left(\sum_v Z_v\right)^{2/3}\\
+      &\ll B^{7/18}\big(m^{11/2}B^{-1/2}\big)^{2/3}
+        =m^{11/3}B^{1/18}.
+ \end{aligned}
+\]
+两方向相加，移去 $B/4$，并用 $B\ge1$ 吸收 (7)，得到
+\[
+       B\ll m^{11/3}B^{1/18}+mB^{7/12}+m^{11/2}B^{-1/2}.            \tag{12}
+\]
+按最大项分别解得 $B\ll m^{66/17},\,m^{12/5},\,m^{11/3}$ 中的相应上界。故总有 $B\ll m^{66/17}$，当 $B=0$ 时亦然。由 (5)，
+\[
+            N^6\ll m^{7+66/17}=m^{185/17},
+           \qquad \boxed{\ N\ll m^{185/102}.\ }                     \tag{13}
+\]
+这就证明了一般计数定理。
+\clearpage
+\sect{6\quad 从计数定理回到真实阶乘}
+令 $I\subseteq\{1,\ldots,p-1\}$ 是含 $L$ 个整数的区间。记 $F_n=n!\bmod p$，令
+\[
+         A(I)=\{F_n:n\in I\},\qquad m=|A(I)|,\qquad
+         X=A(I)^{-1},\quad C=Y=A(I).
+\]
+这些阶乘全部非零。当 $n,n+1,n+2\in I$ 时，令 $x=F_n^{-1}$，$c=F_{n+1}$，则
+\[
+           cx=n+1,\qquad
+           g_c(x)=c(1+cx)=(n+2)F_{n+1}=F_{n+2}\in Y .
+\]
+由于 $cx$ 恢复下标 $n+1$，不同下标提供不同的 $(x,c)$。因此 $N\ge L-2$。
+
+如果 $p\ge m^{5/3}$，由 (13) 有 $L-2\ll m^{185/102}$，从而 $m\gg L^{102/185}$。有界的 $L$ 可调整绝对常数处理。如果 $p<m^{5/3}$，直接有 $m>p^{3/5}\ge L^{3/5}$。取 $I=\{1,\ldots,p-1\}$ 即得
+\[
+          \boxed{\ |A_p|\gg p^{102/185},\qquad
+                   \frac{102}{185}=\frac6{11}+\frac{12}{2035}.\ }     \tag{14}
+\]
+指数为 $0.551351351\ldots$，比前稿的 $136/249$ 提高 $238/46065$。证明只需从真实阶乘中取得上述 $L-2$ 条边。随后的游走允许连接来自不同下标的边，因而无需对相隔较远的阶乘作独立性假设。
+
+\medskip
+\noindent{\sffamily\bfseries\large 参考文献}\par
+\small\raggedright
+\refitem{1}{T. F. Bloom, \href{https://www.erdosproblems.com/478}{\Erdos{} Problem \#478}. 题源为 \Erdos{}--Graham, Old and New Problems and Results in Combinatorial Number Theory, 1980, p. 96.}
+\refitem{2}{X. Hu, \href{https://arxiv.org/abs/2608.01781}{Factorial residues modulo a prime: beyond the square-root bound}. arXiv:2608.01781. 连续阶乘的仿射关系。}
+\refitem{3}{O. A. Agustín-Aquino and J. Hernández Santiago, \href{https://hexagonmath.org/pdf/2612.00593v1}{An all-prime $6/11$ bound for factorial residues and representation by products of six factorials}. Hexagon 2612.00593v1, §2.}
+\refitem{4}{M. Lewko, \href{https://arxiv.org/abs/2609.27023}{A Szemerédi--Trotter Theorem in Arbitrary Fields}. arXiv:2609.27023v3, Theorem 1, (4).}
+\end{document}
