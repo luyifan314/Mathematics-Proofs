@@ -1,0 +1,378 @@
+% XeLaTeX; fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=23mm,bottom=21mm,left=22mm,right=22mm,headheight=17pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,fontspec,tikz,fancyhdr,hyperref}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{172C43}
+\definecolor{sea}{HTML}{006964}
+\definecolor{note}{HTML}{486074}
+\definecolor{rust}{HTML}{A04418}
+\definecolor{pale}{HTML}{E6F3F0}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={三次半扭转莫比乌斯纸带的长宽比下界 1.905}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{note}几何与拓扑\quad \textcolor{sea}{/}\quad 莫比乌斯纸带}
+\fancyhead[R]{\small\sffamily\color{note}三次半扭转\quad \textcolor{sea}{下界}}
+\fancyfoot[L]{\small\color{note}计算机辅助证明\quad 研究稿}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.20}\raggedbottom
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{19}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\head}[2]{\par\vspace{4pt}{\sffamily\bfseries\fontsize{14}{19}\selectfont\textcolor{sea}{#1}\quad #2\par}}
+\newcommand{\key}[1]{\textcolor{sea}{\sffamily\bfseries #1}\enspace}
+\newcommand{\captionline}[1]{{\small\color{note}#1\par}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\U}{\mathcal U}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\sd}{\sqrt{1+t^2}}
+\newcommand{\cpp}{\texttt{verify.cpp}}
+\newcommand{\myspacing}{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}}
+\begin{document}
+\color{ink}\myspacing
+\titleline{三次半扭转莫比乌斯纸带的长宽比下界}
+将长方形的两条短边反向粘合，要求所得平坦纸带光滑、等距地嵌入 \(\RR^3\)。记中线为 \(C\)，边界为 \(K\)，以 \(n=|\lk(C,K)|\) 计半扭转次数。记中线不打结且 \(n=3\) 的纸带长宽比下确界为 \(\lambda_3\)。
+
+\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+\key{定理}若长宽比不超过 \(\boldsymbol{381/200=1.905}\)，则 \(n=1\)。因而
+\[
+ \boxed{\lambda_3\ge \frac{381}{200}} .
+\]
+每一条三次半扭转纸带都满足严格不等式。定理本身不要求中线不打结。}}\par\endgroup
+
+本文把所附原稿的下界 \(7/4\) 提高了 \(31/200\)。证明的几何估计和拓扑部分在正文中给出。第 8 页的有限区间核验是证明的一部分。本文未确定最优值，也未对原稿的上界作独立认证。
+
+\head{1}{从一折、两折的证明出发}
+Schwartz 的一折证明给出贯穿纸带的直母线族和一对 T 形母线 [1]。Montgomery 与 Schwartz 在两折的圆柱问题中把两条边界上的相应弧段配对估长 [2]。莫比乌斯带的边界连通，本文把同一条母线的两个端点配对，得到第 5 页的两个距离亏损的乘积界。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.02,line cap=round,line join=round]
+\coordinate(A)at(0,0);\coordinate(B)at(4.2,0);\coordinate(D)at(1.86,3.45);\coordinate(E)at(1.86,.32);
+\draw[note,dashed](A)--(D)--(B);
+\draw[sea,very thick](A)--node[below=4pt]{$a$}(B);
+\draw[rust,very thick](E)--node[right]{$b$}(D);
+\draw[rust,dotted](E)--(1.86,0);
+\draw[<->,note](-.75,0)--node[left]{$H$}(-.75,3.45);
+\draw[note,dashed](-.75,3.45)--(D);
+\draw[<->,note](0,-.74)--node[below]{$x$}(1.86,-.74)--node[below]{$y$}(4.2,-.74);
+\foreach \p/\z in{A/left,B/right,E/above left,D/above}{\fill(\p)circle(1.5pt)node[\z]{$\p$};}
+\begin{scope}[shift={(8.6,0)}]
+\coordinate(A)at(0,0);\coordinate(E)at(2.16,0);\coordinate(B)at(-1.57,3.45);\coordinate(D)at(1.83,3.45);
+\fill[pale](A)--(B)--(D)--(E)--cycle;
+\draw[sea,very thick](A)--(B);\draw[rust,very thick](D)--(E);
+\draw[thick](B)--node[above=14pt]{$h+u$}(D) (A)--node[below=14pt]{$w$}(E);
+\draw[note,dashed](A)--(D);
+\draw[note](-.04,0)--(-.65,0) (-1.57,3.45)--(-2.1,3.45);
+\draw[<->,note](-2,0)--node[left]{$1$}(-2,3.45);
+\coordinate(Q)at(.86,0);\coordinate(R)at(.56,3.45);
+\draw[sea,thick](Q)--(R);
+\foreach \p/\z in{A/below left,B/above left,E/below right,D/above right,Q/below,R/above}{\fill(\p)circle(1.5pt)node[\z]{$\p$};}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\captionline{左图为 T 形母线所在平面。右图为两条母线之间的一块展开梯形，虚线是纸内对角线，\(QR\) 是中间母线。}
+
+\key{证明的关键}在三片纸的投影中找一个共同区域。每片上可以有许多连通部分投到这里，只须找出唯一有非零映射度的部分。其余部分与另外两片的有向交数在求和后相消。这一步把对全部交点位置的控制换成了有限个开圆盘相交条件。
+\newpage
+
+\titleline{四个端点与三个纸上三角形}
+\head{2}{把几何参数降到四个}
+若原来的长宽比小于 \(L=381/200\)，沿中线对称裁窄至长宽比恰为 \(L\)。新旧边界在中线的补空间同伦，环绕数不变。再缩放至宽为 \(1\)。此后固定这个 \(L\)。
+
+任取两边界点，记空间距离为 \(d\)，较短边界弧长为 \(s\le L\)。把点画在展开图的同一长边或两条对边，得 \(d\le s\) 和 \(d^2\le1+(L-s)^2\)。因而
+\[
+ d\le D_0=\frac{L^2+1}{2L},\qquad M=\sqrt{D_0^2-1}=\frac{L^2-1}{2L}<0.691. \tag{1}
+\]
+由 [1] 的命题 2.2 和 T 形引理，在同一连续母线族中取两条不相交、共面且支撑线垂直的母线。取坐标如第 1 页，\(A=(0,0), B=(a,0), D=(x,H), E=(x,e)\)，其中 \(H=b+e,\ e>0,\ b=|DE|\ge1\)。因两线段不相交，至少一条的支撑线交点在该线段之外，可把这条选为 \(DE\)。由 (1)，\(|x|,|a-x|\le M\)。故 \(x,y=a-x>0\)，可交换左右令 \(x\le y\)。
+
+设 \(AB\) 的纸上纵向跨度的绝对值为 \(h\)，则 \(a=\sqrt{1+h^2}\)，\(h\le M\)。边界上的两条 \(AB\) 弧长为 \(L\pm h\)。经过 \(D\) 的弧长至少是
+\(\sqrt{a^2+4H^2}>L\)，所以它是长弧，且
+\[
+ h\ge(5-L^2)/(2L).
+\]
+两母线在纸上不相交而且横贯带宽，端点在边界上交替。沿 \(A,E,B,D\) 的方向展开，取 \(A=(0,0),B=(-h,1),D=(u,1),E=(u+k,0)\)。定义
+\[
+ v=L-h-u,\quad w=u+k,\quad r=v-k,\quad b=\sqrt{1+k^2}.
+\]
+四段边界弧 \(AE,EB,BD,DA\) 的长度依次为 \(w,r,L-v,L-u\)。后两段各长至少 \(1\)，总长为 \(L+h\)，故 \(u,v>0\)。比较纸内、边界两种路径的长度，得到
+\[
+ \begin{gathered}
+ x+y=a,\quad a-M\le x\le a/2,\quad w\ge x,\quad r\ge y,\quad |k|\le M,\\
+ x^2+b^2\le x^2+H^2\le\min\{1+u^2,(L-u)^2\},\\
+ y^2+b^2\le y^2+H^2\le\min\{1+v^2,(L-v)^2\}. \tag{2}
+ \end{gathered}
+\]
+\head{3}{剖分与记号}
+对 \(i\in\{A,B,D\}\)，用 \(K_i\) 表示对面两顶点间不经 \(i\) 的边界弧，用 \(J_i\) 表示连接它们的跨带宽纸内直线段。三条 \(J_i\) 依次分出三片，以 \(K_i\) 为底的记为 \(T_i\)。以下坐标逐片独立给出，纸上两腰是 \(J_j,J_k\)。
+\begin{center}\small
+\begin{tabular}{ccccc}\toprule
+纸片&左底点&右底点&顶点&底长\\\midrule
+\(T_D\)&\(A=(-u,0)\)&\(B=(v,0)\)&\(D=(0,1)\)&\(L-h\)\\
+\(T_B\)&\(A=(-h,0)\)&\(D=(v,0)\)&\(B=(0,1)\)&\(L-u\)\\
+\(T_A\)&\(B=(-h,0)\)&\(D=(u,0)\)&\(A=(0,1)\)&\(L-v\)\\\bottomrule
+\end{tabular}
+\end{center}
+\captionline{表中 \(T_D\) 的底边还标出 \(E=(k,0)\)。把两块梯形分别沿 \(AD,BD\) 的纸内对角线剖开，沿 \(DE\) 合并相邻的两半，即得此表。}
+\newpage
+
+\titleline{用三个颜色找出有非零度的部分}
+设 \(\pi\) 为向 T 形平面的正投影。我们要构造三个仿射函数 \(g_A,g_B,g_D\)，其梯度为单位向量且正张成整个平面，即存在严格正的权使三个梯度的加权和为零，且梯度不共线。要求
+\[
+                 g_i\le0\quad\text{在 }\pi(K_i\cup J_i)\text{ 上}. \tag{3}
+\]
+写 \(\U=\{g_A>0,g_B>0,g_D>0\}\)，\(U_i=\{g_j>0,g_k>0\}\)。说空间点满足某个条件，指其投影满足该条件。
+
+\head{4}{标号判据}
+将每个 \(T_i\) 进一步剖分为小三角形。给剖分的每个顶点 \(P\) 一个颜色 \(c(P)\in\{A,B,D\}\) 和半径 \(s_P>0\)，使 \(g_{c(P)}(\pi P)\ge s_P\)。三个原顶点各用自己的颜色。每条原边上的颜色从一端变到另一端恰一次，只出现两端的颜色。再要求
+\[
+ \begin{array}{l}
+ \text{每个小三角形三个顶点的纸上开圆盘有公共点，}\\
+ \text{每片 }T_i\text{ 恰有一个小三角形的三色齐全。}
+ \end{array} \tag{4}
+\]
+这里圆盘用该片的平面坐标。投影、纸面到空间的距离都不增加，所以在盘内相应的 \(g\) 严格为正。三色小三角形立即给出 \(\U\ne\varnothing\)。
+
+\key{结论}每片中 \(\pi^{-1}(\U)\) 恰有一个连通分支对 \(\U\) 的投影度为 \(1\)，其余分支的度为 \(0\)。各片定向取成外边 \(K_i\) 与边界 \(K\) 同向，必要时统一改变方向。
+
+\key{证明}用上述正权 \(\alpha_i\) 作仿射坐标 \(\alpha_i g_i/\sum_j\alpha_j g_j\)。分母是正常数，因此这把 \(\U\) 仿射地映到标准单形内部。将三个坐标取正部后再除以正部之和，得全平面到闭单形的连续映射。它与投影复合，记为 \(F\)。\(F\) 在原边上落入对应的单形边，理由是 (3)。
+
+在每条小边内部选一点同时落在两端的盘中，在每个小三角形内部选一点同时落在三个盘中。可先把公共点正投影到闭边或闭三角形，再向内微移。由此作重心剖分，用实际选点代替中点和重心。每个原剖分顶点 \(P\) 周围的小面拼成一个闭区域 \(Z_P\)。每个这样的小面由 \(P\)、相邻边上选点、相邻三角形内选点张成，三点都在 \(P\) 的盘中，故整个 \(Z_P\) 都在此盘中。
+
+三种颜色的闭区域同时相遇，只可能在三色小三角形的内选点 \(S\)。取 \(S\) 在 \(\pi^{-1}(\U)\) 内的一个小开圆邻域。把各 \(Z_P\) 在纸片中略微加厚，使它们仍在相应的盘中，且三色交集仍在该邻域中。这由有限性和紧致性保证。以到各加厚区域之补集的距离为权，按颜色相加再归一，得映射 \(G\) 到闭单形。\(G\) 的正坐标必是 \(F\) 的正坐标。
+
+\begin{center}
+\begin{tikzpicture}[scale=.83, line join=round, line cap=round]
+\coordinate(a)at(0,0);\coordinate(b)at(4,0);\coordinate(d)at(1.6,2.8);
+\coordinate(p)at(1.8,0);\coordinate(q)at(2.92,1.26);\coordinate(r)at(.74,1.295);\coordinate(s)at(1.9,.97);
+\fill[sea!14](a)--(p)--(s)--(r)--cycle;
+\fill[rust!15](b)--(q)--(s)--(p)--cycle;
+\fill[blue!9](d)--(r)--(s)--(q)--cycle;
+\draw[note,dashed](a)--(s)--(b) (s)--(d);
+\draw[thick](a)--(b)--(d)--cycle;
+\draw[thick,sea](p)--(s)--(q) (s)--(r);
+\foreach \j in{a,b,d,p,q,r,s}{\fill(\j)circle(1.4pt);}
+\node[left]at(a){$A$};\node[right]at(b){$B$};\node[above]at(d){$D$};\node[above right]at(s){$S$};
+\node at(9,1.4){\parbox{6.6cm}{\small\color{note}三色小三角形的三个顶点区域。每块由两个小面组成，三块仅在内选点 \(S\) 相遇。绿色线段给出了可同时保持两个颜色为正的路径。}};
+\end{tikzpicture}
+\end{center}
+\newpage
+
+\titleline{从映射度到环绕数}
+于是直线同伦 \(F\to G\) 在 \(\pi^{-1}(\U)\) 之外始终落在单形边界。\(F\) 在整片上的度为 \(1\)，因为三条边可沿单形边线性拉直，外边方向给出相同的循环次序。任一分支的边界也始终映入单形边界，故可逐分支使用度的同伦不变性。这里原顶点的循环次序在三片中均与边界方向一致，并统一选取靶单形的定向。只有包含 \(S\) 的分支能在 \(G\) 下碰到单形内部，所以该分支的度为 \(1\)。称它为主分支。
+
+\key{通往公共边的路}从三色小三角形的内选点出发，走到颜色为 \(j,k\) 的小边选点。穿入下一小三角形时，若还在片内，必恰有第二条 \(j,k\) 小边。顺次连接小边选点和三角形内选点，每段都同时在两种颜色的盘内。有限图中这条从度一端点出发的路只能在边界终止，且所到的正是原边上唯一的 \(j,k\) 变色处。故路在 \(U_i\) 内。两片沿公共边 \(J_i\) 取相同的边上选点，即可把两个主分支连通。下文的剖分都不细分 \(J_i\)。
+
+\head{5}{零度分支不影响排序}
+在 \(\U\) 取三片投影的共同正则值 \(O\)，令 \(\ell\) 为其上方的整条有向竖线。交点有限。对不同片中的两个分支 \(P,Q\)，记 \(d_P,d_Q\) 为度。取 \(Y\in Q\cap\ell\)，令 \(N_{PQ}\) 为 \(Y\) 下方 \(P\) 的交点符号和。这个数不依赖 \(Y\)。沿 \(Q\) 内的路移动线段上端，从足够低的固定高度向上作竖线段。它不遇 \(P\) 的相对边界，两端不遇 \(P\)，故有向交数不变。此处在开柱 \(\pi^{-1}(\U)\) 中计算，路径的投影是 \(\U\) 内的紧集。
+
+把两分支的交点两两配对，按上下关系分组，就有
+\[
+ d_QN_{PQ}+d_PN_{QP}=d_Pd_Q. \tag{5}
+\]
+若 \(Q\) 为主分支而 \(P\) 的度为零，得 \(N_{PQ}=0\)。未遇 \(\ell\) 的分支自然无贡献。故在主分支交点下方计数时，只须计算另一片的主分支。
+
+只看三个主分支。最低与最高交点不能同属一支，否则另一支在它们下方的符号和分别为 \(0,1\)。将最低、居间、最高的三支依次编号 \(1,2,3\)，并同步重标原三角形及顶点。由两极交点和 (5)，
+\[
+ N_{12}=N_{13}=N_{23}=1,\qquad N_{21}=N_{31}=N_{32}=0. \tag{6}
+\]
+\head{6}{计算环绕数}
+每支取一点 \(P_j\in\ell\)，按 \(1\to2\to3\to1\) 连接。由主分支内的路和上述通往 \(J_i\) 的路，得到 \(\gamma_{jk}\subset U_i\)，不碰 \(T_i\)。整圈在纸带内部依次跨三条内边，展开后前进一个周期，故与中线同伦，至多反向。
+
+用竖线段 \(P_kP_j\) 闭合为 \(B_{jk}\)。凸集 \(U_i\) 的竖直原像与 \(K-\partial T_i\) 不交，因该链只用 \(K_j,K_k,J_j,J_k\)。所以
+\[
+ \lk(B_{jk},K)=\lk(B_{jk},\partial T_i)=B_{jk}\cdot T_i=N_{ij}-N_{ik}.
+\]
+三个竖线段作为有向链相消。由 (6) 三项之和的绝对值恰为 \(1\)。
+\newpage
+
+\titleline{用一条母线同时限制两段边界}
+\head{7}{距离亏损的乘积界}
+下面构造满足 (3)、(4) 的函数和剖分。先控制 \(AE\) 弧向三角形内部偏移的程度。用 \(X\) 表示从 \(A\) 起向右的水平坐标，\(Y\) 表示相对 \(E\) 向上的高度。对弧上距 \(A\) 弧长为 \(p\) 的点 \(Q\)，写
+\(\pi Q=(X,e+Y)\)。同一母线的另一端 \(R\) 在 \(BD\) 弧上，设 \(BR\) 的弧长为 \(s\)，令
+\[
+ m=L-v=h+u,\qquad f=s/m,\qquad \ell_0=|QR|=\sqrt{1+(h+p-s)^2}.
+\]
+纸上坐标直接给出上式。记
+\[
+ \begin{aligned}
+ d_0&=1+(h+p)^2-|QB|^2,&
+ d_1&=1+(u-p)^2-|QD|^2,\\
+ \Delta&=m^2-|BD|^2,&
+ \bar R&=(1-f)B+fD .
+ \end{aligned}
+\]
+这三个差非负。两个端点到 \(R\) 的空间距离不超过对应弧长，故
+\[
+ |R-\bar R|^2=(1-f)|R-B|^2+f|R-D|^2-f(1-f)|B-D|^2
+ \le f(1-f)\Delta .
+\]
+同一恒等式用于 \(Q\)，并在纸上展开平方，得
+\[
+ |Q-\bar R|^2=\ell_0^2-(1-f)d_0-fd_1+f(1-f)\Delta .
+\]
+由 \(|Q-\bar R|\ge\ell_0-\sqrt{f(1-f)\Delta}>0\)（\(m<L<2,\ \ell_0\ge1\)），
+\[
+ 2\sqrt{f(1-f)d_0d_1}\le (1-f)d_0+fd_1
+ \le2\ell_0\sqrt{f(1-f)\Delta}.
+\]
+故 \(d_0d_1\le D_0^2\Delta\)。端点处由连续性成立，也可直接用 \(d_0d_1=0\)。
+
+在空间中，由 \(B-A\) 水平、\(D-E\) 竖直，分别有
+\[
+ |QB|^2=|QA|^2+a^2-2aX,\qquad
+ |QD|^2=|QE|^2+b^2-2bY.
+\]
+代入 \(|QA|\le p,\ |QE|\le w-p\) 及 \(w=u+k\) 得
+\[
+ d_0\ge 2(hp+aX),\qquad
+ d_1\ge 2\{bY-k(w-p)\}.
+\]
+记正部为 \([z]_+=\max(z,0)\)，\(k_+=[k]_+\)。于是\par
+\begingroup\setlength{\fboxsep}{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+\[
+ 4[hp+aX]_+[bY-k_+(w-p)]_+
+ \le D_0^2\big((L-v)^2-b^2-y^2\big). \tag{7}
+\]}}\par\endgroup
+
+\key{为何有用}若 \(BD\) 的弧长仅略大于弦长，右端很小。此时 \(Q\) 向右和向上移动所造成的两个正部不能同时很大。只用 \(AE\) 弧自己的长度会漏掉这个限制。对 \(BE\) 弧作同样估计时，从 \(B\) 向左计 \(X\)，同时交换 \(x,y\) 和 \(u,v\)，将 \(k\) 改为 \(-k\)，将 \(w\) 改为 \(r\)。
+\newpage
+
+\titleline{从乘积界到支撑直线}
+\head{8}{边界高度的可核验上界}
+以下的 \(\bar Y\) 表示上界，所有坐标均按第 5 页取。若 \(Y\ge0\)，则
+\[
+ \sqrt{X^2+Y^2}\le p,\qquad \sqrt{(x-X)^2+Y^2}\le w-p.
+\]
+故 \((X,Y)\) 在以 \((0,0),(x,0)\) 为焦点、长轴长 \(w\) 的椭圆内。\(Y<0\) 时把高度换成零仍在此椭圆内。先用 \(\bar Y=\sqrt{w^2-x^2}/2\)。
+
+\key{按横坐标截取}若要排除 \(Y\ge z>0,\ X\ge X_0\)，椭圆给出
+\[
+ X\ge l=\max\left\{X_0,\ \tfrac12\left(x-w\sqrt{1-\frac{4z^2}{w^2-x^2}}\right)\right\}.
+\]
+根号内为负即已排除，退化椭圆也不容许正高度。由于 \(a>h\)，函数 \(h\sqrt{z^2+X^2}+aX\) 递增。把 (7) 左边的两个正部分别换成
+\[
+ [h\sqrt{z^2+l^2}+al]_+,\qquad
+ [bz-k_+(w-\sqrt{z^2+[l]_+^2})_+]_+
+\]
+仍是下界。若乘积的四倍超过右端，便可以把上界降为 \(z\)。程序的 \texttt{Cap::bound} 只在排除成功时降低上界。
+
+\key{计入回到端点的路程}固定弧长位置 \(\sigma\)。若 \(p\ge\sigma,\ Y\ge z>0\)，必有
+\(X\ge l'=x-\sqrt{(w-\sigma)^2-z^2}\)。用
+\([h\sigma+al']_+\) 和 \([bz-k_+(w-\sigma)]_+\) 同样排除，得到尾段 \(p\ge\sigma\) 的高度上界 \(z_*\)。前段满足 \(Y\le p\) 且 \(Y\le z_*+\sigma-p\)，故全弧可用
+\[
+             \bar Y\ \leftarrow\ \min\{\bar Y,\max(z_*,(\sigma+z_*)/2)\}. \tag{8}
+\]
+若实际 \(w<\sigma\)，则直接用 \(Y\le w/2\)。这就是 \texttt{descent} 的依据。
+
+\head{9}{允许支撑线倾斜}
+记弧 \(AE\) 上 \(Y+c(X-x)\) 的上界为 \(F_A(c)\)。椭圆给出
+\[
+ F_A(c)\le \tfrac12\big(\sqrt{(1+c^2)w^2-x^2}-cx\big),
+\]
+此处表示可采用右端作上界。另有 \(-(w+x)/2\le X-x\le(w-x)/2\)。当 \(c\le0\) 直接代入全弧高度上界。当 \(c>0\)，按右端点从 \(-0.30\) 到 \(1\)、步长 \(0.02\) 划分横坐标区间，第一段向左无限延伸。逐段用左端点的高度上界加上 \(c(X-x)\) 的上界，最后取最大值。因为 \(w+x\le L-h\)，区间覆盖完整。两种上界取小。对称定义 \(F_B\)。
+
+对每个 \(c\) 令 \(m_c=\max\{F_A(c),F_B(-c)\}\)，在平面坐标 \((\xi,\eta)\) 上取
+\[
+ g_D=\frac{\eta-e+c(\xi-x)-m_c}{\sqrt{1+c^2}},\qquad
+ R_D=\frac{b-m_c}{\sqrt{1+c^2}} . \tag{9}
+\]
+它在 \(K_D\) 上非正，在直线段 \(J_D=AB\) 上也非正。取 \(c=0,\pm0.01,\ldots,\pm0.50\) 中给出最佳已证下界者。
+\newpage
+\titleline{另两条支撑直线与圆盘判据}
+\head{10}{从对边得到两个半径}
+对边 \(BD\) 的两条路径 \(J_A,K_A\) 皆长不超过 \(m_A=\max(\sqrt{1+v^2},L-v)\)。令 \(d=\sqrt{H^2+y^2}\)，从 \(B\) 指向 \(D\) 的单位向量为 \(q=(-y,H)/d\)，指向 \(A\) 一侧的单位法向量为 \(n=(-H,-y)/d\)。给定 \(0\le t\le0.30\)，设
+\[
+ \rho(d)=\tfrac12\sqrt{(1+t^2)m_A^2-d^2},\qquad
+ g_A(Z)=\frac{(n-tq)\cdot(Z-(B+D)/2)-\rho(d)}{\sqrt{1+t^2}}.
+\]
+两条路径投影都在焦点为 \(B,D\)、长轴长 \(m_A\) 的椭圆内。其两半轴分别为 \(m_A/2,\sqrt{m_A^2-d^2}/2\)，故沿 \(n-tq\) 的支撑值是 \(\rho(d)\)，即 (3) 成立。
+
+令 \(d_*=\sqrt{b^2+y^2}\)，\(\rho_*=\rho(d_*)\)。可取
+\[
+ \begin{aligned}
+ R_A&=\big[a b/d_*+t(d_*/2-ay/d_*)-\rho_*\big]/\sd,\\
+ R_{EA}&=\big[b y/d_*+t(b^2/d_*-d_*/2)-\rho_*\big]/\sd .
+ \end{aligned}\tag{10}
+\]
+第一式是 \(g_A(A)\) 的下界，因为精确式以 \(H\) 代替 \(b\)，\(d\) 代替 \(d_*\)，各项随 \(H\) 不减。第二式只在 \(2\rho_*(1+t)\le d_*\) 时使用。事实上，\(\sd\,g_A(E)=by/d+t(bH/d-d/2)-\rho(d)\)。对 \(H\) 求导，利用 \(by\le d^2/2\) 以及 \(H/d\) 递增，导数至少为
+\[
+                 H/(4\rho(d))-(1+t)H/(2d)\ge0.
+\]
+端点按连续性处理。左右反射得 \(R_B,R_{EB}\)。不合条件或非正的候选半径弃用。三个梯度确实正张成平面。例如 \(g_A\) 梯度向左下，其横分量绝对值与纵分量绝对值之比为
+\((H-ty)/(y+tH)>1/2\)，因为 \(H\ge1,\ y<0.691\)。\(g_B\) 对称，\(g_D\) 向上且相应比值不超过 \(1/2\)。
+
+\head{11}{如何用整数核验三个开圆盘相交}
+中心为 \(P_i\)，半径下界为 \(r_i>0\)，两两距离平方上界为 \(b_{ij}\)。构造矩阵
+\[
+ G_{ii}=2r_i^2,\qquad G_{ij}=r_i^2+r_j^2-b_{ij}\quad(i\ne j).
+\]
+只要对一切非零非负向量 \(\mu\) 有 \(\mu^TG\mu>0\)，三盘就有公共点。证明如下。令 \(Z\) 极小化 \(\max_i(|Z-P_i|^2-r_i^2)\)。它在取得最大值的那些中心的凸包内，否则向该凸包的最近点移动可同时减小所有活跃项。故 \(Z=\sum\mu_iP_i\)，权重非负、和为一，仅用活跃项。对这些项加权，最大值为
+\[
+ \sum_{i<j}\mu_i\mu_j |P_i-P_j|^2-\sum_i\mu_i r_i^2
+ \le-\mu^TG\mu/2<0 .
+\]
+此判据也适用于第 2 页的空间三角形，中心在同一平面时可在该平面内取公共点。
+\newpage
+
+\titleline{有限剖分与全参数核验}
+\key{矩阵检验}函数 \texttt{tri} 先检验 \((r_i+r_j)^2>b_{ij}\)，保证每个二阶主块在非负象限上严格为正。若有一行的两个非对角元非负，即可删去该行列后应用二阶结论。否则重排使第一行两个非对角元 \(x,y\) 都为负。设第一对角元为 \(A\)，余下非对角元为 \(z\)。对第一变量配方，余下二阶块的对角元严格正（因 \(x,y<0\)）。若 \(Az-xy\ge0\) 则通过，否则仅在 \(\det G>0\) 时通过。
+
+\head{12}{剖分只需要三种选择}
+\key{直接检验}在第 2 页的每个纸上三角形用 \(R_A,R_B,R_D\) 检验三盘。也可把 \(T_D\) 沿 \(DE\) 分开，给 \(E\) 选 \(A,B\) 中一个有正半径的颜色，分别检验两半。恰好一半三色齐全。
+
+\key{加入内点}对三色三角形，或底边有 \(E\) 且颜色按顺序变化的整个 \(T_D\)，可任选一个严格内点 \(S\)，与所有边界顶点相连。要使未知的 \(S\) 也有颜色，在空间三角形 \(ABD\) 上用半径 \(R_i-\delta\) 检验三盘，距离平方上界取
+\[
+ 1+h^2,\quad\min(1+u^2,(L-u)^2),\quad\min(1+v^2,(L-v)^2).
+\]
+通过则存在平面点 \(Z\) 使三函数都大于 \(\delta\)。因梯度有正权和为零，三函数的同一加权平均是常数，故在 \(\pi S\) 至少一项大于 \(\delta\)。给 \(S\) 此颜色与半径 \(\delta\)。不管选中哪个颜色，边界恰有一条边的两色都与它不同，故恰有一个三色小三角形。只须逐个验证三盘。若先沿 \(DE\) 切开，只对三色的那一半使用此操作。
+
+\head{13}{区间证明的运行结果}
+取比例尺 \(10^6\)。整数端点表示闭区间，内部允许任意实数。程序 \cpp{} 从
+\[
+ h\in[0.359835,0.690033],\quad x\in[1-M,D_0/2],\quad
+ u\in[0,L],\quad k\in[-M,M]
+\]
+开始（端点向外舍入），以 \(v=L-h-u,\ y=a-x\) 消元。把 \(h\) 区间分成 128 段。每次按 (2) 缩小区间，通过上述充分条件就停止该分支，否则对一个参数二分。所有子区间共用分点。运行结果为
+\begin{center}\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrr}
+\toprule 末端区间盒 & 不可行 & 直接通过（含沿 \(DE\) 剖分） & 补充剖分步骤通过\\\midrule
+\(219\,584\)&\(1\,011\)&\(97\,752\)&\(120\,821\)\\\bottomrule
+\end{tabular*}
+\end{center}
+共检查 \(439\,040\) 个区间盒，二分节点 \(219\,456\) 个，最大深度 31，无未解决区间。故每个可行参数都有满足 (3)、(4) 的剖分。由第 4 页的环绕数计算，定理得证。\hfill\(\square\)
+
+\captionline{该有限计算与前面的几何、拓扑证明合用。下一页列出程序审读要点与复核命令。}
+\newpage
+
+\titleline{附录\quad 复核方法与取整说明}
+\head{A}{从源码复跑}
+在含有 \cpp{} 的目录内使用支持 \texttt{\_\_int128} 的 GCC 编译。可去掉 \texttt{-fopenmp} 单线程运行。参考输出见 \texttt{check\_output.txt}。
+\begin{verbatim}
+g++ -std=c++17 -O3 -fopenmp verify.cpp -o verify
+OMP_NUM_THREADS=6 ./verify
+\end{verbatim}
+退出码为零且末行显示 \texttt{PASS} 才表示全覆盖。另以 \texttt{-O2 -fsanitize=undefined,float-cast-overflow} 和 \texttt{-fno-sanitize-recover=all} 编译运行，所得输出相同。
+
+\head{B}{核对区间方向}
+\key{参数收缩}程序中的 \(D\) 指 (1) 的 \(D_0\) 上界。\texttt{cert} 先用 \(b^2=1+k^2\)，由 (2) 得 \(\sqrt{x^2+b^2-1}\le u\le L-\sqrt{x^2+b^2}\)，另有 \(u\ge x-k\)，对 \(v\) 同理。反解得到 \(k^2\) 和 \(x\) 的界。每个收缩只取必要条件的交集，四轮后若尚不能排除就继续。
+
+\key{半径下界}长度和平方长度分别以 \(10^6,10^{12}\) 为单位。\texttt{root} 和 \texttt{up} 向下、向上取整平方根，浮点初值经整数比较校准。\texttt{fl}, \texttt{cu} 实现带符号的向下、向上取整除法。\texttt{Dual::calc} 在 (10) 中取正项下界、扣除项上界，正分子除以范数上界。对 \(A,B\) 只需尝试一个方向倾斜、另一方向取 \(t=0\)。代码中未尝试的倾角不影响充分性。
+
+\key{高度上界}在 \texttt{Cap} 中，\(w\) 取上界，\(x\) 取下界来放宽椭圆。\texttt{bound} 的 \(l\) 取下界，在 \(al\) 中若 \(l<0\) 就用 \(a\) 的上界。乘积只取下界，(7) 右端取上界。\texttt{descent} 对回程长取上界。各二分停止时只用已证的上端。同一参数盒可统一选用倾角参数，支撑直线仍依实际纸带而定。
+
+\key{内点检验}函数 \texttt{fan} 通过相邻圆交点的近似值提出内点候选。接受候选的 \texttt{valid} 独立地用整数核验内点位置，以及全部距离平方的上界。对横坐标区间，平方距离在端点取最大值。候选的构造精度不影响证明。程序在遇到无法继续的分支时报告失败，不会把它计入通过数。
+
+\head{C}{文献与研究范围}
+{\small
+[1] R. E. Schwartz, \href{https://arxiv.org/pdf/2308.12641}{\textsf{The Optimal Paper Moebius Band}}, Ann. of Math. 201 (2025), 291--305. 使用预印本第 2.1、2.2 节的母线分解与 T 形引理。
+
+[2] N. Montgomery and R. E. Schwartz, \href{https://arxiv.org/pdf/2309.14033}{\textsf{The Optimal Twisted Paper Cylinder}}, Adv. Geom. 25 (2025), 439--445. 第 2.2 节给出两折情形的平衡母线论证。
+
+[3] 所附研究稿《三次半扭转的纸带，长宽比必须大于 \(7/4\)》。本文沿用其三片剖分和有向交数思路，另证主分支判据、距离亏损乘积界与有限核验。本文为待独立复核的研究稿。}
+\end{document}

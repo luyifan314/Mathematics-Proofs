@@ -1,0 +1,8 @@
+panels 647221, top 644003, D 100000000000000000000
+all short sides > 1/1000000000000000000, all |h_i| < 2
+strict supporting-line inequalities 1613223, each gap > 1/1000000000000000000
+core crossing 644002 644172 sign 1
+mixed signs +7 -1, |lk| = 3
+floor(10^18 * flat) 2783721477645458195
+floor(10^18 * smooth upper bound) 2783721477645458195
+PASS
