@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>无和数列的增长上界与级数判据的精确适用范围 · 鲁益凡</title>
+<meta name="description" content="若任一项均不能写成至少两个不同的较早项之和，数列能增长得多慢？文稿给出级数判据，并构造了临界指数处的反例。">
+<meta name="theme-color" content="#fcfbf7"><link rel="canonical" href="https://luyifan314.github.io/Mathematics-Proofs/web/sum-free-sequences-zh.html">
+<meta property="og:title" content="无和数列的增长上界与级数判据的精确适用范围 · 鲁益凡"><meta property="og:description" content="若任一项均不能写成至少两个不同的较早项之和，数列能增长得多慢？文稿给出级数判据，并构造了临界指数处的反例。">
+<meta property="og:type" content="article"><meta property="og:url" content="https://luyifan314.github.io/Mathematics-Proofs/web/sum-free-sequences-zh.html">
+<link rel="alternate" hreflang="en" href="https://luyifan314.github.io/Mathematics-Proofs/web/sum-free-sequences.html">
+<link rel="alternate" hreflang="zh-CN" href="https://luyifan314.github.io/Mathematics-Proofs/web/sum-free-sequences-zh.html">
+<meta name="citation_author" content="Lu, Yifan"><meta name="citation_author" content="ChatGPT">
+<meta name="citation_title" content="无和数列的增长上界与级数判据的精确适用范围"><meta name="citation_publication_date" content="2026/12/26"><meta name="citation_pdf_url" content="https://luyifan314.github.io/Mathematics-Proofs/Sum_free_sequences_ZH_EN/Growth_ZH.pdf">
+<meta name="keywords" content="sum-free sequences, growth bounds, series criterion">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "无和数列的增长上界与级数判据的精确适用范围 · 鲁益凡", "description": "若任一项均不能写成至少两个不同的较早项之和，数列能增长得多慢？文稿给出级数判据，并构造了临界指数处的反例。", "url": "https://luyifan314.github.io/Mathematics-Proofs/web/sum-free-sequences-zh.html", "inLanguage": "zh-CN", "headline": "无和数列的增长上界与级数判据的精确适用范围", "dateModified": "2026-12-26", "author": [{"@type": "Person", "name": "Yifan Lu", "alternateName": "鲁益凡"}, {"@type": "SoftwareApplication", "name": "ChatGPT"}], "encoding": {"@type": "MediaObject", "contentUrl": "https://luyifan314.github.io/Mathematics-Proofs/Sum_free_sequences_ZH_EN/Growth_ZH.pdf", "encodingFormat": "application/pdf"}}</script>
+<link rel="icon" href="../web/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../web/folio.css">
+<script defer src="../web/folio.js"></script>
+<noscript><style>.plate,.category,.cite button{display:none}.hero{grid-template-columns:1fr;min-height:0}</style></noscript>
+</head>
+<body id="top">
+<header>
+<a class="brand" href="../zh.html"><img src="../web/mark.svg" width="37" height="37" alt="">数学研究</a>
+<nav aria-label="主导航">
+<a data-show href="../zh.html#papers">论文</a>
+<a href="../zh.html#archive">早期稿</a>
+<a class="external" href="https://github.com/luyifan314/Mathematics-Proofs">GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a class="language" hreflang="en" href="../web/sum-free-sequences.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2Q4 12 12 22Q20 12 12 2Z"/></svg>English</a>
+</nav></header><main class="detail"><a class="back" href="../zh.html#papers"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7 7-7-7 7-7"/></svg>全部论文</a>
+<article><div class="headnote"><div class="tag">加性数论</div>
+<h1>无和数列的增长上界与级数判据的精确适用范围</h1>
+<div class="author">鲁益凡（Yifan Lu）与 ChatGPT · 预印本 · 2026 年 12 月 26 日</div><div class="links"><a href="../Sum_free_sequences_ZH_EN/Growth_ZH.pdf"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7l-5-5v5h5 M8 12h8m-8 4h6"/></svg>中文 PDF</a><a href="../Sum_free_sequences_ZH_EN/Growth_EN.pdf"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7l-5-5v5h5 M8 12h8m-8 4h6"/></svg>English PDF</a><a href="https://github.com/luyifan314/Mathematics-Proofs/tree/main/Sum_free_sequences_ZH_EN/source/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>源码</a></div></div>
+<div class="body">
+<h2>无和数列能增长得多慢？</h2>
+<p>考虑严格递增的正整数列，要求任何一项都不能写成至少两个不同的较早项之和。给定非递减函数 <i>F</i> ≥ 1，且 <i>F</i>(<i>t</i>) = <i>o</i>(<i>t</i><sup>√2−1</sup>)，文中给出了这种数列存在的充要条件。</p>
+<div class="eq">存在无和数列满足 <i>a</i><sub>n</sub> = <i>O</i>(<i>n</i><sup>2</sup><i>F</i>(<i>n</i>)) ⟺ ∑<sub>n≥1</sub> 1/(<i>nF</i>(<i>n</i>)) &lt; ∞</div>
+<p>例如取 <i>F</i>(<i>t</i>) = (1 + log <i>t</i>)<sup>β</sup>，其中 β ≥ 0。问题化为判断一个对数级数的敛散性。恰好当 β &gt; 1 时，相应的增长上界可以实现。</p>
+<h2>临界指数处，小 <i>o</i> 能放宽为大 <i>O</i> 吗？</h2>
+<p>构造沿用 <a href="https://doi.org/10.4064/aa-95-3-225-229">Łuczak 与 Schoen</a> 控制小数部分的思路来逐项选数。必要性的证明使用有限傅里叶分析，考察子集和何时能覆盖足够多的剩余类，迫使某一项被较早的项表示出来。</p>
+<p>把临界条件中的小 <i>o</i> 放宽为大 <i>O</i>，等价性就会失效。文中的连续非递减函数反复达到 <i>t</i><sup>√2−1</sup>，又在足够长的区间上保持常值，使级数发散。此时仍能构造满足增长上界的无和数列。</p>
+</div>
+<section class="materials"><h2>研究材料</h2><div class="paperlinks"><a href="https://github.com/luyifan314/Mathematics-Proofs/blob/main/Sum_free_sequences_ZH_EN/source/Growth_EN.tex">英文 TeX <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://github.com/luyifan314/Mathematics-Proofs/blob/main/Sum_free_sequences_ZH_EN/source/Growth_ZH.tex">中文 TeX <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://github.com/luyifan314/Mathematics-Proofs/blob/main/Sum_free_sequences_ZH_EN/README.txt">阅读说明 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></section><section class="cite"><h2>引用格式</h2><p id="reference">Yifan Lu and ChatGPT. “Growth bounds for sum-free sequences and a sharp series criterion.” Preprint, 26 December 2026. https://luyifan314.github.io/Mathematics-Proofs/web/sum-free-sequences.html</p><button type="button" data-copy="reference" data-done="已复制" data-manual="已选中，请按 Ctrl/Cmd + C">复制引用</button></section><p class="related"><a href="https://github.com/luyifan314/Mathematics-Proofs/tree/main/Sum_free_sequences_ZH_EN/">在 GitHub 查看原始目录 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></p></article></main><footer><span>这里收录预印本与研究资料，署名及版本信息以各篇原稿为准。</span><div class="footnav"><a href="https://github.com/luyifan314/Mathematics-Proofs/issues">反馈勘误 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="#top">返回顶部 ↑</a></div></footer>
+</body></html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模素数的不同阶乘值个数：四点计数与三元组筛选 · 鲁益凡</title>
+<meta name="description" content="利用四点计数与三元组筛选，将全区间的幂次下界从 102/185 提高到 24/43。文稿尚未得到原题所问的线性渐近式。">
+<meta name="theme-color" content="#fcfbf7"><link rel="canonical" href="https://luyifan314.github.io/Mathematics-Proofs/web/erdos-478-factorial-residues-zh.html">
+<meta property="og:title" content="模素数的不同阶乘值个数：四点计数与三元组筛选 · 鲁益凡"><meta property="og:description" content="利用四点计数与三元组筛选，将全区间的幂次下界从 102/185 提高到 24/43。文稿尚未得到原题所问的线性渐近式。">
+<meta property="og:type" content="article"><meta property="og:url" content="https://luyifan314.github.io/Mathematics-Proofs/web/erdos-478-factorial-residues-zh.html">
+<link rel="alternate" hreflang="en" href="https://luyifan314.github.io/Mathematics-Proofs/web/erdos-478-factorial-residues.html">
+<link rel="alternate" hreflang="zh-CN" href="https://luyifan314.github.io/Mathematics-Proofs/web/erdos-478-factorial-residues-zh.html">
+<meta name="citation_title" content="模素数的不同阶乘值个数：四点计数与三元组筛选"><meta name="citation_publication_date" content="2026/12/28"><meta name="citation_pdf_url" content="https://luyifan314.github.io/Mathematics-Proofs/Erdos478_24_43/Erdos478_24_43.pdf">
+<meta name="keywords" content="Erdos problem 478, factorial residues, 24/43">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "模素数的不同阶乘值个数：四点计数与三元组筛选 · 鲁益凡", "description": "利用四点计数与三元组筛选，将全区间的幂次下界从 102/185 提高到 24/43。文稿尚未得到原题所问的线性渐近式。", "url": "https://luyifan314.github.io/Mathematics-Proofs/web/erdos-478-factorial-residues-zh.html", "inLanguage": "zh-CN", "headline": "模素数的不同阶乘值个数：四点计数与三元组筛选", "dateModified": "2026-12-28", "encoding": {"@type": "MediaObject", "contentUrl": "https://luyifan314.github.io/Mathematics-Proofs/Erdos478_24_43/Erdos478_24_43.pdf", "encodingFormat": "application/pdf"}}</script>
+<link rel="icon" href="../web/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../web/folio.css">
+<script defer src="../web/folio.js"></script>
+<noscript><style>.plate,.category,.cite button{display:none}.hero{grid-template-columns:1fr;min-height:0}</style></noscript>
+</head>
+<body id="top">
+<header>
+<a class="brand" href="../zh.html"><img src="../web/mark.svg" width="37" height="37" alt="">数学研究</a>
+<nav aria-label="主导航">
+<a data-show href="../zh.html#papers">论文</a>
+<a href="../zh.html#archive">早期稿</a>
+<a class="external" href="https://github.com/luyifan314/Mathematics-Proofs">GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a class="language" hreflang="en" href="../web/erdos-478-factorial-residues.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2Q4 12 12 22Q20 12 12 2Z"/></svg>English</a>
+</nav></header><main class="detail"><a class="back" href="../zh.html#papers"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7 7-7-7 7-7"/></svg>全部论文</a>
+<article><div class="headnote"><div class="tag">Erdős · 第 478 题</div>
+<h1>模素数的不同阶乘值个数：四点计数与三元组筛选</h1>
+<div class="author">中文研究稿 · 2026 年 12 月 28 日</div><div class="links"><a href="../Erdos478_24_43/Erdos478_24_43.pdf"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7l-5-5v5h5 M8 12h8m-8 4h6"/></svg>中文 PDF</a><a href="https://github.com/luyifan314/Mathematics-Proofs/blob/main/Erdos478_24_43/verify.py"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>核验程序</a></div></div>
+<div class="body">
+<h2>一段连续阶乘能取多少个不同的余数？</h2>
+<p>给定素数 <i>p</i>，在 {1, …, <i>p</i> − 1} 中任取含 <i>L</i> 个整数的连续区间 <i>I</i>。后一稿给出如下统一下界，其中隐含常数与素数和区间的选取无关。</p>
+<div class="eq">|{<i>n</i>! mod <i>p</i> ∣ <i>n</i> ∈ <i>I</i>}| ≫ <i>L</i><sup>24/43</sup></div>
+<p>取全区间时，幂次从 102/185 提高到 24/43，且没有对数损失。<a href="https://www.erdosproblems.com/478">Erdős 第 478 题</a>所问的渐近式为 (1 − <i>e</i><sup>−1</sup>)<i>p</i>，这两份稿件尚未达到这一目标。</p>
+<h2>连续三个阶乘给出的仿射关系</h2>
+<p>在模 <i>p</i> 意义下，令 <i>x</i> = (<i>n</i>!)<sup>−1</sup>，<i>c</i> = (<i>n</i> + 1)!。乘积 <i>cx</i> 恰好还原下标 <i>n</i> + 1，而仿射映射 <i>x</i> ↦ <i>c</i> + <i>c</i><sup>2</sup><i>x</i> 给出 (<i>n</i> + 2)!。如果余数种类很少，就必须在很小的集合上容纳大量点线关联。</p>
+<p>前稿同时考察两条标号相同的三步游走。后一稿按仿射不变量对四元组计数，并筛选三元组来控制每个映射的贡献。这里用到了 <a href="https://arxiv.org/abs/2609.27023v3">Lewko 的点线关联估计</a>。</p>
+</div>
+<section class="materials"><h2>研究材料</h2><div class="paperlinks"><a href="https://github.com/luyifan314/Mathematics-Proofs/blob/main/Erdos478_24_43/Erdos478_24_43.tex">TeX 源码 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://github.com/luyifan314/Mathematics-Proofs/blob/main/Erdos478_24_43/verify.py">Python 核验 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://github.com/luyifan314/Mathematics-Proofs/blob/main/Erdos478_24_43/verification.txt">核验日志 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://github.com/luyifan314/Mathematics-Proofs/tree/main/Erdos478_102_185/">前稿与核验程序 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></section><section class="past"><h2>早期稿件</h2><div class="indexrow"><a href="../Erdos478_102_185/Erdos478_102_185.pdf"><span class="folio">Erdős · #478</span><span>模素数的不同阶乘值个数：共用标号的三步游走与 102/185 下界</span><small>7 页 · PDF <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></small></a></div>
+</section><p class="related"><a href="https://github.com/luyifan314/Mathematics-Proofs/tree/main/Erdos478_24_43/">在 GitHub 查看原始目录 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></p></article></main><footer><span>这里收录预印本与研究资料，署名及版本信息以各篇原稿为准。</span><div class="footnav"><a href="https://github.com/luyifan314/Mathematics-Proofs/issues">反馈勘误 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="#top">返回顶部 ↑</a></div></footer>
+</body></html>

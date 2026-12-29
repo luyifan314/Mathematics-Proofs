@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三次半扭转莫比乌斯纸带的长宽比 · 鲁益凡</title>
+<meta name="description" content="当中线不打结时，纸带最短能做到多短？区间估计与一个含 647,221 条折痕的构造给出 2.0001 ≤ λ₃ &lt; 2.783721477645458196。">
+<meta name="theme-color" content="#fcfbf7"><link rel="canonical" href="https://luyifan314.github.io/Mathematics-Proofs/web/mobius-three-half-twists-zh.html">
+<meta property="og:title" content="三次半扭转莫比乌斯纸带的长宽比 · 鲁益凡"><meta property="og:description" content="当中线不打结时，纸带最短能做到多短？区间估计与一个含 647,221 条折痕的构造给出 2.0001 ≤ λ₃ &lt; 2.783721477645458196。">
+<meta property="og:type" content="article"><meta property="og:url" content="https://luyifan314.github.io/Mathematics-Proofs/web/mobius-three-half-twists-zh.html">
+<link rel="alternate" hreflang="en" href="https://luyifan314.github.io/Mathematics-Proofs/web/mobius-three-half-twists.html">
+<link rel="alternate" hreflang="zh-CN" href="https://luyifan314.github.io/Mathematics-Proofs/web/mobius-three-half-twists-zh.html">
+<meta name="keywords" content="Mobius band, three half-twists, aspect ratio, 2.0001">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "三次半扭转莫比乌斯纸带的长宽比 · 鲁益凡", "description": "当中线不打结时，纸带最短能做到多短？区间估计与一个含 647,221 条折痕的构造给出 2.0001 ≤ λ₃ < 2.783721477645458196。", "url": "https://luyifan314.github.io/Mathematics-Proofs/web/mobius-three-half-twists-zh.html", "inLanguage": "zh-CN", "headline": "三次半扭转莫比乌斯纸带的长宽比", "dateModified": "2026-12-29"}</script>
+<link rel="icon" href="../web/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../web/folio.css">
+<script defer src="../web/folio.js"></script>
+<noscript><style>.plate,.category,.cite button{display:none}.hero{grid-template-columns:1fr;min-height:0}</style></noscript>
+</head>
+<body id="top">
+<header>
+<a class="brand" href="../zh.html"><img src="../web/mark.svg" width="37" height="37" alt="">数学研究</a>
+<nav aria-label="主导航">
+<a data-show href="../zh.html#papers">论文</a>
+<a href="../zh.html#archive">早期稿</a>
+<a class="external" href="https://github.com/luyifan314/Mathematics-Proofs">GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a class="language" hreflang="en" href="../web/mobius-three-half-twists.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2Q4 12 12 22Q20 12 12 2Z"/></svg>English</a>
+</nav></header><main class="detail"><a class="back" href="../zh.html#papers"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7 7-7-7 7-7"/></svg>全部论文</a>
+<article><div class="headnote"><div class="tag">几何与拓扑</div>
+<h1>三次半扭转莫比乌斯纸带的长宽比</h1>
+<div class="author">计算机辅助研究 · 更新于 · 2026 年 12 月 29 日</div><div class="links"><a href="https://github.com/luyifan314/Mathematics-Proofs/tree/main/Mobius_3_Bounds_20001/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>论证与数据</a></div></div>
+<div class="body">
+<h2>纸带最短能做到多短？</h2>
+<p>把矩形纸带同向扭转三个半圈，沿短边粘合。要求纸带光滑、等距地嵌入三维空间，中线不打结，且中线与边界的环绕数绝对值为 3。记这类纸带长宽比的下确界为 λ<sub>3</sub>。</p>
+<div class="eq">2.0001 ≤ λ<sub>3</sub> &lt; 2.783721477645458196</div>
+<p>对每一条符合条件的纸带，长宽比都严格大于 2.0001。这个结论仍允许一列长宽比从上方逼近端点，所以下确界的左侧保留等号。</p>
+<h2>排除短纸带，构造长宽比更小的例子</h2>
+<p>下界从 <a href="https://arxiv.org/pdf/2308.12641">Schwartz 的引理</a> 给出的一对 T 形直母线出发，把问题分到纸面上的三个三角形中。同时追踪两条底弧的峰高，逐个细分参数区间，就能排除短纸带上绝对值为 3 的环绕数。</p>
+<p>上界来自一个含 647,221 条折痕的有限构造。核验程序检查各片的分离条件和投影交叉，随后在估计中计入光滑化与裁边的损耗。两端之间还有间隙，最优长宽比仍待确定。</p>
+</div>
+<section class="materials"><h2>研究材料</h2><div class="paperlinks"><a href="https://github.com/luyifan314/Mathematics-Proofs/tree/main/Mobius_3_Bounds_20001/lower/">下界论证 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://github.com/luyifan314/Mathematics-Proofs/blob/main/Mobius_3_Bounds_20001/upper/upper.md">上界论证 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://github.com/luyifan314/Mathematics-Proofs/blob/main/Mobius_3_Bounds_20001/upper/parameters.csv.xz">参数表 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://github.com/luyifan314/Mathematics-Proofs/blob/main/Mobius_3_Bounds_20001/verify_all.sh">核验脚本 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://github.com/luyifan314/Mathematics-Proofs/blob/main/Mobius_3_Bounds_20001/lower/check_output.txt">下界日志 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://github.com/luyifan314/Mathematics-Proofs/blob/main/Mobius_3_Bounds_20001/upper/check_output.txt">上界日志 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://github.com/luyifan314/Mathematics-Proofs/tree/main/Mobius_3_Half_Twists/source/">早期源文件 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></section><section class="past"><h2>早期稿件</h2><div class="indexrow"><a href="../Mobius_3_Bounds_20001/lower/base/Mobius_1905.pdf"><span class="folio">λ₃ ≥ 1.905</span><span>三次半扭转莫比乌斯纸带的长宽比下界</span><small>9 页 · PDF <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></small></a></div>
+<div class="indexrow"><a href="../Mobius_3_Half_Twists/Mobius_Upper_Bound.pdf"><span class="folio">λ₃ &lt; 2.784484238</span><span>三次半扭转纸带的一个构造上界</span><small>6 页 · PDF <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></small></a></div>
+<div class="indexrow"><a href="../Mobius_3_Half_Twists/Mobius_7-4.pdf"><span class="folio">λ₃ ≥ 7/4</span><span>三次半扭转的纸带，长宽比必须大于 7/4</span><small>3 页 · PDF <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></small></a></div>
+</section><p class="related"><a href="https://github.com/luyifan314/Mathematics-Proofs/tree/main/Mobius_3_Bounds_20001/">在 GitHub 查看原始目录 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></p></article></main><footer><span>这里收录预印本与研究资料，署名及版本信息以各篇原稿为准。</span><div class="footnav"><a href="https://github.com/luyifan314/Mathematics-Proofs/issues">反馈勘误 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="#top">返回顶部 ↑</a></div></footer>
+</body></html>
