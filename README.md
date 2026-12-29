@@ -8,10 +8,19 @@ Preprints, proofs and computational certificates in extremal graph theory, numbe
 
 | Problem · 研究问题 | Result reported here · 稿件结论 | Read · 阅读 |
 |---|---|---|
+| Ramsey–Turán · $K_3$ versus $K_{2s}$ | Exact fixed-ratio result for $K_6$, densities through $K_{13}$ and larger-clique bounds | [English](https://luyifan314.github.io/Mathematics-Proofs/Ramsey-Turan-K3-K2s/) · [中文](https://luyifan314.github.io/Mathematics-Proofs/Ramsey-Turan-K3-K2s/zh.html) · [Certificates](Ramsey-Turan-K3-K2s/VERIFY.md) |
 | Graph40 G05 · Kim–Kim–Liu conjecture | Quadratic coefficient $161/80$ in the Ramsey–Turán density | [English](Ramsey-Turan-K3-K6-Kim-Kim-Liu-Counterexample/Kim-Kim-Liu-Conjecture-Ramsey-Turan-K3-K6-EN.pdf) · [中文](Ramsey-Turan-K3-K6-Kim-Kim-Liu-Counterexample/Kim-Kim-Liu-Conjecture-Ramsey-Turan-K3-K6-ZH.pdf) |
 | Möbius bands · 三次半扭转纸带 | $2.0001 \leq \lambda_3 < 2.783721477645458196$ | [Notes & certificates](Mobius_3_Bounds_20001/) |
 | Erdős #478 · 模素数的阶乘值 | Lower bound with exponent $24/43$ | [中文 PDF](Erdos478_24_43/Erdos478_24_43.pdf) · [Checks](Erdos478_24_43/verify.py) |
 | Sum-free sequences · 无和数列 | Sharp series criterion up to a critical exponent | [English](Sum_free_sequences_ZH_EN/Growth_EN.pdf) · [中文](Sum_free_sequences_ZH_EN/Growth_ZH.pdf) |
+
+## Research project · 三角形与团的 Ramsey–Turán 密度
+
+**Yifan Lu and ChatGPT** · 29 December 2026 · [Three bilingual preprints and TeX sources](Ramsey-Turan-K3-K2s/) · [中文专题](https://luyifan314.github.io/Mathematics-Proofs/Ramsey-Turan-K3-K2s/zh.html)
+
+The [fixed-ratio paper](Ramsey-Turan-K3-K2s/RT-K6-Fixed-EN.pdf) closes the cubic gap in the original G05 manuscript below. For every sufficiently small fixed $\delta>0$ it gives $\rho(3,6;\delta)=5/12+\delta/2+(161/80)\delta^2$. [Part I](Ramsey-Turan-K3-K2s/RT-I-EN.pdf) and [Part II](Ramsey-Turan-K3-K2s/RT-II-EN.pdf) study the limit as $\delta$ tends to zero. The results include $\rho(3,8)=25/56$, $\rho(3,12)=26/55$ and $\rho(3,13)=21/44$.
+
+[六团精确公式](Ramsey-Turan-K3-K2s/RT-K6-Fixed-ZH.pdf) 消去了下界的三阶损失。[第一篇](Ramsey-Turan-K3-K2s/RT-I-ZH.pdf) 给出有限算法和四个反例。[第二篇](Ramsey-Turan-K3-K2s/RT-II-ZH.pdf) 推进到十三团精确值，得到 $67/140\le\rho(3,14)\le176/367$ 和 $83/172\le\rho(3,16)\le309/638$。两阶的精确值仍待确定。部分上界依赖计算，详见[核验说明](Ramsey-Turan-K3-K2s/VERIFY.md)与[完整计算档案](Ramsey-Turan-K3-K2s/RT-Certificates.zip)。
 
 ## 1. The Ramsey–Turán density of (K₃, K₆) and a counterexample to the Kim–Kim–Liu conjecture
 
@@ -37,7 +46,7 @@ The coefficient $161/80=2.0125$ exceeds the value $2$ conjectured by [Kim, Kim a
 
 **三次半扭转莫比乌斯纸带的长宽比** · Computational notes and certificates · Repository update, 29 December 2026
 
-Let $\lambda_3$ denote the infimum of the length-to-width ratio for smoothly and isometrically embedded flat Möbius bands with an unknotted centreline $C$, boundary $K$ and $|\operatorname{lk}(C,K)|=3$. The [current notes](Mobius_3_Bounds_20001/) report
+Let $\lambda_3$ denote the infimum of the length-to-width ratio for smoothly and isometrically embedded flat Möbius bands with an unknotted centreline $C$, boundary $K$ and $|\mathrm{lk}(C,K)|=3$. The [current notes](Mobius_3_Bounds_20001/) report
 
 $$
 2.0001 \leq \lambda_3 < 2.783721477645458196.
