@@ -1,0 +1,188 @@
+\documentclass[UTF8,zihao=-4,fontset=fandol,a4paper]{ctexart}
+\usepackage[top=24mm,bottom=20mm,left=22mm,right=22mm,headheight=24pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\usepackage[table]{xcolor}\usepackage{booktabs,tikz,fancyhdr,hyperref}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{192C43}
+\definecolor{teal}{HTML}{006B67}
+\definecolor{light}{HTML}{E3F4F0}
+\definecolor{muted}{HTML}{506275}
+\definecolor{ochre}{HTML}{AB4C1C}
+\definecolor{faint}{HTML}{C2D1D3}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={三次半扭转的纸质莫比乌斯带：一个构造上界},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\sffamily 几何与拓扑\quad\textcolor{teal}{/}\quad 纸质莫比乌斯带}
+\fancyhead[R]{\small\color{muted}\sffamily 不可伸长的光滑嵌入}
+\fancyfoot[L]{\small\color{muted}三次半扭转的长宽比上界}
+\fancyfoot[R]{\small\color{teal}\sffamily \thepage\quad / \quad 6}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{faint}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.4pt}
+\linespread{1.125}
+\newcommand{\secname}[2]{\par\vspace{4pt}{\sffamily\bfseries\fontsize{14}{19}\selectfont\color{ink}\textcolor{teal}{#1}\quad #2\par}\vspace{1pt}}
+\newcommand{\key}[1]{{\bfseries\color{teal}#1}\enspace}
+\newcommand{\LK}{\operatorname{lk}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\capnote}[1]{{\small\color{muted}#1\par}}
+\newcommand{\topline}[1]{{\bfseries\color{ink}\fontsize{19}{24}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\myset}{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}}
+\raggedbottom
+\begin{document}
+\color{ink}\myset
+\topline{三次半扭转纸带的一个构造上界}
+把长方形纸带的两条短边反向粘合。要求它在三维空间中光滑、等距地嵌入，允许弯曲，禁止伸缩和自交。设中线为 \(K\)，边界为 \(B\)。取中线不打结且 \(|\LK(K,B)|=3\) 的全部此类纸带，记长宽比的下确界为 \(\lambda_3\)。这对应于三次同向半扭转，每次 \(180^\circ\)。
+
+\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\key{命题}存在一条三次半扭转的光滑纸带，长宽比小于 \(\boldsymbol{2.784484238}\)。\\[2pt]
+主构造使用 \(299\) 条折痕。第 2 页还给出一组只用 \(23\) 条折痕的独立例子，单靠这组较短的参数即可证明 \(\lambda_3<2.8\)。}}\par\endgroup
+
+\secname{1}{缩短纸带的办法}
+Brown 与 Schwartz 的两个极限构造长宽比为 \(3\)。Yaromych 用五条折痕和五个不同高度的纸片，把上界推进到 \(2.9253\)。本文沿用他的分层折叠模型，改变中线多边形和层次排列，重新搜索较短的构造。
+
+\key{关键操作}把一段中线换成三段，中间一段先折回，随即向前折出。将新增的两片排在相邻高度，再同时调整所有方向与长度。这样能把原本集中在一处的转向分给多段。每次加两条折痕，保持折痕总数为奇数。扭转次数另用环绕数逐例验证。
+
+\begin{center}\input{diagram}\end{center}
+\vspace{-6pt}
+\capnote{图 1\quad 23 折痕例子。左图画出展开图的一个周期，两色表示相反的折向，越过粘合缝时折向反转。右图为俯视图，叠加了完整中线的投影。图形由第 2 页的整数参数生成。}
+
+\secname{2}{八组经过有理数检验的参数}
+表中 \(m\) 是折痕数，\(r\) 是最高层的编号。最后一列已包含抹平折痕和裁边的损失，数值统一向上舍入。折痕数变化时所有参数都可调整，表格没有断言一般的单调性。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.03}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+\(m\)& \(r\)&折痕与中间层检查&折痕两两检查&光滑长宽比小于\\
+\midrule
+21&15&45&64&2.799565256\\
+23&17&51&72&2.798439282\\
+29&23&69&96&2.793869359\\
+45&37&113&156&2.789735026\\
+83&69&215&296&2.786771095\\
+155&133&415&568&2.785265098\\
+191&165&515&704&2.784957774\\
+\rowcolor{light}\textbf{299}&\textbf{265}&\textbf{823}&\textbf{1120}&\textbf{2.784484238}\\
+\bottomrule
+\end{tabular*}\end{center}
+\capnote{数值搜索只负责找到候选参数。证明使用固定整数表和有限次有理数运算，不需要重跑优化。本文没有证明上界最优。}
+\newpage
+\topline{用两列整数指定整条纸带}
+\secname{3}{从参数恢复中线}
+下标从 \(0\) 开始，在几何公式中按模 \(m\) 计算。层高是 \(0,\ldots,m-1\) 的一个排列。沿中线依次经过
+\[
+ (z_0,\ldots,z_{m-1})=(0,\ m-2,m-3,\ldots,m-r,\ m-1,\ m-r-1,\ldots,1).
+\]
+最高层出现在 \(i=r\)。每行整数 \((T_i,A_i)\) 和公分母 \(D\) 确定一个平面单位向量 \(d_i\)。记
+\(t_i=T_i/D\)，令 \(\sigma_0=1,\ \sigma_{m-1}=-1\)，其余 \(\sigma_i=\operatorname{sgn}(A_i)\)。取
+\[
+ d_i=\frac{(\sigma_i(1-t_i^2),\,2t_i)}{1+t_i^2},
+ \qquad L_i=\frac{|A_i|}{D}(1+t_i^2)\quad(1\le i\le m-2).
+\]
+首尾两行的 \(A_i=0\) 表示长度由闭合条件求出。记 \([u,v]=u_1v_2-u_2v_1\)，设 \(b=-\sum_{i=1}^{m-2}L_i d_i\)，则
+\[
+ L_0=\frac{[b,d_{m-1}]}{[d_0,d_{m-1}]},\qquad
+ L_{m-1}=\frac{[d_0,b]}{[d_0,d_{m-1}]}.
+\]
+取 \(V_0=(0,0)\)，令 \(V_{i+1}=V_i+L_i d_i\)，得到闭合的平面折线 \(V_m=V_0\)。记 \(\lambda=\sum_i L_i\)。下表给出可单独复核的小例子，大例子的两列整数列在附录。
+\par\key{短例子}\(m=23,\ r=17,\ D=10^5\)。表中的负号是参数的一部分。
+\vspace{-4pt}
+\input{shortparams}
+\secname{4}{在折线两侧放置宽为 1 的纸片}
+令 \(n_i\) 是 \(d_i\) 逆时针旋转 \(90^\circ\) 的向量。在 \(V_{i+1}\) 处作折痕 \(c_i\)，端点及斜率参数取为
+\[
+ w_i=\frac{d_i+d_{i+1}}{[d_i,d_{i+1}]},\qquad
+ c_i^\pm=V_{i+1}\pm\tfrac12 w_i,\qquad h_i=w_i\cdot d_i.
+\]
+直接计算得 \(w_i=h_i d_i+n_i=h_i d_{i+1}-n_{i+1}\)。所以沿 \(c_i\) 反射会把 \(d_i\) 变成 \(d_{i+1}\)。令 \(P_i\) 为相邻两条折痕 \(c_{i-1},c_i\) 的四端点所张的梯形。它的平行边长为 \(L_i\pm(h_{i-1}+h_i)/2\)。只需核验
+\[
+ \delta_i=L_i-\tfrac12|h_{i-1}+h_i|>0, \tag{1}
+\]
+两条相邻折痕就在纸上严格分开。将各片依次反射展开，得到宽 \(1\)、长 \(\lambda\) 的一个周期。由于 \(m\) 为奇数，周期变换恰将横向坐标反号。
+\newpage
+\topline{把无自交和扭转数化为有限次检验}
+\secname{5}{哪些位置必须分开}
+在高度 \(z_i\) 水平放置 \(P_i\)，沿 \(c_i\) 竖起连接壁 \(c_i\times I_i\)，其中 \(I_i\) 为 \(z_i,z_{i+1}\) 间的闭区间。所得分片曲面记为 \(M\)。它只用于记录层次和拓扑，下一页会重新选择高度并把连接壁换成光滑圆角。
+
+\key{检验 A}若 \(z_j\) 严格介于 \(z_i,z_{i+1}\) 之间，要求 \(c_i\) 与 \(P_j\) 不相交。
+
+\key{检验 B}若 \(i<j\) 且 \(I_i\cap I_j\ne\varnothing\)，要求 \(c_i\) 与 \(c_j\) 不相交。
+
+这两项加上各层高度不同，排除了规定粘接以外的所有相交。检验两凸集 \(X,Y\) 时，枚举它们各自的任意两顶点之差的非零法向量 \(N\)，两种符号都试。只要有一个方向使
+\[
+ g_N=\min_{y\in Y}N\cdot y-\max_{x\in X}N\cdot x>0,
+\]
+就有 \(\operatorname{dist}(X,Y)^2\ge g_N^2/(N\cdot N)\)。极值只需在顶点取。对每一对取验出的最大距离下界，再按检验类型取最小值，分别记为 \(g_a,g_b\)。比较平方即可全程使用有理数。
+
+\secname{6}{为什么是三个半扭转}
+\(M\) 上的中线 \(K\) 在每片从 \((V_i,z_i)\) 走向 \((V_{i+1},z_i)\)，再竖直走到下一片。边界 \(B\) 走两周。第 \(a\) 步取 \(i=a\bmod m,\ s=(-1)^a\)，在第 \(i\) 片从 \(c_{i-1}^{s}\) 走到 \(c_i^{-s}\)，再竖直走到下一片。这里上标 \(+1,-1\) 分别表示 \(+,-\)。
+
+沿 \((1,3,100003)\) 投影，平面坐标取 \((x-z/100003,\,y-3z/100003)\)。对来自两条曲线的每对线段解二维线性方程，若在各自内部相交，就记下
+\[
+ \operatorname{sgn}\!\left([u,v](z_K-z_B)\right),
+\]
+其中 \(u,v\) 是两条有向投影线段的向量，两个高度在交点处线性插值。程序排除了混合交叉处的端点、相切、重合或同高情形。若多个交叉投到同一点，可微扰投影而保持每对的符号。两例均有七个正交叉、一个负交叉，故
+\[
+ \big|\LK(K,B)\big|=|7-1|/2=3.
+\]
+中线另沿竖直方向看。相邻水平段之间的竖直段可在顶点的小圆柱内改为沿两段斜接到同一高度，投影不增加交叉。非相邻平面边仅有一个横截交点，所以中线是平凡结。
+
+\begin{center}\small
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+\(m\)& \(\lfloor10^{12}\min_i\delta_i\rfloor\)& \(\lfloor10^{12}g_a\rfloor\)& \(\lfloor10^{12}g_b\rfloor\)&中线相交边编号\\
+\midrule
+23&88496895&85522199&73570691&\(16,18\)\\
+299&2997&2993&2136&\(264,268\)\\
+\bottomrule
+\end{tabular*}\end{center}
+\capnote{复核方式\quad 用 Python 3.9 或更高版本执行 \texttt{python verify\_band.py}。程序只用标准库，验证八组数据。请保留断言，不加 \texttt{-O}。}
+\newpage
+\topline{从有间隙的折叠得到光滑纸带}
+\secname{7}{圆角、裁边与长宽比}
+下面给出适用于本文参数的光滑化论证，采用 Yaromych 引理 3 的插入矩形方法。取 \(2w<\min(g_a,g_b)\)，\(W=mw<1/8\)。第 \(i\) 道折痕插入的矩形宽度为 \(b_i=w|z_{i+1}-z_i|/(m-1)\)，总和至多 \(W\)。
+
+\key{圆角}选取关于 \(1/2\) 对称、在 \((0,1)\) 严格为正、两端平坦的光滑函数 \(\rho\)，使积分为 \(\pi\)。例如将 \(\exp[-1/(t(1-t))]\) 归一化。令
+\[
+ \theta(t)=\int_0^t\rho(s)\,ds,\qquad
+ (X(t),Y(t))=\int_0^t(\cos\theta(s),\sin\theta(s))\,ds,\quad \eta=Y(1).
+\]
+该曲线单位速，\(X(0)=X(1)=0\)，\(0\le X\le1/2\)，\(Y\) 严格递增。把层高改为 \(H_i=\eta w z_i/(m-1)\)。取 \(P_i\) 在 \(c_i\) 处的外单位法向量 \(\nu_i\)（位于投影平面），把插入的矩形映为
+\[
+ (p,t)\longmapsto\big(p+b_iX(t)\nu_i,\ H_i+\operatorname{sgn}(z_{i+1}-z_i)b_iY(t)\big),
+ \qquad p\in c_i,\quad 0\le t\le1 .
+\]
+矩形的实际横坐标为 \(b_it\)。两坐标方向正交且保持长度，端点切向相反并与平片光滑拼接。圆角在每个中间高度只有一条线段，偏移至多 \(w/2\)。检验 A、B 保证无自交。
+
+\key{裁边}在无限展开图里沿每道折痕向前的单位法向插入对应矩形，把后续纸片整体平移。一个周期内所有累积位移都不超过 \(W\)，设最终位移为 \((a,b)\)。下一周期的竖向位移反号，周期变换为 \((x,y)\mapsto(x+\lambda+a,b-y)\)。只保留
+\[
+ |y-b/2|\le\tfrac12-2W .
+\]
+沿此范围内任一水平线，扣除累计位移（包括经过圆角的部分位移）后，原横向坐标绝对值至多 \(1/2-W/2\)。因此不会碰到锯齿状纸边。由 (1) 及插入方向的正水平分量，水平线依次且无缝地通过各片和插入矩形。故所得矩形带的长宽比至多为 \((\lambda+W)/(1-4W)\)。
+
+\key{拓扑}压缩层高不改拓扑。每堵壁可按高度将水平位移从零连续增至圆角的位移。该变形可延拓到整个空间，只须把位移乘以 \(\max(0,1-\operatorname{dist}(q,c_i)/w)\)，其中 \(q\) 是平面坐标。每层位移的 Lipschitz 常数至多 \(1/2\)，故给出同胚。由间隙条件，支集不干扰其他壁或纸片。原中线此时在展开图中为分段线性图像，在一个周期内与 \(y=b/2\) 相差至多 \(3W/2\)。在裁后带内作线性插值即可同位到新中线。被裁去的环带给出新旧边界在中线补空间中的同调，故环绕数保持。
+
+\key{代入}取 \(w=10^{-15}\)、\(m=299\)。精确计算给出
+\[
+ \lfloor10^{15}\lambda\rfloor=2784484237982641,\qquad
+ \left\lfloor10^{15}\frac{\lambda+W}{1-4W}\right\rfloor=2784484237986270 .
+\]
+这就得到所述的光滑例子。再令 \(w\downarrow0\)，有 \(\lambda_3\le\lambda<2.784484238\)。\hfill\(\square\)
+\newpage
+\topline{附录 A\quad 299 折痕构造的整数表}
+取 \(m=299,\ r=265,\ D=10^{12}\)。依第 2 页公式使用下列各行。每组由左至右是下标、方向参数和带符号的长度参数。按列从上到下读，本页列出 \(i=0,\ldots,149\)。
+\input{params1}
+\vfill
+\capnote{各整数可直接代入有理数公式。程序中 \texttt{CASES} 的最后一项与本附录对应。}
+\newpage
+\topline{附录 A\quad 整数表续}
+本页列出 \(i=150,\ldots,298\)。第 \(298\) 行与第 \(0\) 行的长度由向量闭合条件共同决定。
+\input{params2}
+\vfill
+\begingroup\footnotesize\color{muted}
+\textbf{参考文献}\quad
+B. E. Brown, R. E. Schwartz, \href{https://arxiv.org/abs/2310.10000}{\emph{The Crisscross and the Cup: Two Short 3-Twist Paper Moebius Bands}}, 2023.
+\quad M. Yaromych, \href{https://hexagonmath.org/2612.08299}{\emph{Short paper Moebius bands with three, five and seven half-twists}}, Hexagon 2612.08299v1, 2026，第 2--3 节及表 4。本文的新参数和有限检验独立于该文的数值文件。\par
+\endgroup
+\end{document}

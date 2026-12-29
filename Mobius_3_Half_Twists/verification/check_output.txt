@@ -1,0 +1,49 @@
+pieces, high piece: 21 15 separations: 45 64
+floor(10^12 * (min side, ga, gb)): 52011589 35851624 41760952
+fold sum, (crossing edges, sign): 1 [(14, 16, 1)]
+mixed crossings (+,-): 7 1
+link, floor(10^15 * flat), floor(10^15 * smooth bound): 3 2799565255607792 2799565255608048
+Verified smooth aspect ratio < 2.8
+pieces, high piece: 23 17 separations: 51 72
+floor(10^12 * (min side, ga, gb)): 88496895 85522199 73570691
+fold sum, (crossing edges, sign): 1 [(16, 18, 1)]
+mixed crossings (+,-): 7 1
+link, floor(10^15 * flat), floor(10^15 * smooth bound): 3 2798439281689223 2798439281689503
+Verified smooth aspect ratio < 2.799
+pieces, high piece: 29 23 separations: 69 96
+floor(10^12 * (min side, ga, gb)): 99998 99998 75421
+fold sum, (crossing edges, sign): 1 [(22, 24, 1)]
+mixed crossings (+,-): 7 1
+link, floor(10^15 * flat), floor(10^15 * smooth bound): 3 2793869358153915 2793869358154268
+Verified smooth aspect ratio < 2.794
+pieces, high piece: 45 37 separations: 113 156
+floor(10^12 * (min side, ga, gb)): 99999 99997 73122
+fold sum, (crossing edges, sign): 1 [(36, 38, 1)]
+mixed crossings (+,-): 7 1
+link, floor(10^15 * flat), floor(10^15 * smooth bound): 3 2789735025074673 2789735025075220
+Verified smooth aspect ratio < 2.79
+pieces, high piece: 83 69 separations: 215 296
+floor(10^12 * (min side, ga, gb)): 15999 15997 11404
+fold sum, (crossing edges, sign): 1 [(68, 70, 1)]
+mixed crossings (+,-): 7 1
+link, floor(10^15 * flat), floor(10^15 * smooth bound): 3 2786771094907674 2786771094908682
+Verified smooth aspect ratio < 2.787
+pieces, high piece: 155 133 separations: 415 568
+floor(10^12 * (min side, ga, gb)): 15995 15994 11395
+fold sum, (crossing edges, sign): 1 [(132, 136, 1)]
+mixed crossings (+,-): 7 1
+link, floor(10^15 * flat), floor(10^15 * smooth bound): 3 2785265097882208 2785265097884090
+Verified smooth aspect ratio < 2.78527
+pieces, high piece: 191 165 separations: 515 704
+floor(10^12 * (min side, ga, gb)): 15997 15997 11393
+fold sum, (crossing edges, sign): 1 [(164, 168, 1)]
+mixed crossings (+,-): 7 1
+link, floor(10^15 * flat), floor(10^15 * smooth bound): 3 2784957773809080 2784957773811399
+Verified smooth aspect ratio < 2.785
+pieces, high piece: 299 265 separations: 823 1120
+floor(10^12 * (min side, ga, gb)): 2997 2993 2136
+fold sum, (crossing edges, sign): 1 [(264, 268, 1)]
+mixed crossings (+,-): 7 1
+link, floor(10^15 * flat), floor(10^15 * smooth bound): 3 2784484237982641 2784484237986270
+Verified smooth aspect ratio < 2.784484238
+All certificates verified.

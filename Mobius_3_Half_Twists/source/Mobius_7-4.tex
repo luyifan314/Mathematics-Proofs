@@ -1,0 +1,169 @@
+\documentclass[UTF8,zihao=-4,fontset=fandol,a4paper]{ctexart}
+\usepackage[top=24mm,bottom=20mm,left=22mm,right=22mm,headheight=24pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\usepackage{tikz,fancyhdr,hyperref}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{192C43}
+\definecolor{teal}{HTML}{006B67}
+\definecolor{light}{HTML}{E3F4F0}
+\definecolor{muted}{HTML}{506275}
+\definecolor{ochre}{HTML}{AB4C1C}
+\definecolor{faint}{HTML}{C2D1D3}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={三次半扭转的纸质莫比乌斯带：一个显式下界},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\sffamily 几何与拓扑\quad\textcolor{teal}{/}\quad 纸质莫比乌斯带}
+\fancyhead[R]{\small\color{muted}\sffamily 不可伸长的光滑嵌入}
+\fancyfoot[L]{\small\color{muted}三次半扭转的长宽比下界}
+\fancyfoot[R]{\small\color{teal}\sffamily \thepage\quad / \quad 3}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{faint}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.4pt}
+\linespread{1.17}
+\newcommand{\secname}[2]{\par\vspace{4pt}{\sffamily\bfseries\fontsize{14}{19}\selectfont\color{ink}\textcolor{teal}{#1}\quad #2\par}\vspace{1pt}}
+\newcommand{\key}[1]{{\bfseries\color{teal}#1}\enspace}
+\newcommand{\LK}{\operatorname{lk}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\capnote}[1]{{\small\color{muted}#1\par}}
+\newcommand{\topline}[1]{{\bfseries\color{ink}\fontsize{19}{24}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\myset}{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}}
+\raggedbottom
+\begin{document}
+\color{ink}\myset
+\topline{三次半扭转的纸带，长宽比必须大于 \(7/4\)}
+把长 \(L\)、宽 \(W\) 的矩形沿短边反向粘合，要求所得平坦莫比乌斯带光滑、等距地嵌入 \(\RR^3\)。记其中线为 \(C\)，边界为 \(K\)。按每次半扭转 \(180^\circ\) 计，扭转次数是 \(n=|\LK(C,K)|\)。
+
+\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\key{命题}若 \(L/W\le 7/4\)，则 \(n=1\)。因此 \(n=3\) 时必有 \(L/W>7/4\)。\\[2pt]
+下面的论证给出一个显式下界，未确定最优常数。证明的起点是 Schwartz 的 T 形引理。}}\par\endgroup
+
+\key{证明思路}短纸带上能选出三个相距很远的边界点，它们把纸带分成三片。找一条直线穿过这三片，再用有向交数给三片排序。这个次序使中线与边界的环绕数只能为 \(\pm1\)。同一片纸可以被直线穿过多次，证明不要求任何一片是平面上的函数图像。
+\secname{1}{在边界上选取三个点}
+假定 \(L/W\le7/4\)。为让估计只用小整数，将宽度放大到 \(W=56\)，于是 \(L\le98\)。由 Schwartz 的一般下界，\(L>56\sqrt3\)。任取两边界点，设较短边界弧长为 \(s\le L\)，空间直线距离为 \(d\)。把纸带展开，沿边界相隔 \(s\) 的两点也可画在两条对边上，此时横坐标差为 \(L-s\)。等距嵌入保持路径长度，所以
+\[
+ d\le s,\qquad d^2\le 56^2+(L-s)^2\le 56^2+(L-d)^2,
+ \qquad d\le\frac{L^2+56^2}{2L}\le 65. \tag{1}
+\]
+由 T 形引理，带上有两条横贯带宽、共面且支撑直线垂直的直母线段。两线段不相交，可将其中一条 \(AB\) 放在水平轴上，另一条完全放在轴下。记其下端为 \(D\)。设 \(a=|AB|\)，并令 \(t\) 为 \(AB\) 在展开图上沿长边方向的跨度。于是 \(a^2=56^2+t^2\)，且 \(D\) 到直线 \(AB\) 的距离至少为 \(56\)。
+
+\begin{minipage}[c]{.325\linewidth}\centering
+\begin{tikzpicture}[scale=.96, line cap=round, font=\small]
+\coordinate (A) at (-1.72,0);\coordinate (B) at (1.72,0);\coordinate (D) at (.18,-2.96);
+\draw[muted,dashed] (A)--(D)--(B);
+\draw[teal,line width=1.6pt] (A)--node[above]{$a$}(B);
+\draw[ochre,line width=1.6pt] (.18,-.28)--(D);
+\draw[ochre,densely dotted](.18,-.28)--(.18,0);
+\draw[muted,thin] (.18,-.22)--(.40,-.22)--(.40,0);
+\foreach \p/\q in {A/left,B/right,D/below}{\fill[ink] (\p)circle(1.55pt)node[\q]{$\p$};}
+\draw[<->,thin,muted](-1.60,-.04)--node[left]{$\ge56$}(-1.60,-2.93);
+\draw[muted,densely dotted](-1.6,-2.96)--(D);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.66\linewidth}
+两条连接 \(A,B\) 的边界弧长为 \(L\pm t\)。经过 \(D\) 的那条弧至少长 \(|AD|+|DB|\)，按垂直平分线处的最小值估计，
+\[
+  (L+t)^2\ge a^2+4\cdot56^2,\qquad
+  t\ge\frac{5\cdot56^2-L^2}{2L}\ge31 .
+\]
+所以 \(a\ge\sqrt{4097}>64\)。由 (1)，\(D\) 到 \(A,B\) 的两个水平距离均至多为 \(\sqrt{65^2-56^2}=33\)，故也都大于 \(64-33=31\)。于是三角形 \(ABD\) 的三边都在 \((64,65]\) 内。
+\end{minipage}
+
+\secname{2}{把纸带分成三个三角形}
+将 \(A,B,D\) 按边界顺序改记为 \(V_1,V_2,V_3\)。三点分出的三条边界弧长均大于 \(64\)，总长至多 \(196\)，故每条长 \(s_i<68<L\)。由 (1) 及三条空间边长均至少为 \(\sqrt{4097}\)，得 \(L-s_i\ge31\)，即 \(s_i\le67\)。
+
+在展开图中，把每对顶点沿对边之间的直线段连接。三条内边的长度分别满足
+\[
+ 64<\sqrt{56^2+(L-s_i)^2}\le\sqrt{56^2+(98-64)^2}<66.
+\]
+例如，若相邻两段边界弧长为 \(s,s'\)，把第一段放在下边的 \([0,s]\) 上。第三个顶点在上边的横坐标为 \(s+s'-L\)。因为 \(s+s'>L\) 且 \(s'<L\)，此坐标在 \((0,s)\) 内。依次展开就得到下一页的三角剖分。每片的三边在纸上都介于 \(64\) 和 \(67\) 之间，空间中则允许弯曲。
+\newpage
+\topline{从同一条直线观察三片纸}
+用 \(i,j,k\) 表示 \(1,2,3\) 的任一排列。记 \(K_i\) 为以 \(V_j,V_k\) 为端点且不经过 \(V_i\) 的边界弧，\(E_i\) 为同端点的内边。记以 \(K_i\) 为底的三角形为 \(D_i\)，它的另两边是 \(E_j,E_k\)，而 \(E_i\) 是 \(D_j,D_k\) 的公共边。以下用同一符号表示纸上的点、曲线或三角形及其嵌入像。
+
+\begin{center}
+\begin{tikzpicture}[x=1.21cm,y=1.24cm,font=\small,line join=round,line cap=round]
+\coordinate (a) at (0,0);\coordinate (b) at (3.15,1.96);\coordinate (c) at (1.05,1.96);
+\coordinate (d) at (2.10,0);\coordinate (e) at (4.2,0);
+\draw[faint,dashed](-.6,0)--(4.85,0) (-.6,1.96)--(4.85,1.96);
+\fill[light] (a)--(d)--(c)--cycle;
+\fill[ochre!11] (c)--(d)--(b)--cycle;
+\fill[blue!7] (b)--(d)--(e)--cycle;
+\draw[teal,thick](a)--node[below]{$K_3$}(d)--node[below]{$K_1$}(e) (c)--node[above]{$K_2$}(b);
+\draw[ink,semithick] (a)--node[left]{$E_2$}(c)--node[fill=white,inner sep=1pt,pos=.48,sloped, font=\footnotesize]{$E_1$}(d)--node[fill=white,inner sep=1pt,pos=.52,sloped, font=\footnotesize]{$E_3$}(b)--node[right]{$E_2$}(e);
+\foreach \pt/\pos/\ii in {a/below/1,c/above/3,d/below/2,b/above/1,e/below/3}{\fill (\pt)circle(1.35pt)node[\pos]{$V_{\ii}$};}
+\node at (1.05,.50){$D_3$};\node at (2.10,1.46){$D_2$};\node at (3.15,.50){$D_1$};
+\draw[muted,thin,<->](-.65,.02)--node[left]{$56$}(-.65,1.94);
+\begin{scope}[shift={(9.20,.02)}]
+\coordinate (X) at (-1.38,-.12);\coordinate (Y) at (1.38,-.12);\coordinate (Z) at (0,2.22);
+\fill[light] (X)--(Y)--(Z)--cycle;
+\draw[ink,semithick](X)--(Y)--(Z)--cycle;
+\draw[teal!32, line width=5pt,opacity=.65,line join=round] (X)--(Y)--(Z)--cycle;
+\foreach \pp/\pos/\ii in {X/left/1,Y/right/2,Z/right/3}{\fill (\pp)circle(1.35pt)node[\pos]{$V_{\ii}$};}
+\coordinate (O) at (0,.67);
+\fill[ochre] (O)circle(2.1pt)node[right]{$O$};
+\draw[ochre,densely dashed] (O)--(0,-.12) (O)--($(X)!.5!(Z)$) (O)--($(Y)!.5!(Z)$);
+\node[teal] at (2.12,1.05){$\Delta$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\vspace{-7pt}
+\capnote{左图为展开示意，两条标为 \(E_2\) 的边按相同的顶点标号反向粘合。右图为投影面中的直边三角形，内边和边界弧的投影均落在对应边线附近。}
+
+\secname{3}{找一条穿过每一片的竖直线}
+把三点所在平面当作水平面，记正投影为 \(\pi\)，直边三角形为 \(\Delta=V_1V_2V_3\)。记 \(h_i(X)\) 为 \(\pi X\) 到直线 \(V_jV_k\) 的有向距离，朝 \(V_i\) 一侧为正。三角形是锐角三角形，且
+\[
+ h_i(V_i)\ge\sqrt{64^2-(65/2)^2}>55,\qquad
+ |h_i(X)|\le\tfrac12\sqrt{67^2-64^2}<10\quad (X\in K_i\cup E_i). \tag{2}
+\]
+第一式可取垂足两侧中较短的一段来估计，第二式来自以 \(V_j,V_k\) 为焦点、长轴为 \(67\) 的椭圆。外心到各顶点的距离至少为 \(64/\sqrt3\)（取最小角用正弦定理），到各边线的距离大于 \(10\)。故可在外心附近取一点 \(O\)，使
+\[
+ h_i(O)>10,\qquad |OV_i|^2>1350\quad(i=1,2,3),
+\]
+并使过 \(O\) 的竖直线 \(\ell\) 与各片横截。这由投影的正则值稠密得到。把各片的投影边界逐边直线化，由 (2) 全程避开 \(O\)，故每片投影对 \(O\) 的绕数绝对值为 \(1\)。给各片定向使此数为 \(+1\)，则 \(\ell\) 从下向上与每片的有向交数均为 \(1\)。
+
+\secname{4}{控制交点在展开图中的位置}
+设 \(P\in D_i\cap\ell\)。在展开图中，\(P\) 到每个顶点的距离至少是对应的 \(|OV_j|\)。因各片在纸上都是锐角三角形，向任一边作垂线，垂足到较近端点的距离至多 \(67/2\)，故 \(P\) 到该边的距离大于
+\(\sqrt{1350-(67/2)^2}>15\)。每片的三条高均小于 \(\sqrt{67^2-32^2}<60\)，故 \(P\) 的三个重心坐标均大于 \(1/4\)。
+
+因此，\(P\) 落在三个重心坐标为 \((1/2,1/4,1/4)\) 及其轮换的点所张成的小三角形内。它到任一顶点的纸上距离都小于 \(45\)。事实上，由凸性只须核验小三角形的顶点。若对应坐标为 \(1/2\)，距离至多 \(67/2\)。若为 \(1/4\)，设从原顶点出发的两边向量为 \(u,v\)，距离平方为
+\[
+ \left|\frac{2u+v}{4}\right|^2
+ =\frac{6|u|^2+3|v|^2-2|u-v|^2}{16}
+ \le \frac{9\cdot67^2-2\cdot64^2}{16}<45^2. \tag{3}
+\]
+\newpage
+\topline{用有向交数计算扭转次数}
+\secname{5}{同一片上的多个交点如何计数}
+令 \(U=\{X:h_1(X),h_2(X),h_3(X)>10\}\)。每片中任意两个竖直线交点都能在该片内用一条位于 \(U\) 的路径连起来。事实上，在展开图中直线连接它们，由 (3) 及凸性，沿途到各顶点的纸上距离均小于 \(45\)。空间距离也小于 \(45\)，故由 (2) 各有向距离均大于 \(55-45=10\)。
+
+对于 \(i\ne j\)，取任意 \(P\in\ell\cap D_j\)，定义
+\[
+ n_{ij}=\sum_{\substack{X\in\ell\cap D_i\\ X\ \text{低于}\ P}}\varepsilon_i(X),
+ \qquad \varepsilon_i(X)\in\{+1,-1\}\ \text{为向上穿过}\ D_i\ \text{的交点符号}.
+\]
+\key{这个数与 \(P\) 的选取无关。}沿上段路径移动 \(P\)，考察从正下方远处到 \(P\) 的竖直线段。上端始终在 \(D_j\) 内部而避开 \(D_i\)，下端低于整条纸带。线段始终在 \(U\) 内，由 (2) 不碰 \(\partial D_i\)。故有向交数保持不变，途中即使发生相切，也只会成对增减异号交点。
+
+把 \(\ell\cap D_i\) 和 \(\ell\cap D_j\) 中的所有点两两配对，每对按谁在下方分组，并以两个交点符号的乘积为权重。由于各片交点符号之和为 \(1\)，得到
+\[
+ n_{ij}+n_{ji}=\left(\sum_{X\in\ell\cap D_i}\varepsilon_i(X)\right)
+ \left(\sum_{Y\in\ell\cap D_j}\varepsilon_j(Y)\right)=1. \tag{4}
+\]
+最下与最上的交点必在不同片上，否则取另一片在两者下方的有向交数，会同时得到 \(0\) 和 \(1\)。将最低片、其余片、最高片依次重编号为 \(D_1,D_2,D_3\)。最低点给出 \(n_{21}=n_{31}=0\)，最高点给出 \(n_{13}=n_{23}=1\)。再用 (4)，得到
+\[
+ n_{12}=n_{13}=n_{23}=1,\qquad n_{21}=n_{31}=n_{32}=0. \tag{5}
+\]
+\secname{6}{把中线的环绕数分成三项}
+在每片任选 \(P_j\in\ell\cap D_j\)。按 \(1\to2\to3\to1\) 依次连接这些点。对一步 \(j\to k\)，经过公共边 \(E_i\) 的纸上中点，分别在两片的展开图中连直线，得路径 \(\gamma_{jk}\)。三段连成的闭路 \(\gamma\) 与中线同伦，至多方向相反，因为在无限展开的纸带上它依次穿过三条内边，恰好前进一个粘合周期。
+
+用竖直线段 \(P_kP_j\) 闭合 \(\gamma_{jk}\)，得回路 \(B_{jk}\)。它完全位于凸集 \(U_i=\{h_j>10,\ h_k>10\}\) 中。理由与第 5 节相同，公共边中点到 \(V_j,V_k\) 的纸上距离都不超过 \(67/2\)。选择 \(D_i\) 的方向使 \(\partial D_i\) 与 \(K\) 在 \(K_i\) 上同向，等价于前面让三片投影绕数同为 \(+1\) 的约定（可统一选择 \(K\) 的方向）。于是 \(K-\partial D_i\) 支承在 \(K_j,K_k,E_j,E_k\) 上，由 (2) 与 \(U_i\) 不交。在 \(U_i\) 中收缩回路可知
+\[
+ \LK(B_{jk},K)=\LK(B_{jk},\partial D_i)=B_{jk}\cdot D_i=n_{ij}-n_{ik}.
+\]
+最后一步用到 \(\gamma_{jk}\) 不碰 \(D_i\)，只有竖直线段贡献交数。三个竖直线段作为有向链相消。由 (5)，三项中恰有一项为 \(\pm1\)，另两项为零，故 \(\boldsymbol{|\LK(C,K)|=1}\)。命题得证。\hfill\(\square\)
+
+\vfill
+{\small\color{muted}\hrule\vspace{5pt}
+\textbf{文献}\quad R. E. Schwartz, \href{https://arxiv.org/pdf/2308.12641}{\emph{The Optimal Paper Moebius Band}}, Ann. of Math. 201 (2025), 291--305，定理 1.1 与引理 1.3。本文的 \(7/4\) 估计由上述论证推出。三次半扭转的构造上界参见 M. Yaromych，\href{https://hexagonmath.org/2612.08299}{Hexagon 2612.08299}，预印本，定理 1。}
+\end{document}
