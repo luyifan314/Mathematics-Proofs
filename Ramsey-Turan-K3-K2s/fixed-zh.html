@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三角形与六团的 Ramsey–Turán 密度：固定独立比下的精确公式 · Yifan Lu and ChatGPT</title>
+<meta name="description" content="对充分小的固定正 δ，六团密度恰为 5/12 + δ/2 + (161/80)δ²。带标记的构造消去了 G05 原稿的三阶误差。">
+<meta name="keywords" content="Ramsey-Turan density, Kim-Kim-Liu, Graph40 G05, K3, K6, K8, K10, K12, K14, K16, 161/80, 25/56, 21/44, 83/172">
+<meta name="theme-color" content="#fcfbf7">
+<meta property="og:title" content="三角形与六团的 Ramsey–Turán 密度：固定独立比下的精确公式"><meta property="og:description" content="对充分小的固定正 δ，六团密度恰为 5/12 + δ/2 + (161/80)δ²。带标记的构造消去了 G05 原稿的三阶误差。">
+<meta property="og:type" content="article"><meta property="og:url" content="https://luyifan314.github.io/Mathematics-Proofs/Ramsey-Turan-K3-K2s/fixed-zh.html">
+<link rel="canonical" href="https://luyifan314.github.io/Mathematics-Proofs/Ramsey-Turan-K3-K2s/fixed-zh.html"><link rel="alternate" hreflang="en" href="https://luyifan314.github.io/Mathematics-Proofs/Ramsey-Turan-K3-K2s/fixed.html">
+<link rel="alternate" hreflang="zh-CN" href="https://luyifan314.github.io/Mathematics-Proofs/Ramsey-Turan-K3-K2s/fixed-zh.html">
+<meta name="citation_title" content="三角形与六团的 Ramsey–Turán 密度：固定独立比下的精确公式"><meta name="citation_author" content="Lu, Yifan"><meta name="citation_author" content="ChatGPT">
+<meta name="citation_publication_date" content="2026/12/29"><meta name="citation_language" content="zh-CN">
+<meta name="citation_pdf_url" content="https://luyifan314.github.io/Mathematics-Proofs/Ramsey-Turan-K3-K2s/RT-K6-Fixed-ZH.pdf">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "三角形与六团的 Ramsey–Turán 密度：固定独立比下的精确公式", "description": "对充分小的固定正 δ，六团密度恰为 5/12 + δ/2 + (161/80)δ²。带标记的构造消去了 G05 原稿的三阶误差。", "url": "https://luyifan314.github.io/Mathematics-Proofs/Ramsey-Turan-K3-K2s/fixed-zh.html", "inLanguage": "zh-CN", "datePublished": "2026-12-29", "author": [{"@type": "Person", "name": "Yifan Lu"}, {"@type": "SoftwareApplication", "name": "ChatGPT"}], "encoding": {"@type": "MediaObject", "contentUrl": "https://luyifan314.github.io/Mathematics-Proofs/Ramsey-Turan-K3-K2s/RT-K6-Fixed-ZH.pdf", "encodingFormat": "application/pdf"}}</script>
+<style>
+.rt table{width:100%;border-collapse:collapse;line-height:1.5;margin:1.1em 0;font-size:16px;font-variant-numeric:tabular-nums}
+.rt td,.rt th{text-align:left;border-bottom:1px solid var(--rule);padding:9px 6px}.rt th{font:700 13px var(--sans);color:var(--muted)}
+.rt td:first-child{white-space:nowrap;color:var(--blue)}.rt td:last-child{font-family:var(--sans);font-size:14px}
+.rt .paper{border-top:1px solid var(--rule);padding:22px 0}.rt .paper h3{font:400 23px/1.4 var(--serif);margin:0 0 10px}.rt .paper h3 a{color:var(--ink);text-decoration:none}.rt .paper h3 a:hover{color:var(--blue)}
+.rt .paper p{font-size:16px;margin-bottom:11px}.rt .links a{text-decoration:none}.rt .links a:hover{text-decoration:underline}
+.rt figure{margin:0 auto 20px;width:100%;text-align:center;border-block:1px solid var(--rule);padding:14px 0}.rt svg.diagram{display:block;width:min(100%,360px);margin:auto}.rt figcaption{justify-content:center;display:block;font:14px/1.6 var(--sans);color:var(--muted)}.rt button{border:1px solid var(--rule);border-radius:4px;padding:6px 11px;color:var(--blue);background:var(--bg);font:600 14px var(--sans);cursor:pointer}.rt button:hover{border-color:var(--blue)}
+@media(max-width:540px){.rt table{font-size:14px}.rt th,.rt td{padding:8px 4px}.rt td:last-child{font-size:12px}.rt .paper h3{font-size:21px}}
+</style>
+<link rel="icon" href="../web/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../web/folio.css">
+<script defer src="../web/folio.js"></script>
+<noscript><style>.plate,.category,.cite button{display:none}.hero{grid-template-columns:1fr;min-height:0}</style></noscript>
+</head>
+<body id="top">
+<header>
+<a class="brand" href="../zh.html"><img src="../web/mark.svg" width="37" height="37" alt="">数学研究</a>
+<nav aria-label="主导航">
+<a data-show href="../zh.html#papers">论文</a>
+<a href="../zh.html#archive">早期稿</a>
+<a class="external" href="https://github.com/luyifan314/Mathematics-Proofs">GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a class="language" hreflang="en" href="fixed.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2Q4 12 12 22Q20 12 12 2Z"/></svg>English</a>
+</nav></header><main class="detail"><a class="back" href="zh.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7 7-7-7 7-7"/></svg>专题首页</a>
+<article><div class="headnote"><div class="tag">固定独立比 · G05</div><h1>三角形与六团的 Ramsey–Turán 密度：固定独立比下的精确公式</h1><div class="author">Yifan Lu 和 ChatGPT · 预印本 · 2026 年 12 月 29 日</div><div class="links"><a href="RT-K6-Fixed-ZH.pdf">中文 PDF</a><a href="RT-K6-Fixed-EN.pdf">English PDF</a><a href="https://github.com/luyifan314/Mathematics-Proofs/blob/main/Ramsey-Turan-K3-K2s/RT-K6-Fixed-ZH.tex">XeLaTeX</a><a href="zh.html">专题总览</a></div></div>
+<div class="body rt"><h2>固定独立比的极限</h2><p>设独立数至多为 δ<i>n</i>，禁红三角形和蓝六团。对每个充分小的固定正 δ，最大边数除以 <i>n</i>² 的极限为</p><div class="eq">ρ(3, 6&#8239;|&#8239;δ) = 5/12 + δ/2 + (161/80)δ²</div><p><a href="../web/ramsey-turan-k3-k6-zh.html">原 G05 预印本</a> 已确定二次项的系数，上下界相差 400δ³。新稿用带标记的无三角形图，在 0 &lt; δ ≤ 10/597 内达到上述下界。上界使用 <a href="https://arxiv.org/abs/2409.04042v3">Hu–Lin 稳定性引理</a>，要求 δ 充分小。显式端点只适用于下界。</p><h2>偶团的两类构造</h2><p>第一类构造在一个特殊部中复制顶点。对五圈，二次项系数为 161/80 − (5/4)(<i>b</i> − 1/10)²，在 <i>b</i> = 1/10 处取到最大值。取十三点循环图，可在 0 &lt; δ ≤ 5/1526 内得到下界</p><div class="eq">ρ(3, 10&#8239;|&#8239;δ) ≥ 13/28 + δ/2 + (143/50)δ²</div><p>第二类构造扰动加权模板，保留常数项。<a href="https://github.com/luyifan314/Mathematics-Proofs/blob/main/Ramsey-Turan-K3-K2s/fixed_coefficients.py">系数核验</a>与<a href="https://github.com/luyifan314/Mathematics-Proofs/blob/main/Ramsey-Turan-K3-K2s/fixed_types.py">标记图核验</a>覆盖有限部分，概率估计与稳定性论证见正文。</p></div><section class="materials"><h2>研究材料</h2><div class="paperlinks"><a href="RT-Certificates.zip">完整计算档案 · ZIP</a><a href="https://github.com/luyifan314/Mathematics-Proofs/blob/main/Ramsey-Turan-K3-K2s/VERIFY.md">复核说明</a><a href="https://github.com/luyifan314/Mathematics-Proofs/blob/main/Ramsey-Turan-K3-K2s/SHA256SUMS">SHA-256</a><a href="https://github.com/luyifan314/Mathematics-Proofs/tree/main/Ramsey-Turan-K3-K2s/">GitHub</a><a href="../web/ramsey-turan-k3-k6-zh.html">G05 原稿</a></div></section><section class="cite"><h2>引用</h2><p id="reference">Yifan Lu and ChatGPT. “三角形与六团的 Ramsey–Turán 密度：固定独立比下的精确公式.” Preprint, 29 December 2026. https://luyifan314.github.io/Mathematics-Proofs/Ramsey-Turan-K3-K2s/fixed-zh.html</p><button type="button" data-copy="reference" data-done="已复制" data-manual="按 Ctrl/Cmd + C">复制引用</button>　<a href="https://github.com/luyifan314/Mathematics-Proofs/blob/main/Ramsey-Turan-K3-K2s/references.bib">BibTeX</a></section></article></main><footer><span>这里收录预印本与研究资料，署名及版本信息以各篇原稿为准。</span><div class="footnav"><a href="https://github.com/luyifan314/Mathematics-Proofs/issues">反馈勘误 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="#top">返回顶部 ↑</a></div></footer>
+</body></html>

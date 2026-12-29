@@ -1,0 +1,303 @@
+% !TeX program = xelatex
+% Run XeLaTeX twice. Chinese edition uses Noto Serif/Sans CJK SC.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{mathtools,amsthm,unicode-math,booktabs,tikz,enumitem}
+\usepackage[unicode,hidelinks]{hyperref}
+\setmonofont{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\newfontfamily\latin{Latin Modern Roman}
+\definecolor{ink}{gray}{0}
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1}\quad}
+\newcommand{\capn}{\mathcal D}
+\newcommand{\al}{\alpha}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ee}{\mathrm e}
+\providecommand{\sm}{\setminus}
+\setlist[enumerate]{nosep,leftmargin=2.35em,label=(\roman*)}
+\setlength{\parskip}{.2em}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\widowpenalty=6500
+\clubpenalty=6500
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex \@plus -.8ex \@minus -.3ex}{1.15ex \@plus .25ex}{\normalfont\centering\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.8ex \@plus -.4ex}{.65ex}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setmainfont{Latin Modern Roman}
+\renewcommand{\baselinestretch}{1.035}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\hypersetup{pdfauthor={Yifan Lu and ChatGPT},pdftitle={A fixed-independence formula for the Ramsey–Turán density · of a triangle and a six-clique},pdfsubject={Ramsey–Turán theory},pdfkeywords={Ramsey-Turan, triangle, clique, Kim-Kim-Liu, extremal graph theory}}
+\begin{document}
+\begin{center}
+{\large\bfseries A fixed-independence formula for the Ramsey--Turán density\\of a triangle and a six-clique\par}
+\medskip
+{\large Yifan Lu and ChatGPT\par}
+\smallskip
+29 December 2026
+\end{center}
+\begin{quotation}\small\noindent
+\textbf{Abstract.} For every sufficiently small fixed $\delta>0$, we determine the limiting number of edges divided by $n^2$ in graphs with independence number at most $\delta n$ admitting a colouring with no red triangle and no blue six-clique. The value is exactly $5/12+\delta/2+(161/80)\delta^2$. A marked triangle-free construction removes the cubic loss in the earlier lower bound. We also prove existence of the fixed-ratio limit and give two lower bounds for even cliques.
+\end{quotation}
+\providecommand{\rw}{\mathrm{r}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\sm}{\setminus}
+\section{The limiting problem}
+
+Let $s\ge2$ and $0<\delta\le1$. Let $M_s(n,\delta)$ be the maximum number of edges in a simple $n$-vertex graph with independence number at most $\delta n$ admitting an edge colouring with no red triangle and no blue $K_{2s}$. We normalise by $n^2$ and write
+\[
+ \rho_s(\delta)=\lim_{n\to\infty}\frac{M_s(n,\delta)}{n^2}.
+\]
+Here $s$ and $\delta$ remain fixed while $n$ tends to infinity. We first justify the limit, then study the dependence on $\delta$.
+
+\begin{proposition}\label{pr:limit}
+The limit exists and, for $0<\delta'<\delta\le1$,
+\[
+ (\delta'/\delta)^2\rho_s(\delta)\le\rho_s(\delta')\le\rho_s(\delta).
+\]
+\end{proposition}
+\begin{proof}
+There are triangle-free graphs of every sufficiently large order $m$ with independence number $o(m)$. For example, in a random graph of edge probability $m^{-3/4}$ the expected number of triangles is $O(m^{3/4})$, and the probability of an independent set of size $\lceil m^{9/10}\rceil$ is at most $2^m\exp(-\Omega(m^{21/20}))$. With high probability one can isolate one vertex per triangle at a cost of $o(m)$ in the independence number.
+
+Given an admissible graph on $n$ vertices, add a disjoint blue graph of this type on $\lceil\varepsilon n\rceil$ vertices. For any fixed $\varepsilon>0$ and all large $n$, the new independence ratio is strictly below $\delta$. Replacing each vertex of this enlarged graph by a nearly equal independent set, with complete pairs in the prescribed colours, gives admissible graphs of every sufficiently large order. Indeed, a clique projects injectively, and rounding changes the independence ratio by a quantity tending to zero. The lower limiting density is therefore at least the density of the enlarged graph. Taking a sequence realising the upper limit, we obtain the lower limit at least $(1+\varepsilon)^{-2}$ times the upper limit. Let $\varepsilon$ decrease to zero. To compare $\delta$ with $\delta'$, use the same argument with $1+\varepsilon>\delta/\delta'$ and let $1+\varepsilon$ decrease to $\delta/\delta'$. The other inequality follows by monotonicity.
+\end{proof}
+
+\begin{theorem}\label{thm:exact}
+There exists $\delta_0>0$ such that for each $0<\delta<\delta_0$,
+\[
+ \rho_3(\delta)=\frac5{12}+\frac\delta2+\frac{161}{80}\delta^2.
+\]
+The lower bound holds throughout $0<\delta\le10/597$.
+\end{theorem}
+
+Kim, Kim and Liu \cite[\S8.1]{KKL} conjectured equality with coefficient $2$ in place of $161/80$. In our earlier paper \cite[Theorem A]{Lu} the upper bound was already of the form displayed above, while the lower bound had a loss of $400\delta^3$. The issue is to make this loss vanish while keeping $\delta$ fixed. We keep the cloning step of \cite[\S3]{Lu} and replace the weighted Mycielski iteration by a sparse perturbation of a bipartite graph. This gives a weighted degree tending uniformly to one at a prescribed total weight.
+
+Sections~\ref{sec:stab} and~\ref{sec:upper} include the upper-bound argument of \cite[\S\S4--5]{Lu}, whose external input is the coloured stability lemma of Hu and Lin \cite{HL}. The construction below applies to every even order. The stability argument uses the five-cycle specific to $s=3$.
+
+
+\begin{theorem}\label{thm:lower}
+Let $s\ge2$, $a=s-1$ and let $H$ be a triangle-free graph with $r\ge1$ vertices, $m$ edges and $\alpha(H)\le a$. For $0\le b\le 1/(a+1)$ put
+\[
+ u=1-(a+1)b,\quad x=\frac{1-b}{a},\quad d=rx-u,\quad T=\frac{1}{(r+1)\delta}.
+\]
+Let $t$ be the number of cliques in a partition of $V(H)$, with singletons permitted. If $T\ge6$ and $T-d\ge2\max\{4,t+u+rb\}$, then
+\begin{equation}\label{eq:lower}
+ \rho_s(\delta)\ \ge\ \frac r{2(r+1)}+\frac\delta2+
+    \underbrace{\left(\frac d2+mx^2+rbx\right)}_{C(b)}\delta^2.
+\end{equation}
+\end{theorem}
+
+One may choose $r=R(3,s)-1$. In particular $H=K_2$, $s=2$ and $b=0$ give $C(0)=3/2$. For $H=C_5$ and $s=3$,
+\[
+ C(b)=2+\frac b4-\frac54 b^2=\frac{161}{80}-\frac54\left(b-\frac1{10}\right)^2.
+\]
+Taking $b=1/10$ gives $u=7/10$, $x=9/20$, $d=31/20$. Two disjoint edges and a singleton give $t=3$. Thus $T\ge199/20$ suffices, as claimed in Theorem~\ref{thm:exact}.
+
+For fixed $H$, write $C(b)=C(0)+Lb-Qb^2$ with $L=(a+1+r/a)/2-2m/a^2$ and $Q=r/a-m/a^2$. Since neighbourhoods are independent, $2m\le ra$, giving $Q>0$. For sufficiently small $\delta$ the best $b$ is the point of $[0,1/(a+1)]$ closest to $L/(2Q)$.
+
+
+\section{Regularity in weight under prescribed deletions}\label{sec:seed}
+
+For vertex weights $w_v$, write $w(I)=\sum_{v\in I}w_v$, $d_w(v)=w(N(v))$ and $e_w(F)=\sum_{uv\in E(F)}w_uw_v$. Write $\alpha_w(F)$ for the maximum weight of an independent set. We allow an $o(1)$ error in this last quantity. We will absorb it before passing to the limit in $n$.
+
+\begin{lemma}\label{lem:seed}
+Let $P$ be a graph of labels with rational weights $c_i\in[0,1]$, partitioned into $t$ independent classes. Suppose $\mathcal P$ is a family of spanning subgraphs of $P$ including $P$, with $\alpha_c(P')\le1$ for each $P'\in\mathcal P$. For every rational $R$ with
+\[
+ R/2\ge\max\{4,t+\textstyle\sum_i c_i\}
+\]
+there is a sequence of rationally weighted triangle-free graphs $F$ of total weight $R$ with disjoint marked independent sets $C_i$ of weights $c_i$. Edges between marked vertices respect $P$. Uniformly in $v$ we have $d_w(v)=1+o(1)$. For each $P'\in\mathcal P$, deleting all edges between $C_i,C_j$ for $ij\in E(P)\sm E(P')$ leaves $\alpha_w\le1+o(1)$. With no labels, $R\ge6$ suffices.
+\end{lemma}
+
+\begin{proof}
+Choose an integer $k$ making $N=kR/2$ and all $kc_i$ integral. Give each side of a bipartite graph $J$ the positions $\Z_N$. Join each left $z$ to the right positions $z,z+1,\ldots,z+k-1$. We call the vertices of $J$ types. On the left, mark $kc_i$ types with label $i$, placing each independent class in one consecutive block. Every block has length at most $k$. Leave at least $k$ unmarked positions between successive blocks, including across the cyclic boundary. There is room by the hypothesis on $R$.
+
+For each $P'$ allow a pair of distinct types if they have no common neighbour in $J$ and, when both are marked, their labels are adjacent in $P'$. The graph $Q(P')$ of allowed pairs contains $J$. We claim $\alpha(Q(P'))\le k$. For an entirely marked independent set, the set of labels used is independent in $P'$, so the claim follows from $\alpha_c(P')\le1$. Otherwise translate one of its unmarked types to $0$. Since every left--right pair is allowed, all selected types lie on the same side, and all positions lift to $[-k+1,k-1]$. There are at most $k$ positions if the span $D$ is less than $k$. If $D$ is at least $k$, the two extremes are at cyclic distance at least $k$ since $N\ge3k$. Thus both must be marked, and in different blocks. There are at least $k$ unmarked positions between them, so at most $D+1-k$ selected marked positions. Every selected unmarked position is within $k-1$ of both extremes in the lift, since any complementary arc has length at least $N-2k+2>k$. This gives at most $2k-1-D$ such positions. This proves the claim, including the unmarked case.
+
+Replace each type by an independent cluster of $L$ vertices. Join pairs in $J$ completely, and on pairs in $Q(P)\sm J$ include edges independently with probability $p=L^{-3/4}$. Call the two sorts of edges dense and sparse. No triangle has two dense edges, by the common-neighbour condition. With $J$ fixed, the expected numbers of triangles with zero and one dense edge are $O(L^3p^3)$ and $O(L^3p^2)$, respectively. By Markov's inequality these counts are at most $L^{4/5}$ and $L^{8/5}$ with probability tending to one. From each triangle remove a dense edge if possible and one arbitrary edge otherwise.
+
+In each sparse pair any two subsets of size at least $L^{9/10}$ have, before removal, at least $L^{21/20}/2$ edges between them with high probability, simultaneously. Indeed the failure probability is at most $O(4^L)\exp(-\Omega(L^{21/20}))$ by a binomial tail bound. Such pairs retain an edge, as do dense pairs since $L^{9/5}>L^{8/5}$. After each prescribed deletion the types contributing at least $L^{9/10}$ vertices to an independent set are therefore independent in $Q(P')$. There are at most $k$ such types, while all other types contribute $O(L^{9/10})$ vertices in total. Giving each vertex weight $1/(kL)$ yields $\alpha_w\le1+O(L^{-1/10})$.
+
+For uniform degrees, the maximum sparse degree is $O(L^{1/4})$ with high probability by another binomial tail bound. A lost dense edge incident to a fixed vertex requires a two-step sparse walk starting there. Thus each degree is $kL+O(L^{1/2})$, as required.
+\end{proof}
+
+\section{A lower bound for every even order}
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+First take $b,\delta$ rational. Write $R=T-d$. Use labels $U$ and $B_i$ for $i\in V(H)$, of weights $u$ and $b$, respectively. In the label graph $P$ the vertex $U$ is isolated and $B_iB_j$ is an edge precisely when $i\ne j$ and $ij\notin E(H)$. A partition of $H$ into $t$ cliques gives $t$ independent classes of labels by placing $U$ in any one class.
+
+For each independent set $S$ of $H$, delete the edges of $P$ between labels $B_i,B_j$ with $i,j\in S$. An independent family in the resulting graph uses at most $a$ indices in $S$. If one is used, two indices outside $S$ would form a triangle in $H$ with it. If none is used, the indices form a clique in $H$. Either way there are at most $a+1$ indices, and $u+(a+1)b=1$. Lemma~\ref{lem:seed} applies to these deletions, the empty set $S$ giving $P$ itself.
+
+\smallskip
+\noindent\textit{The special part.}
+Take the graph $F$ given by the lemma and colour it red. Denote its marked sets by the labels themselves. Construct a part $Y$ as follows.
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+\item Replace $U$ by copies $U_i$, one for each $i\in V(H)$, with each weight divided by $a$. Retain the red adjacencies from each copy to original vertices outside $U$.
+\item Keep each $B_i$ and add a copy $P_i$ of equal weights. Join its vertices in red only to the original neighbours of their images in $F-U$. There are no red edges between copies.
+\item Put $A_i=U_i\cup P_i$. Join $A_i$ to $A_j$ completely in blue for $ij\in E(H)$, and $A_i$ to $B_i$ completely in blue for every $i$.
+\end{enumerate}
+No edge receives two colours. The red graph maps homomorphically to $F$. The blue graph, apart from isolated vertices, maps to $H$ with one leaf added at each vertex. Thus neither contains a triangle. We have $w(A_i)=u/a+b=x$ and $w(Y)=R+rx-u=T$.
+
+If $I$ is independent in $Y$, then $S=\{i:I\cap A_i\ne\varnothing\}$ is independent in $H$. Each vertex of $U$ has at most $a$ copies in $I$, and no vertex of $B_i$ occurs together with its copy. Projection to $F$ therefore does not decrease the weight of $I$. Any edge in its image must come from two copies $P_i,P_j$ with $i,j\in S$. After the deletion prescribed by $S$ the image is independent, so $w(I)\le1+o(1)$.
+
+The red edge weight in $Y$ is
+\[
+ \frac R2+\left(\frac ra-1\right)u+rb+o(1)=\frac T2+\frac d2+o(1),
+\]
+by the uniform degree estimate. Each new red edge has just one endpoint in a copy, so the degree sums count the contributions exactly. The blue edges have weight $mx^2+rbx$.
+
+\smallskip
+\noindent\textit{The other parts.}
+For each $i$ take an unmarked graph from Lemma~\ref{lem:seed} of weight $T$ as a part $X_i$, with all its edges blue. Join distinct parts completely. Make $X_iX_j$ red exactly when $ij\in E(H)$. From a vertex of $A_i$, $B_i$ or $Y\sm\bigcup_i(A_i\cup B_i)$ make the edges to ordinary parts red precisely on the index sets $N_H(i)$, $\{i\}$ or $\varnothing$, respectively. Every remaining cross-edge is blue.
+
+There is no red triangle. Indeed each external red index set is independent in $H$. A red edge in $Y$ with both external red index sets nonempty has type $B_iB_j$ or $P_iB_j$ for distinct nonadjacent $i,j$ in $H$, so those sets are disjoint. A blue clique uses at most $a$ ordinary parts and at most two vertices per part. To reach $2a+2$ it would need a blue edge $A_iB_i$ or $A_iA_j$ in $Y$. The common external blue indices then avoid $N_H[i]$, whereupon at most $a-1$ of them are independent in $H$, since we can adjoin $i$.
+
+Every independent set lies in one part. Thus its weight is at most $1+o(1)$, while the total edge weight is $\binom{r+1}{2}T^2+(r+1)T/2+C(b)+o(1)$. Dividing by $((r+1)T)^2$ gives the claimed expression up to $o(1)$.
+
+Now choose rational $\delta'<\delta$ arbitrarily close to $\delta$, then a rational approximation to $b$ preserving the hypotheses, possible by the strict increase in $T$. For these fixed parameters choose $L$ so large that the independence ratio is strictly below $\delta$. Blow up each vertex into an independent cluster of size proportional to its weight, rounding to a total of $n$. Monochromatic cliques project injectively, and the independence ratio and density change by $O_F(1/n)$. Take successively $n\to\infty$ (lower limit), $L\to\infty$ and the parameter limits.
+\end{proof}
+
+\section{The upper bound for six vertices}\label{sec:stab}
+
+We now specialise to $s=3$ and give the upper bound from \cite[\S\S4--5]{Lu}. The symbols $X_i,Y,A_i,B_i$ used below refer to a putative counterexample and are independent of the lower construction. Let $h=\delta n$ and define
+\[
+ g(k)=\frac5{12}k^2+\frac h2 k+\frac{161}{80}h^2.
+\]
+Suppose an admissible graph on $n$ vertices has more than $g(n)$ edges. As long as the current graph on $k$ vertices has a vertex of degree below $5k/6$, delete one. Keep $h$ fixed. Since $g(k)-g(k-1)=5k/6-5/12+h/2$, each step increases the excess over $g$ by at least $h/3$ for $h\ge5/2$. The process cannot reach the empty graph. The remaining graph $G$ on $N$ vertices has minimum degree at least $5N/6$, independence number at most $h$ and $e(G)>g(N)$. If $N<n/2$, then $N^2/2>nh/6$. Consequently
+\[
+ h/N\le\max\{2\delta,\sqrt{3\delta}\}.
+\]
+
+\subsection*{The stability input}
+Fix $\eta=10^{-4}$. We use the following consequence of Hu and Lin \cite[Lemma 3.1]{HL}, as in \cite[\S4.2]{Lu}. Apply the lemma to the given forbidden-clique-free colouring with colour~1 red and colour~2 blue. Choose their error parameter first, so that all stated errors are at most $\eta N/10$, then $\delta$ sufficiently small by the last display, then $n$ sufficiently large. For fixed $\delta$, the preceding bound on $h/N$ guarantees that $N$ tends to infinity with $n$. The partition consists of $X_i$ ($i\in\Z_5$) and $Y$ with the following properties.
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+\item Every part has size $(1/6\pm\eta)N$, and every vertex has at least $(1/6-\eta)N$ neighbours in each other part. The latter follows from minimum degree, the bound on internal degrees in the stability lemma and the sizes of the other four parts.
+\item The blue graph in each $X_i$ has independence number at most $\eta N$.
+\item Each vertex of $X_i$ has red edges to all but at most $\eta N$ vertices of each $X_{i\pm2}$, and blue edges to all but at most $\eta N$ vertices of each $X_{i\pm1}$ and of $Y$.
+\item For each $v\in Y$, the set $S(v)=\{i:d_{\rw}(v,X_i)>\eta N\}$ contains no two indices differing by two, where $d_{\rw}$ denotes red degree.
+\end{enumerate}
+No red edge lies inside $X_i$, since its endpoints would have a common red neighbour in $X_{i+2}$. A blue triangle there would have more than $\eta N$ common blue neighbours in $X_{i+1}$ and hence extend to a blue five-clique. A common blue neighbour in $Y$ would complete a blue six-clique. Thus $G[X_i]$ is triangle-free, so every neighbourhood in it has size at most $h$ and
+\begin{equation}\label{eq:ordinary}
+ e(X_i)\le h|X_i|/2 .
+\end{equation}
+
+\subsection*{The structure of blue edges in the sixth part}
+For $v\in Y$ let $L(v)=\{i:d_{\rw}(v,X_i)\ge N/10\}\subseteq S(v)$. For a blue edge $uv$ inside $Y$, put
+\[
+ K=L(u)\cup L(v)\cup (S(u)\cap S(v)).
+\]
+For $j\notin K$, each endpoint has fewer than $N/10$ red neighbours in $X_j$, and at least one has at most $\eta N$. Their common blue neighbourhood in $X_j$ therefore has size at least
+\[
+ 2(1/6-\eta)N-(1/6+\eta)N-N/10-\eta N=(1/15-4\eta)N>N/20.
+\] If both $j,j+1$ were outside $K$, choose a blue edge in the first common neighbourhood and another in the second after discarding at most $2\eta N$ vertices to ensure all four cross-edges are blue. This gives a blue $K_6$. Hence $\Z_5\sm K$ has no consecutive pair, and $|K|\ge3$.
+
+Write $A_i=\{v\in Y:L(v)=\{i,i+1\}\}$, $A=\bigcup_i A_i$, $W=Y\sm A$, and let $B_i$ consist of the vertices of $W$ with a blue neighbour in $A_i$. For $v\in W$, $|L(v)|\le1$. A blue edge inside $W$ would require $S(u)$ and $S(v)$ to be distinct consecutive pairs sharing one index. Indeed, the intersection must be nonempty to reach $|K|\ge3$, and each $L$ must add a distinct index outside it. Their union consists of three consecutive indices, leaving a consecutive pair outside $K$, a contradiction. Thus $W$ has only red edges.
+
+For $u\in A_i$, $S(u)=L(u)$. If $uv$ is blue and $v\in W$, the only way for $\{i,i+1\}\cup L(v)$ to leave no consecutive pair outside is $L(v)=\{i+3\}$. The $B_i$ are therefore disjoint. Moreover
+\begin{equation}\label{eq:independent}
+ A_i\cup A_{i+1}\qquad\text{and}\qquad B_i\cup A_{i+2}\cup A_{i+3}
+ \quad\text{are independent.}
+\end{equation}
+Indeed in either union, all the $L$-sets share an index. Two vertices have a common red neighbour there since $2N/10>|X_j|$, forbidding a red edge. For the first union $K$ lies within three consecutive indices, forbidding a blue edge. For the second use the first assertion and disjointness of the $B_i$.
+
+\section{Counting edges in the exceptional part}\label{sec:upper}
+Set $x_i=|A_i|/h$, $z_i=|B_i|/h$, $a=\sum_i x_i$, $M=\max_i x_i$, $P=\sum_i x_ix_{i+2}$ and $Q=\sum_i x_i z_i$. Here $a$ is local to this section. By \eqref{eq:independent},
+\begin{equation}\label{eq:constraints}
+ x_i+x_{i+1}\le1,\qquad z_i+x_{i+2}+x_{i+3}\le1 .
+\end{equation}
+There are at most $Ph^2$ edges in $A$ and at most $Qh^2$ blue edges between $A$ and $W$.
+Fix $i$, put $C=A_i\cup A_{i+1}$ and $Z=B_i\cup B_{i+1}$. The set $(W\sm Z)\cup C$ has no blue edges. Each red neighbourhood meets this set in an independent set. Summing over $v\in W$ gives the neighbourhood inequality of \cite[Claim 3.23]{HL} in the form used in \cite[Lemma 5.1]{Lu}. We keep $i$ free for now.
+
+\[
+ 2e(W)-\sum_{v\in Z} d(v,W)+e_{\rw}(C,W)\le h|W|.
+\]
+Every vertex has at most $h$ red neighbours in $W$, so the sum subtracted above is at most $h|Z|$ and
+\[
+ 2e_{\rw}(A,W)-e_{\rw}(C,W)=e_{\rw}(A,W)+e_{\rw}(A\sm C,W)\le h(2|A|-|C|).
+\]
+Combining these bounds yields
+\begin{align*}
+ \frac{e(Y)-h|Y|/2}{h^2}
+ &\le P+Q+\frac{a+z_i+z_{i+1}-x_i-x_{i+1}}2 \\
+ &\le 1+a-P-\frac{x_{i+3}}2,
+\end{align*}
+since \eqref{eq:constraints} implies $Q\le a-2P$ and $z_i+z_{i+1}\le2-a+x_i+x_{i+1}-x_{i+3}$. Choose $i$ so that $x_{i+3}=M$.
+
+The function $a-P$ is coordinatewise nondecreasing on the feasible region for $x$, since its derivative in $x_i$ is $1-x_{i+2}-x_{i+3}\ge0$. For $M\le1/2$ raise all coordinates to $M$ to obtain
+\[
+ 1+a-P-M/2\le1+\tfrac92 M-5M^2
+ =\frac{161}{80}-5\left(M-\frac9{20}\right)^2.
+\]
+For $M>1/2$, rotate so $x_0=M$. Raise $x_1,x_4$ to $1-M$ and then raise $x_2,x_3$ until their sum is one, keeping both at most $M$. This respects all adjacent-pair inequalities. Now $a=3-M$ and $P=1+(1-M)^2$, giving $1+a-P-M/2\le 2+M/2-M^2\le2$.
+
+\smallskip
+We have proved $e(Y)\le h|Y|/2+(161/80)h^2$. The six parts have at most $5N^2/12$ cross-edges by Cauchy's inequality. Adding \eqref{eq:ordinary} gives $e(G)\le g(N)$, a contradiction. This proves the upper bound in Theorem~\ref{thm:exact}.
+
+\medskip
+\noindent\textit{Equality in the numerical bound.}
+The displayed estimate forces $M=9/20$ at equality. In raising coordinates to $M$, all derivatives are then at least $1-2M=1/10$. Thus every $x_i=9/20$. Since $Q=a-2P$ is also necessary and $x_i>0$, the second inequality of \eqref{eq:constraints} must be tight for each $i$, giving $z_i=1/10$. These are exactly the two weights in the lower construction.
+
+\section{Two lower bounds at higher orders}
+
+For fixed $\delta$, the construction of Theorem~\ref{thm:lower} singles out one part for cloning. There is also a way to use a general weighted template without losing any of its constant term. We give both estimates because their relative sizes depend on $s$.
+
+\subsection*{A ten-clique example}
+On $\Z_{13}$ take $H$ with cyclic distances $1,5$. No sum of two elements of $\{\pm1,\pm5\}$ belongs to the same set modulo $13$, so $H$ is triangle-free. An independent five-set would have five cyclic gaps of at least two summing to thirteen. A gap of five is forbidden. The two remaining multisets of gaps, $\{4,3,2,2,2\}$ and $\{3,3,3,2,2\}$, each force an adjacent gap of two and a gap of three, again giving distance five. Thus $\alpha(H)\le4$. Taking six disjoint edges and a singleton in the cycle gives $t=7$. With $s=5$, $r=13$, $m=26$ and $b=1/5$, we obtain $u=0$, $x=1/5$, $d=13/5$. For $T\ge109/5$ Theorem~\ref{thm:lower} yields
+\[
+ \rho_5(\delta)\ge \frac{13}{28}+\frac{\delta}{2}+\frac{143}{50}\delta^2
+ \qquad(0<\delta\le5/1526).
+\]
+
+\subsection*{Perturbing a half-weight template}
+Take a complete graph on finitely many parts of masses $p_i>0$ summing to one. Give each vertex a red or blue mark, and colour the edges red or blue. The red edges form a triangle-free graph $G$ and avoid red-marked vertices. All edges have weight one except for a graph $L$ of weight-$1/2$ blue edges between blue-marked vertices. Assume that for every independent set $S$ of $G$,
+\[
+ |S|+\alpha(L[S\cap V_{\mathrm b}])\le2s-1,
+\]
+where $V_{\mathrm b}$ denotes the blue-marked vertices. Write $D=\sum_{i<j}w_{ij}p_ip_j$ for the weighted density.
+\begin{proposition}\label{pr:template}
+For all sufficiently small $\delta>0$,
+\[
+ \rho_s(\delta)\ge D+
+ \frac{\delta}{2}\sum_i p_i\max\{1,d_L(i)\}
+ -\frac{|E(L)|}{2}\delta^2.
+\]
+\end{proposition}
+\begin{proof}
+Fix $0<\delta'<\delta<\min_i p_i/6$. In each part of positive $L$-degree reserve $\lfloor\delta'n\rfloor$ vertices. On the remaining vertices of these parts use the lower-bound construction of the weighted reduction \cite[Theorem $2''$]{EH} based on \cite{BE}. The properties used here are triangle-free blue graphs of independence number $o(n)$ inside the parts, cross-density $1/2+o(1)$ on the half-weight pairs and no blue $K_4$ with two vertices in each of such a pair. Each reserved vertex has no neighbours in its own part and is joined to every vertex in every other part in the prescribed colour. Every full-weight pair is complete.
+
+In part $i$ of $L$-degree zero use the unmarked case of Lemma~\ref{lem:seed} with target total weight $p_i/\delta'$, colouring its edges in the mark colour. Rational approximation and blow-up as in the proof of Theorem~\ref{thm:lower} give independence number at most $\delta'n+o(n)$ and edge count $p_i\delta'n^2/2+o(n^2)$. For irrational target weights one may first fix a rational approximation and then take a diagonal sequence.
+
+Red triangles are excluded by the mark and colour conditions. A blue clique uses an independent set $S$ of $G$. It can take two vertices only in a blue-marked part, and in a part of positive $L$-degree both must be unreserved. Two parts contributing twice cannot form a half-weight pair. Hence no blue $K_{2s}$ occurs. An independent set meeting a reserved vertex or a part of $L$-degree zero lies in one part. Otherwise it has size $o(n)$ by summing the internal bounds, so the required independence ratio holds for all large $n$.
+
+On a half-weight pair $ij$ the gain in density is
+\[
+ \tfrac12\bigl(p_ip_j-(p_i-\delta')(p_j-\delta')\bigr)+o(1).
+\]
+Adding these gains and the contributions from the parts of $L$-degree zero, then letting $\delta'$ increase to $\delta$, proves the assertion.
+\end{proof}
+
+If $L$ consists of $t$ disjoint edges, the estimate becomes $D+\delta/2-t\delta^2/2$. The templates in the accompanying certificates (\texttt{previous/checks/packing.py} and \texttt{lower/K16.py}) give the following bounds for sufficiently small $\delta$.
+\[
+\begin{aligned}
+ \rho_4(\delta)&\ge25/56+\delta/2-2\delta^2,&
+ \rho_6(\delta)&\ge26/55+\delta/2-2\delta^2,\\
+ \rho_7(\delta)&\ge67/140+\delta/2-2\delta^2,&
+ \rho_8(\delta)&\ge83/172+\delta/2-5\delta^2/2.
+\end{aligned}
+\]
+In particular, an improvement in the constant term can compensate for a smaller quadratic term. Matching upper bounds for these fixed-ratio estimates remain to be proved.
+
+\begin{thebibliography}{9}
+\bibitem{BE} B. Bollob\'as and P. Erd\H{o}s, \emph{On a Ramsey--Tur\'an type problem}, J. Combin. Theory Ser. B \textbf{21} (1976), 166--168.
+\bibitem{EH} P. Erd\H{o}s, A. Hajnal, M. Simonovits, V. T. S\'os and E. Szemer\'edi, \emph{Tur\'an--Ramsey theorems and simple asymptotically extremal structures}, Combinatorica \textbf{13} (1993), 31--56.
+\bibitem{HL} X. Hu and Q. Lin, \emph{A step towards the Ramsey--Tur\'an conjecture for $K_3$ and $K_6$}, preprint, \href{https://arxiv.org/abs/2409.04042v3}{arXiv:2409.04042v3}.
+\bibitem{KKL} J. Kim, Y. Kim and H. Liu, \emph{Two conjectures in Ramsey--Tur\'an theory}, SIAM J. Discrete Math. \textbf{33} (2019), 564--586. \href{https://doi.org/10.1137/18M1186708}{doi:10.1137/18M1186708}.
+\bibitem{Lu} Y. Lu and ChatGPT, \emph{The Ramsey--Tur\'an density of $(K_3,K_6)$ and a counterexample to the Kim--Kim--Liu conjecture}, \href{https://luyifan314.github.io/Mathematics-Proofs/web/ramsey-turan-k3-k6.html}{Mathematics-Proofs, G05 preprint}, 29 December 2026.
+\end{thebibliography}
+
+\end{document}

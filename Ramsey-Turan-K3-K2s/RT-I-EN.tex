@@ -1,0 +1,577 @@
+% !TeX program = xelatex
+% Run XeLaTeX twice. Chinese edition uses Noto Serif/Sans CJK SC.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{mathtools,amsthm,unicode-math,booktabs,tikz,enumitem}
+\usepackage[unicode,hidelinks]{hyperref}
+\setmonofont{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\newfontfamily\latin{Latin Modern Roman}
+\definecolor{ink}{gray}{0}
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1}\quad}
+\newcommand{\capn}{\mathcal D}
+\newcommand{\al}{\alpha}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ee}{\mathrm e}
+\providecommand{\sm}{\setminus}
+\setlist[enumerate]{nosep,leftmargin=2.35em,label=(\roman*)}
+\setlength{\parskip}{.2em}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\widowpenalty=6500
+\clubpenalty=6500
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex \@plus -.8ex \@minus -.3ex}{1.15ex \@plus .25ex}{\normalfont\centering\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.8ex \@plus -.4ex}{.65ex}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setmainfont{Latin Modern Roman}
+\renewcommand{\baselinestretch}{1.035}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\hypersetup{pdfauthor={Yifan Lu and ChatGPT},pdftitle={Ramsey–Turán densities for a triangle and a clique I · Finite templates and orders through twelve},pdfsubject={Ramsey–Turán theory},pdfkeywords={Ramsey-Turan, triangle, clique, Kim-Kim-Liu, extremal graph theory}}
+\begin{document}
+\begin{center}
+{\large\bfseries Ramsey--Turán densities for a triangle and a clique I\\Finite templates and orders through twelve\par}
+\medskip
+{\large Yifan Lu and ChatGPT\par}
+\smallskip
+29 December 2026
+\end{center}
+\begin{quotation}\small\noindent
+\textbf{Abstract.} We express the density for a red triangle versus a blue clique as a finite optimisation over trees, odd cycles and triangle-free graphs. Splitting vertices with disjoint open neighbourhoods disproves Conjecture 8.1 of Kim, Kim and Liu for blue cliques of orders $8,12,14,16$. The lower bounds at orders eight and twelve have short direct proofs. With finite computations we determine all five densities from order eight through order twelve.
+\end{quotation}
+\section{Introduction}
+\providecommand{\rtfile}[1]{\texttt{\detokenize{#1}}}
+
+Let $M_q(n,\delta)$ denote the maximum number of edges of an $n$-vertex simple graph with independence number at most $\delta n$ admitting a colouring without a red $K_3$ or a blue $K_q$. Put
+\[
+ \rho(3,q)=\lim_{\delta\downarrow0}\limsup_{n\to\infty}
+ \frac{M_q(n,\delta)}{n^2},\qquad \capn_q=\frac{1}{1-2\rho(3,q)}.
+\]
+Kim, Kim and Liu \cite[Conjecture 8.1]{KKL} proposed $\capn_{2s}=R(3,s)$ for $s\ge2$.
+Here $R(3,s)$ is the least order forcing an independent $s$-set in a triangle-free graph.
+
+
+The limit is unchanged if one uses a lower limit in $n$ by the weighted reduction recalled below. Throughout this paper the denominator is $n^2$. In particular the quantity at issue here is the constant term as the independence ratio tends to zero. The dependence on a fixed positive ratio is studied separately.
+
+\begin{theorem}\label{main}
+The following five values hold.
+\begin{center}
+\begin{tabular}{c|ccccc}
+\toprule
+$q$&8&9&10&11&12\\
+\midrule
+$\capn_q$&$28/3$&$13$&$14$&$17$&$55/3$\\
+$\rho(3,q)$&$25/56$&$6/13$&$13/28$&$8/17$&$26/55$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Moreover $\rho(3,14)\ge 67/140$ and $\rho(3,16)\ge41/85$.
+\end{theorem}
+The values at orders six and seven are $5/12$ and $7/16$, respectively, by Hu and Lin~\cite{HL}. The four constructions at orders eight, twelve, fourteen and sixteen disprove the conjecture for $s=4,6,7,8$. The excesses at the first two orders are $1/504$ and $1/1980$. In the sequel we improve the sixteen-clique construction to $83/172$ and determine the value at order thirteen. We make no claim of equality at orders fourteen and sixteen.
+
+The lower bounds at orders eight and twelve admit direct proofs. The upper bounds use finite checks. Throughout, files named in the text are relative to the directories \rtfile{previous/checks}, \rtfile{previous/upper} and \rtfile{previous/formula} in the accompanying archive. All the numerical exclusions can be checked using integer arithmetic.
+\subsection*{Weighted templates}
+
+
+We use the weighted reduction of Erd\H{o}s, Hajnal, Simonovits, S\'os and Szemer\'edi \cite[Definitions 4--5 and Theorem $2''$]{EH}. Colour all vertices and edges of a complete graph red or blue, assign each edge a weight $w_{ij}\in\{1/2,1\}$ and distribute unit mass $x$ on the vertices. In either colour a clique $S$ may \emph{double} the vertices in a subset $B\subseteq S$ if they bear that colour and all edges within $B$ have weight one. Its order is then $|S|+|B|$. The theorem identifies $\rho(3,q)$ with the maximum of $\sum_{i<j}w_{ij}x_ix_j$ under the two corresponding forbidden orders.
+
+A red vertex has only blue incident edges, since it can double. Such edges and all red edges may be made full without introducing a forbidden clique. Two red vertices may be recoloured blue and joined by a full red edge. The new red edge lies in no red triangle. A blue clique can take at most two units from this pair, which the two original vertices could supply together. Thus we may keep $r\in\{0,1\}$ red vertices.
+
+On the $m$ blue vertices let $G$ be the triangle-free graph of red edges and $L$ the disjoint edge set of blue edges of weight $1/2$, regarded as a graph on the same vertices. Precisely the remaining condition is
+\begin{equation}\label{cost}
+  |S|+\alpha(L[S])\le b:=q-1-r
+       \quad\text{for every independent set $S$ of $G$.}
+\end{equation}
+
+
+
+For masses $z_i\ge0$ of sum one on the blue vertices define
+\[
+ Q_L(z)=\sum_i z_i^2+\sum_{ij\in E(L)}z_i z_j,\qquad
+ C(L)=1/\min_z Q_L(z).
+\]
+If the blue mass is $u$, its contribution to one minus twice the total edge density is at least $u^2/C(L)$. A red vertex of mass $1-u$ contributes $(1-u)^2$. Minimising the sum, or setting $u=1$ if $r=0$, gives
+\begin{equation}\label{D}
+ \capn_q=\max_{r,G,L}\bigl(r+C(L)\bigr).
+\end{equation}
+The maximum is subject to \eqref{cost} and the graph conditions above. The same calculation makes $C$ additive across components of $L$. An isolated vertex contributes one and an edge contributes $4/3$, with equal masses on its ends.
+
+At optimal blue mass $z$, delete zero coordinates. With $C=C(L)$ and $y_i=Cz_i$, the first-order equations read
+\begin{equation}\label{grad}
+  y_i+\frac12\sum_{j\in N_L(i)}y_j=1,\qquad \sum_i y_i=C .
+\end{equation}
+Indeed the partial derivatives of $Q_L$ agree and their $z$-weighted average is $2/C$.
+
+\section{A finite formula for general clique orders}
+The spectral classification related to this reduction goes back to Doob and Cvetkovi\'c~\cite{DC}. We include a direct argument using positivity of the masses. For $q\ge4$ the weighted optimisation in \eqref{D} can be replaced by a finite sum and maximum with no continuous parameters. Take $r=0,1$, $b=q-1-r$, and $1\le m<R(3,b)$, since \eqref{cost} implies $\alpha(G)<b$. Consider triangle-free $G$ and edge-disjoint $L$ on the same $m$ vertices satisfying \eqref{cost}. Use only the following connected components $H$ of $L$.
+\begin{enumerate}
+\item An odd cycle with $c(H)=|V(H)|/2$.
+\item The line graph of a tree with bipartition sizes $p\le t$. For each tree edge $e$ write $a_e,b_e$ for the sizes of the two sides in the component of the deleted-edge forest containing the endpoint on the $p$-side. Require $t a_e>p b_e$ for every $e$. Here
+\[
+ c(H)=\frac{2pt}{p+t}.
+\]
+\end{enumerate}
+An isolated vertex arises from the one-edge tree. The triangle belongs to both lists with equal scores.
+\begin{theorem}\label{formula}
+Over the finite list just described,
+\[
+ D^*=\max_{r,G,L}\left(r+\sum_H c(H)\right),\qquad
+ \rho(3,q)=\frac12\left(1-\frac1{D^*}\right).
+\]
+\end{theorem}
+For example, putting a triangle-free graph on $R(3,s)-1$ vertices with no independent $s$-set on the blue vertices, with $L$ empty and $r=1$, yields $\capn_{2s}\ge R(3,s)$. Conversely, put $h=R(3,s)-1$ and $u=R(3,2s-1)-1$. Every $L$-independent set spans a triangle-free graph in $G$ without an independent $s$-set, so $k\le h$. Applying the weight estimate \eqref{ms} proved below on all $m\le u$ vertices gives the uniform bounds
+\[
+ R(3,s)\le\capn_{2s}\le1+\frac{2uh}{u+h}<2R(3,s)-1.
+\]
+Theorem~\ref{formula} gives an exact finite procedure for each input. Its search space may grow rapidly.
+
+
+\begin{proof}[Proof of Theorem~\ref{formula}]
+Choose an optimal template of minimum support. Write $B=2I+\operatorname{Adj}(L)$. On zero-sum directions the quadratic form is strictly positive, since a negative value contradicts minimality and a zero value allows movement to the boundary by \eqref{grad}. The minimiser is $B$-orthogonal to these directions and has positive quadratic form. Thus $B$ is positive definite. Work on one connected component, retaining the letters $L,B,y$.
+
+Realise $B$ as the Gram matrix of a lattice basis. Squared norms are even integers. Call vectors of squared norm two roots, and choose a linear functional nonzero on the finite root set to define positivity. Positive roots indecomposable as sums of two positive roots generate the lattice by recursively splitting positive roots, decreasing the functional at each step. Distinct indecomposables have inner product zero or $-1$, since inner product one would make the difference a root and one of them decomposable. They are independent, since a dependence would equate two positive combinations on disjoint supports, a nonzero vector with nonpositive squared norm.
+
+This new basis has Gram matrix $2I-\operatorname{Adj}(J)$ of determinant $d=\det B$. The graph $J$ is connected, since each original root belongs to only one orthogonal even summand and the original basis has connected graph. Positive definiteness rules out a cycle (test ones), a four-leaf star (centre two, leaves one), and a path between two vertices of degree three (twos on the path, ones on four adjacent branches). Thus $J$ is a path or has three arms of lengths $a-1,b-1,c-1$, with $2\le a\le b\le c$.
+
+In the branched case the Schur complement at the centre gives $d=abc(1/a+1/b+1/c-1)>0$, since an $\ell$-vertex path matrix has determinant $\ell+1$ by recurrence and inverse endpoint entry $\ell/(\ell+1)$. Hence $(a,b,c)$ is $(2,2,c)$ or $(2,3,c)$ with $3\le c\le5$, so $d\le4$. By Cramer's rule and \eqref{grad}, $y_i\in(2/d)\mathbb Z\cap(0,1)$. For $d=3$ all entries would be $2/3$, giving a connected graph of degree one on at least four vertices. Thus $d=4$, all entries are $1/2$ and $L$ is a cycle. It is odd by positive definiteness. Conversely an odd cycle works since its form is $\sum_{ij\in E(L)}(z_i+z_j)^2$.
+
+For a path realise the new basis as consecutive differences $e_i-e_{i+1}$ of unit vectors. Every original root is integral of sum zero and squared norm two, hence $e_u-e_v$. These edges form a tree by independence and the edge count. Nonnegative inner products force consistent signs at each vertex, so $L$ is the tree's line graph. Conversely its matrix is $B=M^\top M$ for the unsigned incidence matrix $M$ of the tree, of full column rank by leaf removal. Solve $By=2\one$. Entries of $My$ sum to two on every edge and have equal side totals, so are $2t/(p+t)$ and $2p/(p+t)$ on the respective sides. Subtracting the second side sum from the first on the branch at $e$ gives $y_e=2(t a_e-p b_e)/(p+t)$. This proves the positivity test and the score by summing on one side. In each case a positive solution normalised to unit mass minimises the form by positive definiteness.
+\end{proof}
+
+\section{Constructions}\label{construct}
+
+\subsection*{Order eight}
+Take four vertices $a_i$ and four pairs $P_i=\{b_i,c_i\}$, indexed modulo four. Let $L$ consist of the four pairs, with $r=0$. Place the following edges in $G$:
+\[
+ a_i a_{i+1},\qquad a_iP_i,\qquad P_iP_{i+2},\qquad b_i c_{i+1},
+\]
+where a product of sets means that all those edges are present.
+\begin{center}
+\begin{tikzpicture}[scale=.79, every node/.style={font=\small},pt/.style={circle,draw,fill=white,inner sep=2pt}]
+\foreach \i in {0,1,2,3}{
+ \pgfmathsetmacro{\ang}{135-90*\i}
+ \node[pt] (a\i) at (\ang:1.22) {$a_\i$};
+ \node[draw,rounded corners=2pt,inner sep=2pt] (p\i) at (\ang:2.52) {$P_\i$};
+ \draw (a\i)--(p\i);
+}
+\draw (a0)--(a1)--(a2)--(a3)--cycle;
+\begin{scope}[xshift=7cm]
+\foreach \i in {0,1,2,3}{
+ \pgfmathsetmacro{\ang}{135-90*\i}
+ \node[pt] (b\i) at ({\ang-15}:2.08) {$b_\i$};
+ \node[pt] (c\i) at ({\ang+15}:2.08) {$c_\i$};
+ \draw[densely dashed] (b\i)--(c\i);
+}
+\foreach \i/\j in {0/1,1/2,2/3,3/0}{\draw (b\i)--(c\j);}
+\foreach \i/\j in {0/2,1/3}{
+\foreach \u in {b,c}{\foreach \v in {b,c}{\draw (\u\i)--(\v\j);}}}
+\end{scope}
+\end{tikzpicture}
+
+\small Edges at the $a_i$ (left) and within the eight other vertices (right).\\
+Solid lines represent $G$ and dashed lines represent $L$.
+\end{center}
+The neighbourhood of each $a_i$ is independent. On the pairs, a matching joins two disjoint copies of $K_{2,2}$, so $G$ is triangle-free. An independent set uses at most two $a_i$ and at most two pairs. Two $a_i$ leave only opposite pairs, at most one of which can be used. Two used pairs are consecutive and contribute at most three vertices because of $b_i c_{i+1}$. Thus every independent set has size at most four, and each four-set contains a whole pair. This gives \eqref{cost} with $b=7$ and $C=4+4\cdot 4/3=28/3$.
+
+In an explicit realisation, take blue triangle-free graphs of independence number $o(n)$ in parts of size $3n/28$ for the $a_i$. On each pair take a blue Bollob\'as--Erd\H{o}s graph \cite{BE} with sides of size $2n/28$, triangle-free sides, independence number $o(n)$ and cross density $1/2+o(1)$. The total independence number is at most the sum of those of the parts. All remaining cross pairs are complete, red on $G$ and blue otherwise. Each side contributes at most two blue clique vertices, each pair at most three. Rounding has negligible effect. The density is
+\[
+ \frac12\left(1-\frac{4\cdot9+8\cdot4+4\cdot4}{28^2}\right)+o(1)=\frac{25}{56}+o(1)
+\]
+with the $o(1)$ term accounting for the finite realisation.
+
+
+\subsection*{Order twelve}
+Number the vertices from $0$ to $20$. In row $i$, the integer $\sum_{j\in N_G(i)}2^j$ records the red neighbours of $i$. The rows in order are
+\begin{center}
+\small\ttfamily
+\begin{tabular}{rrrrrrr}
+240640&377600&602304&1134640&297608&557896&1068068\\
+148756&1058978&140338&266945&528721&166924&279301\\
+532682&1052723&15&1315457&664594&1329188&688456
+\end{tabular}
+\end{center}
+Use $r=0$ and the four pairs $(10,17),(9,18),(6,19),(5,20)$ for $L$. The red graph is triangle-free and the 1,891 independent sets, counting the empty set, all have size at most six. Each of the 120 six-sets contains a whole pair. One can reproduce this short check by starting with $\{\varnothing\}$ and, at step $i$, adjoining $S\cup\{i\}$ for every current $S$ disjoint from row $i$. The rows are symmetric, and adjacent vertices have disjoint rows. Hence $C=13+16/3=55/3$ and $\rho(3,12)\ge 26/55$. Since $R(3,6)=18$ by K\'ery \cite{Kery}, this beats $17/36$.
+
+
+\subsection*{A direct verification at order twelve}
+Write $f=(0\,1)(2\,3)$, $g=(0\,3)(1\,2)$ and $h=(0\,2)(1\,3)$ on $\mathbb Z/4$. Set $z=16$, let $P_i=\{b_i,c_i\}$, and read each row below in index order.
+\begin{center}
+\begin{tabular}{c|rrrr@{\qquad}c|rrrr}
+\toprule
+$i$&0&1&2&3&$i$&0&1&2&3\\
+\midrule
+$a_i$&0&1&3&2&$b_i$&10&9&5&6\\
+$u_i$&7&4&8&11&$c_i$&17&18&20&19\\
+$v_i$&12&13&15&14&&&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+The red edges in the preceding table are exactly
+\[
+\begin{gathered}
+ za_i,\quad P_i\{a_i,u_i,v_i\},\quad P_iP_{f(i)},\quad b_ib_{g(i)},\quad c_ic_{h(i)},\\
+ u_i\{u_{f(i)},u_{h(i)},a_{g(i)},v_{g(i)}\},\quad
+ v_iv_{h(i)},\quad a_i\{v_{i+1},v_{i+2}\}.
+\end{gathered}
+\]
+Three distinct indices contain an $f$-pair. The third index is related to its members by $g$ and $h$ respectively. A triangle on the three pairs would need to use $b$ and $c$ as the same vertex in the third pair. The external neighbourhoods of the pairs are disjoint independent triples. In the remaining graph $z$ and every $u_i$ have independent neighbourhoods, and the two $v$-neighbours of each $a_i$ have consecutive indices. Thus $G$ has no triangle.
+
+Suppose a red-independent set meets $t$ pairs and let $J$ consist of the unused indices. We have $t\le2$ by the $f$-edges. Any two used pairs contribute at most three vertices together. We claim that at most $|J|+1$ vertices are available from $z$ and the $a,u,v$ with indices in $J$.
+
+There are at most two $u$-vertices. If both are used, their indices form a $g$-pair, excluding the $a,v$ at both indices. For $|J|\le3$, at most one index remains, and $z$ excludes the $a$-vertices. For $|J|=4$, the two remaining indices supply at most three $a,v$ in total because two compatible $v$ exclude three $a$. If $z$ is used, the same bound holds including $z$.
+
+Now suppose there is at most one $u$. With $z$ we can take at most two $v$. Without $z$, if some $v$ occurs, at most three $a,v$ can occur altogether. With no $v$ the claim is immediate. It remains to check $|J|=2$, when $J$ is either an $h$-pair or a $g$-pair, as its complement is not an $f$-pair. In the first case at most one $v$ occurs and it excludes the opposite $a$. In the second, a chosen $u$ excludes the other index's $a,v$, and choosing both $v$ excludes all $u$.
+
+For $t=0,1,2$ the costs are therefore at most $10,2\cdot4+3,2\cdot3+5$, respectively. Deleting all $c_i$ leaves independence number at most $|J|+1+t=5$ in the red graph. This also proves $\capn_{11}\ge17$.
+
+\subsection*{Splitting an open packing}
+\begin{lemma}\label{packing}
+Let $H$ be triangle-free on $m$ vertices with $\alpha(H)<s$. If a set of $t$ vertices has pairwise disjoint open neighbourhoods, then $\capn_{2s}\ge m+t/3$.
+\end{lemma}
+\begin{proof}
+Split each chosen vertex into two copies indexed by $0,1$ and put a half-weight edge between the copies. Replace each old edge by a complete red bipartite graph between the corresponding groups. The chosen vertices induce isolated vertices and independent edges. Order those components. Within each component label the ends of an edge $0,1$, or an isolate $0$. For two vertices in different components, in order, with labels $i,j$, join copy $j$ of the first to copy $1-i$ of the second in red. Give every remaining edge full blue weight.
+
+A new triangle cannot involve an unsplit vertex, since the ends of an added edge have no common neighbour in $H$. A third split group outside one component uses distinct copies to meet its two groups. For three components in order with labels $i,j,k$ a triangle requires $j=k$, $1-i=k$ and $1-i=1-j$, which is impossible. Each red-independent set projects to an independent set of $H$ and contains at most one whole pair, since any two split groups share a red edge between them. Its cost is at most $2(s-1)+1$. The capacity of each split group rises from $1$ to $4/3$.
+\end{proof}
+
+For $s=4$, take a four-cycle and four further vertices joined in two opposite pairs, each of the four joined to the corresponding cycle vertex. The four new vertices form the desired open packing. For $s=6$, delete the $c_i$ and the two $b_ib_{g(i)}$ edges from the previous example. The bound on $|J|+1$ still applies, and the four $b_i$ have disjoint open neighbourhoods. For $s=7,8$ use the following red neighbourhood masks, respectively, in the same convention as before splitting.
+\begin{center}\small\ttfamily
+362048, 85008, 600448, 1119008, 295586, 534616, 147873,\\
+1053780, 296012, 149529, 532867, 1053222, 428168, 1197092,\\
+795202, 1577233, 15, 2110016, 2117905, 2147364, 2140296, 1966080.
+\end{center}
+\begin{center}\small\ttfamily
+3245056, 15229056, 5281920, 26609728, 4997280, 10625104,\\
+37818920, 50332950, 5964416, 10536256, 14977, 36242444,\\
+9307204, 18121762, 18022930, 664069, 8669505, 33607976,\\
+35729432, 16816402, 33579277, 17041955, 67109206, 67179050,\\
+69755016, 68552896, 62914560.
+\end{center}
+The respective open packings are $(21,17,16,1)$ and $(26,22,10,0)$. The latter graph extends the eighteenth entry in the catalogue of McKay~\cite{McKay}. The independent-set recursion above gives $242,602$ maximum independent sets, of sizes six and seven, respectively. After splitting, the corresponding counts are $304,737$ with sizes seven and eight. All contain a whole pair. The script \rtfile{packing.py} checks each construction, including its red triangle condition. The resulting four densities exceed the conjectured values by $1/(2R(3,s)(3R(3,s)+1))$.
+\begin{center}
+\begin{tabular}{c|rrrr}
+\toprule
+$s$&4&6&7&8\\
+\midrule
+$R(3,s)$&9&18&23&28\\
+Order after splitting&12&21&26&31\\
+Density&$25/56$&$26/55$&$67/140$&$41/85$\\
+Excess&$1/504$&$1/1980$&$1/3220$&$1/4760$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We use the classical values of $R(3,s)$ as recorded in~\cite{GR}. A different construction in the sequel improves the fourth entry.
+
+\section{Bounds on induced subgraphs}\label{bounds}
+Write $y(U)=\sum_{i\in U}y_i$. We say that $U$ has budget $B$ if $|S|+\alpha(L[S])\le B$ for every red-independent $S\subseteq U$. Restricting \eqref{grad} to $U$ gives inequalities in place of the equalities.
+
+\subsection*{Balancing the parts}
+For $m=|U|>0$ and $\alpha(L[U])\le h$, partition $m$ into $h$ nonnegative integers $d_i$ as evenly as possible. Then
+\begin{equation}\label{ms}
+ y(U)\le \tau(m,h):=\sum_i\frac{2d_i}{d_i+1}\le\frac{2mh}{m+h}.
+\end{equation}
+Multiplying the restricted equations by $y_i$ and adding gives $Q_L(y|_U)\le y(U)$, whence also $y(U)\le C(L[U])$. To minimise this quadratic form with masses fixed we may maximise the sum of products over edges of the complement of $L[U]$. In that complement take a vertex of greatest weighted degree. Replace all its nonneighbours by mutually nonadjacent copies of that vertex. The original sum of products on edges touching the replaced vertices is at most their total weight times this maximum degree. Thus the sum does not decrease. Recurse within the neighbourhood, whose clique number is at most $h-1$. The resulting complete multipartite graph has at most $h$ parts. For each nonempty part of size $d$ and weight $W$, its contribution to the quadratic form on the complementary graph is at least $(d+1)W^2/(2d)$. Cauchy's inequality across the parts, followed by the concavity of $2d/(d+1)$, proves \eqref{ms}.
+
+
+Choose a maximum independent set $A$ in $L$, breaking ties by greatest $y(A)$. Set $k=|A|$. Its red graph has independence number at most $\lfloor b/2\rfloor$. Every $v\notin A$ has $d_A(v):=|N_L(v)\cap A|\ge1$. If $d_A(v)=1$ call $v$ a \emph{single} and write $a(v)$ for its unique neighbour in $A$ in $L$. Replacing $a(v)$ by $v$ gives $y_v\le y_{a(v)}$, so $y_v\le 2/3$ by \eqref{grad}. Summing over $A$ gives the key bound
+\begin{equation}\label{single}
+ C=k+\sum_{v\notin A}\left(1-\frac{d_A(v)}2\right)y_v
+ \ \le\ k+\frac{\#\{\text{singles}\}}3 .
+\end{equation}
+If equality holds on the right, every single and its partner have weight $2/3$, and their edge forms an entire component of $L$ by \eqref{grad}. In particular all partners are distinct.
+
+More generally take $A$ maximum in $L[U]$ with maximum weight among ties, let $k=|A|$ and write $h_i$ for the number of singles with anchor $i$. Their total weight at each $i$ is at most $\min(h_i y_i,2-2y_i)$, so
+\begin{equation}\label{refine}
+ y(U)\le k+\sum_{i\in A}\frac{h_i}{h_i+2}\le k+\frac13\sum_i h_i.
+\end{equation}
+Each estimate holds even when there are edges of $L$ from $U$ to its complement.
+
+We use the elementary bounds $R(3,j)\le6,9,14,20,27,35,44,54,65$ for $j=3,\ldots,11$. The first is elementary. A triangle-free graph on nine vertices without an independent four-set would be cubic, contrary to parity. The rest follow by the usual neighbourhood recursion $R(3,j)\le R(3,j-1)+j$. The eight-cycle with its diameters shows $R(3,4)=9$.
+
+
+
+\section{Orders eight, nine and ten}
+
+\subsection*{Order eight}
+Suppose $r+C\ge28/3$. Here $k\le8$. First take $r=1$. We have $b=6$, $\alpha(G)\le5$, $m\le19$ and $C\ge25/3$. For $k=8$, any vertex outside $A$ gives a red-independent four-set on nine vertices, at least three in $A$, violating \eqref{cost}. With no outside vertex, $C\le8$. For $k=7$, any two outside vertices must be red-nonadjacent, since otherwise the same argument on nine vertices applies. Thus there are at most five outside vertices and \eqref{single} requires at least four. With four, equality in \eqref{single} forces four isolated edges of $L$, leaving the four outsiders independent in both graphs, contrary to \eqref{cost}. With five, these vertices form a clique of $L$ by \eqref{cost}. Their total weight is at most $5/3$ by \eqref{ms}, so $C\le7+5/6$.
+
+If $k\le6$, \eqref{ms} forces $m\ge14$. Every red-independent five-set spans a clique in $L$. For $m\ge15$ each vertex has at least nine other red-nonneighbours, so belongs to such a set. Thus $3C\le m\le19$ by summing \eqref{grad}. For $m=14$ every vertex not in such a set must have red degree five. Its neighbours form such a set, so all the exceptional vertices are mutually red-nonadjacent, hence at most four. Summation gives $3C-8\le14$, again impossible.
+
+Now let $r=0$. We have $\alpha(G)\le6$ and $m\le26$. For $k\le6$, \eqref{ms} gives $m\ge21$. Every vertex has at least fourteen other red-nonneighbours and so belongs to a red-independent six-set. Each such set spans a clique in $L$, giving $7C/2\le26$, a contradiction. This leaves $k=7,8$.
+
+\subsection*{Order ten}
+Suppose $r+C\ge14$. Here $k\le13$. For $r=1$, $\alpha(G)\le7$ and $m\le34$. If $k\le8$ then \eqref{ms} gives $C\le272/21<13$.
+
+For $r=0$ and $k\le9$, \eqref{ms} gives $m\ge32$. The $y$-weighted average degree of $L$ satisfies
+\[
+ \frac{2(m-C)}C\le \frac m7-2<m-29
+\]
+by summing \eqref{grad}. Choose $v$ with $d_L(v)\le m-30$. Its red neighbourhood $S$ is red-independent, so $|S|\le8$. By \eqref{cost} and \eqref{ms},
+$y(S)\le 2|S|(9-|S|)/9\le9/2$, also valid for $S=\varnothing$.
+
+Remove $v$ and both its red and $L$-neighbours, leaving $F$ of order at least $21$. Any red-independent set there may add and double $v$, giving budget seven on $F$. Thus $|F|\le26$, and the six-set argument above gives $7y(F)/2\le26$. The closed $L$-neighbourhood of $v$ weighs $2-y_v$, so
+\[
+ C\le2+\frac92+\frac{52}7=\frac{195}{14}<14.
+\]
+This leaves $10-r\le k\le13$. The estimates in both orders include equality, which will allow us to identify the extremising templates.
+
+
+
+\subsection*{The finite checks}
+Let $a=q/2-1$. A core is a triangle-free $G[A]$ with independence number at most $a$. Generate cores from the empty graph by adjoining a vertex whose neighbourhood is independent and hits every independent $a$-set. Both tests are necessary and sufficient, since deleting the last vertex preserves both core conditions. Identify graphs only by permutations, which preserves completeness.
+
+For each single $x$ record $X=N_G(x)\cap A$. The following tests are necessary.
+\begin{enumerate}
+\item $X$ is independent in $G[A]$. Write $T$ for any red-independent $a$-set in $A$. If $X$ misses $T$, adjoining $x$ costs at least $2a+1$. Thus for $r=1$ no such miss is allowed. For $r=0$ there must be an $i\in A\setminus X$ such that $X\cup\{i\}$ meets every $T$, since $i=a(x)$ works by \eqref{cost}.
+\item Two singles missing the same $T$ must be red-adjacent, or $T$ and those singles cost at least $2a+2$. Reject a forced red triangle or a forced edge with $X\cap Y\ne\varnothing$.
+\item For $q=8$, four singles with a common red neighbour in $A$ cannot all miss the same red-independent pair in $A$. Otherwise those six vertices cost at least eight.
+\item For $q=10$, the number of occurrences of $i\in A$ in the selected sets is at most $9-r-2d_{G[A]}(i)$. All red neighbours of $i$ are red-independent and those in $A$ can double.
+\end{enumerate}
+Enumerate multisets by taking the next $X$ in nondecreasing order, allowing repeats. For the fourth test sort by size first. If the total unused allowance falls below the number of sets still required times the next size, stop that branch. The following are the counts, ordered by increasing $k$. The target is the first number of singles permitting a strict improvement in \eqref{single}.
+\begin{center}
+\begin{tabular}{cccllc}\toprule
+$q$&$r$&$k$&Cores&Target&Survivors\\\midrule
+8&0&7--8&9, 3&$29-3k$&0\\
+10&0&10--13&313, 105, 12, 1&$43-3k$&0\\
+10&1&9--13&290, 313, 105, 12, 1&$40-3k$&0\\\bottomrule
+\end{tabular}
+\end{center}
+At order eight the numbers of multisets one step short of the target are $46$ and $21$. The alternate implementation \rtfile{second.py} checks both orders again. The main checks use \rtfile{verify.py} and \rtfile{verify_K10.cpp}. This proves $\capn_8\le28/3$ and $\capn_{10}\le14$. For $q=9,10$, take $G$ on $\mathbb Z/13$ with differences $\pm1,\pm5$, $L$ empty and $r=q-9$. The difference set contains no sum of two members, and testing the $\binom{12}4$ five-sets containing zero gives no independent one. Hence $\capn_9\ge13$ and $\capn_{10}\ge14$. Adjoining a red vertex with full blue edges increases the allowed blue order by one and adds one to the capacity, even if another red vertex is present. Thus $\capn_9+1\le\capn_{10}$, giving the first three equalities of Theorem~\ref{main}.
+
+\subsection*{Equality at order eight}
+Choose an optimum with fewest vertices. Equality in \eqref{single} forces all singles into disjoint isolated edges. Deleting all other outsiders retains capacity by additivity, so there are none. For $k=7$ the seven pairs yield fourteen vertices, hence an independent five-set in $G$ costing at least eight. For $k=8$ there are four pairs on twelve vertices. Each red-independent four-set must contain a pair and $\alpha(G)\le4$. On each of the twelve cores of order twelve with this bound, branch on a pair in the first uncovered four-set, avoiding used endpoints. If all are covered early, complete the matching arbitrarily among allowed pairs. Exactly one core and one matching survive (\rtfile{matching.py} with \rtfile{second.py}), giving the example in Section~\ref{construct}.
+
+
+\subsection*{Equality at orders ten and nine}
+For $q=10$ equality in \eqref{single} requires $3(14-r-k)$ singles. This excludes $k=10-r$, since twelve distinct partners would be needed. For $11-r\le k\le13-r$ repeat the multiset enumeration with this reduced target, including the corresponding change in the unused allowance cut. For $r=0$ respectively $44,18,0$ multisets survive, and for $r=1$ none survive. For each survivor try distinct partners $i=a(x)\notin X$ satisfying (i). Whenever $X\cap Y\ne\varnothing$, the two singles are independent in $G$ and in $L$. Thus $X\cup Y\cup\{a(x),a(y)\}$ must meet each red-independent triple in $A$, or the five vertices could all double. No assignment survives (\rtfile{unique_K10.cpp}).
+
+For $r=1,k=13$ any outsider has at most four red neighbours in $A$. Its remaining nine or more nonneighbours contain a red-independent four-set, which together with the outsider costs at least nine. Therefore all blue vertices are in the unique core of order thirteen, and all masses are equal. This forces the corresponding unique optimum for order nine by adjoining a red vertex. The red graphs on the blue vertices for orders eight and ten are 4-regular, so no pair of red vertices could have been converted earlier into vertices of red degree one. These uniqueness claims concern completed templates of minimum support. They do not establish stability for arbitrary sequences of graphs.
+
+
+\section{Local bounds for orders eleven and twelve}
+Once the order-ten result is known, an order-eleven template with a red vertex has capacity at most $15$. Once $\capn_{11}=17$ is proved, an order-twelve template with a red vertex has capacity at most $18$. It therefore suffices to treat the blue vertices alone in the two cases
+\[
+ (B,C_0)=(10,17),\qquad (B,C_0)=(11,55/3).
+\]
+Suppose $C>C_0$. We first bound the number of vertices that can remain after deleting both neighbourhoods of one vertex.
+
+\subsection*{Six local restrictions}
+Suppose that $U$ has budget $b$ and contains an $L$-independent $h$-set $A$, which need not be maximum. Put $m=|U|$. The following bounds hold.
+\begin{center}
+\begin{tabular}{c|rrrr|rr}
+\toprule
+$b$ &9&9&9&9&8&8\\
+$h$ &7&8&9&10&7&8\\
+\midrule
+Upper bound on $m$ &28&25&23&21&22&19\\
+\bottomrule
+\end{tabular}
+\end{center}
+When $b=9$ and $h=8$, at most two non-singles outside $A$ imply $m\le24$. When $b=9$ and $h=9$, if all outsiders are singles then $m\le22$.
+
+Here is the certificate method. Enumerate triangle-free red cores with no independent five-set as before. Use a nonnegative variable for the multiplicity of each possible red neighbourhood $X$ of an outsider in $A$. Every $X$ is independent. At budget eight each $X$ must meet every independent four-set in $A$. For each $i\in A$ the number of outsiders with $i\in X$ is at most $b-2d_{G[A]}(i)$. Given a red-independent $P\subseteq A$ with $|P|\ge2$, put $\ell=b-2|P|$. At most $R(3,\ell+1)-1$ outsiders can miss $P$ since $P$ can be doubled. Of these, at most $\ell$ can have a prescribed $i\in X$ because they are red-independent. We use this last restriction only for $\ell\le3$.
+
+For the two strengthened bounds record the anchor of each single and use a null label for other outsiders. A single's $X$ together with its anchor must meet all independent four-sets. Let $W$ consist of the vertices of $U\setminus P$ with no red neighbour in $P$, including eligible core vertices. For $|P|=4$, $|W|\le2$ and every red neighbourhood meets $W$ in at most one vertex. For $|P|=3$, mark the core vertices in $W$ and the singles there whose anchors lie outside $P$, obtaining $Z\subseteq W$. A red-independent triple in $W$ cannot contain a marked vertex since that vertex could double along with $P$. Also $\alpha(G[W])\le3$. For any intersection $V$ of $W$ with a red neighbourhood we have
+\[
+ 5|W|+3|Z|\le40,\qquad 2|V|+|V\cap Z|\le6.
+\]
+Indeed $|W|\le8$. If a marked vertex exists its red degree in $W$ is at most three and its other nonneighbours form a red clique of size at most two. Thus $|W|\le6$. At equality, the three red neighbours of every marked vertex are unmarked since they form an independent triple. The marked vertices are independent and number at most two. The second inequality follows from the independence of $V$.
+
+For each core the file \rtfile{duals.json} supplies positive integer multipliers on selected constraint rows. In their sum each variable has coefficient at least $10^6$ and the right-hand side is strictly smaller than $10^6$ times the first excluded number of outsiders. The script \rtfile{small.py} checks $1103$ basic and ten strengthened certificates without a linear programming solver.
+
+\subsection*{Consequences for the weight}
+Set $h=\alpha(L[U])$ and choose a maximum-weight core among those of size $h$. The following table combines the preceding facts with \eqref{ms} and \eqref{refine}.
+\begin{center}
+\begin{tabular}{c|ccccc|cc}
+\toprule
+$b$&9&9&9&9&9&8&8\\
+$m$ at least &26&25&24&23&22&23&20\\
+\midrule
+$y(U)$ at most &$56/5$&$35/3$&$12$&$38/3$&$13$&$51/5$&$11$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $h\le6$, one may use $m\le43,34$ at budgets nine and eight. For $h\ge7$ use the local restrictions directly in \eqref{ms}, except for $(m,h)=(25,8),(23,9)$ at budget nine. In these cases exceeding the weight bound requires at least $15,14$ singles respectively, by balancing the $h_i$ in \eqref{refine}. Both are excluded by the strengthenings.
+
+\subsection*{Controlling the order}
+Write $n$ for the total number of blue vertices. We claim that
+\begin{equation}\label{n-bound}
+ B=10\ \Longrightarrow\ n\le30,\qquad
+ B=11\ \Longrightarrow\ n\le32\text{ with no isolate in }L\text{ at }n=32.
+\end{equation}
+Suppose otherwise. For any vertex $v$, write $j=d_G(v)\le B-1$. Its red neighbourhood has weight at most $\tau(j,B-j)$, and its closed $L$-neighbourhood has weight $2-y_v$. Delete both, leaving a set $U$ of budget $B-2$, since $v$ may be added and doubled. Thus
+\[
+ m=|U|=n-1-j-d_L(v),\qquad y(U)>C_0-2+y_v-\tau(j,B-j).
+\]
+If the minimum $L$-degree is at most one, take a vertex of that degree. The weight equations at $v$ and its possible sole neighbour give $y_v\ge2/3$. For $B=10$, $m\ge29-j$. When $j\le6$ we have $m\ge23$ and $\tau\le5$. When $j\ge7$ we have $m\ge20$ and $\tau\le25/6$. Both cases contradict the budget-eight bounds. For $B=11$ we have $m\ge31-j$ even in the case $n=32$ with an isolate. Thus $y(U)>17-\tau(j,11-j)$, contradicting each column below. The last column uses $y(U)\le C(L[U])\le\capn_{10}$.
+\begin{center}
+\begin{tabular}{c|rrrrrr}
+\toprule
+$j$ & $\le5$&6&7&8&9&10\\
+\midrule
+Upper bound on $\tau$ &5&$16/3$&5&$13/3$&$49/15$&$20/11$\\
+Upper bound on $y(U)$ &$56/5$&$35/3$&12&$38/3$&13&14\\
+\bottomrule
+\end{tabular}
+\end{center}
+If instead the minimum $L$-degree is at least two, $2(n-C)\ge2C$. The ranges of $n$ are now $35$ to $53$ and $37$ to $64$, respectively. Set $a=33,35$, respectively. Some $v$ has $y_v\ge1/5$ and $d_L(v)\le n-a$. Otherwise
+\[
+ 2(n-C)\ge2C+(n-a-1)(C-n/5).
+\]
+Putting $C_0$ for $C$, the right-hand side minus the left is concave in $n$ and positive at both endpoints of each corresponding interval, a contradiction. Thus $m\ge a-1-j$. For $B=10$, we obtain $m\ge23$ and $y(U)>51/5$. For $B=11$, $j\le8$ gives $m\ge26$ and $y(U)>56/5$, while $j\ge9$ gives $m\ge24$ and $y(U)>12$. This proves \eqref{n-bound}.
+
+\section{The last cores for orders eleven and twelve}
+Since $\tau(30,12)=17$ and $\tau(32,13)=55/3$, we have $k\ge13,14$ respectively. Enumerate triangle-free graphs on the core with no independent six-set. One can require the last vertex added to have minimum degree by reversing a sequence of minimum-degree deletions. The counts and the targets from \eqref{single} are as follows. No numerical target has a surviving choice.
+\begin{center}
+\begin{tabular}{c|rrrrrr}
+\toprule
+$k$ &13&14&15&16&17&18\\
+Cores &275086&263520&64732&2576&7&0\\
+\midrule
+Singles for $B=10$ &13&10&7&4&1&---\\
+Singles for $B=11$ &---&separate&11&8&5&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+As before, enumerate the red neighbourhoods $X$ in nondecreasing size with repetition, applying the available incidence bounds and the forced red edges. Every independent five-set of the core must meet at least $t$ or $t-2$ of the $t$ selected neighbourhoods for $B=10,11$ respectively, since outsiders missing it must form a red clique and at budget ten no miss is allowed.
+
+At budget ten two singles missing an independent four-set $P$ must be red-adjacent unless both anchors belong to $P$. Otherwise six vertices could contribute at least eleven units. Thus an empty intersection of a nonempty family of commonly missed four-sets forces an edge. Copies of a nonempty $X$ are mutually nonadjacent in red. If such an $X$ misses a four-set its multiplicity is at most two at budget ten and at most three at budget eleven. In the latter case, at multiplicity three all three anchors lie in every missed four-set.
+
+The implementation \rtfile{verify_large.cpp} checks these hereditary restrictions as candidates are inserted. For the $36269$th core of order fifteen it uses a certificate of $25$ rows instead. Each row counts outsiders missing a prescribed independent set of size four or five, optionally with a prescribed red neighbour, or is a core incidence bound. The program verifies the inequalities and weights in the certificate, yielding $30t\le293$, which excludes $t=11$. The full enumeration rules appear in \rtfile{proof_large.md}. This proves $\capn_{11}=17$ and leaves $k=14$ for budget eleven.
+
+\subsection*{Extracting ten pairs}
+For a component of $L$ let $m$ be its order, $p$ its independence number, and $g$ its capacity minus $p$. We claim that the component has an induced subgraph consisting of $z$ disjoint edges and $p-z$ isolates, where
+\begin{equation}\label{pairs}
+ 6g\le m-p+z,\qquad
+ 6g\le m-p+z-\tfrac12(p-z)\quad\text{if the component is nontrivial}.
+\end{equation}
+For $C_{2p+1}$ select $0,1,3,5,\ldots,2p-1$, giving $z=1$ and $g=1/2$. For a tree line graph write the side sizes as $p,p+h$. Divide the edge weights from Theorem~\ref{formula} by the common weighted degree on the larger side. Each right vertex now sends one unit to the left and each left vertex receives $1+h/p$ units. Allow each left load to lie between the floor and ceiling of that number. The integrality of bipartite flows gives an integral assignment.
+
+Retain up to two assigned edges at each left vertex. Different left vertices obtain edges with disjoint endpoints, and each receives at least one edge. This also verifies that the tree has matching number $p$. In its line graph
+\[
+ m=2p+h-1,\qquad z=\min(p,h),\qquad g=\frac{ph}{2p+h}.
+\]
+When $h=0$ an edge at a leaf exhausts its neighbour's load, forcing a single edge by positivity. When $h\ge p$ the difference in either bound multiplied by $2p+h$ equals $(h-p)(h-p-1)+3p(p-1)$. For $1\le h<p$ the difference in the stronger bound multiplied by $2(2p+h)$ is
+\[
+ 6h(h-1)+(3h-4)(p-h)+2(p-h)^2\ge0.
+\]
+Sum over components, now using $z$ for the total number of retained pairs. Since $6(C-14)>26$, for $n\le31$ we get $26<17+z$. For $n=32$ there are no original isolates by \eqref{n-bound}, so $26<11+3z/2$. Either way at least ten pairs remain. Deleting one endpoint from each surplus pair leaves ten pairs and four isolates.
+
+\subsection*{The final transversal check}
+Treat each pair and isolate as a group. The cost of a red-independent set is its size plus the number of groups met. Choose a transversal $A$ maximising first its number of red edges, then the sum of squared red degrees. Its red graph is one of the $263520$ cores of order fourteen. Write $N_a,d_a$ for a vertex's red neighbourhood and degree in this core.
+
+If $x$ is paired with $a$ and $X=N_G(x)\cap A$, then $X$ is red-independent, excludes $a$ and together with $a$ meets every independent five-set of the core. Swapping $x$ for $a$ gives $|X|\le d_a$. At equality, half the change in the sum of squared degrees is
+\[
+ |X\setminus N_a|+\sum_{i\in X}d_i-\sum_{i\in N_a}d_i\le0.
+\]
+Every known subset of a red neighbourhood with $w$ vertices in $g$ groups satisfies $w+g\le11$ and $g\le5$. In particular a core vertex of degree five admits a new neighbour only from a group already met.
+
+For a second outsider $y$ with anchor $b$ and red neighbourhood $Y$ in $A$, force $xy$ red if $X\cup Y$ misses an independent five-set, or if $X\cup Y\cup\{a,b\}$ misses an independent four-set. Exchanging both representatives at once gives
+\[
+ |X|+|Y|+\one_{ab\in E(G)}+\one_{xy\in E(G)}
+ \le d_a+d_b+\one_{b\in X}+\one_{a\in Y}.
+\]
+Forbid any optional edge violating this inequality, completing a red triangle or bringing a neighbourhood above five groups. For three mutually forced nonadjacent outsiders write $P$ for their anchors and $D$ for the union of their red neighbourhoods in $A$. Any independent core set $T$ disjoint from $D$ obeys
+\[
+ 6+2|T|-|T\cap P|\le11.
+\]
+The program checks sizes three and four. It chooses a group with fewest candidates, tries each of its candidates and also allows skipping that group. It removes conflicting candidates and those completing forced triangles, and prunes whenever too few groups remain. All tests are necessary, so every feasible selection is retained along some branch. The six ranges of \rtfile{transversal.cpp} cover all $263520$ cores and produce no survivors. This completes Theorem~\ref{main}.
+
+\section{An obstruction at order eighteen}
+Here $R(3,9)=36$, and the unique triangle-free graph on $35$ vertices without an independent nine-set is the circulant with distances $1,7,11,16$ modulo $35$~\cite[Theorem~3]{GR}. Any two nonadjacent vertices have a common neighbour, since otherwise one could add their edge, contrary to uniqueness. Thus every open packing in it has size at most two. For a base graph of order $30\le m\le34$, the minimum degree is at least $m-28$, since the nonneighbours of a vertex contain no independent eight-set. A packing of size $t$ must satisfy $t(m-28)\le m$, which gives $m+t/3\le36$ in each case. If $m\le29$, the packing induces a matching and isolates, so $t\le16$ and the same conclusion holds. Thus Lemma~\ref{packing} alone cannot yield a strict improvement at order eighteen.
+
+In fact any template strictly exceeding $36$ has $k\le34$. If $k=35$ the red core is the graph just described. With a red vertex an outsider would create an independent nine-set with at least eight core vertices, violating budget sixteen. Without a red vertex, swapping a single for its anchor yields another $35$-vertex critical graph. Both graphs are $8$-regular, so comparison at every unchanged vertex shows that the single has exactly its anchor's core red neighbourhood. Each core vertex admits at most $17-2\cdot8=1$ new red neighbour. The anchors are thus distinct with pairwise disjoint open neighbourhoods. There are at most two singles, and \eqref{single} gives $C\le35+2/3$.
+
+\section{An inclusion--exclusion formula}
+We give an expression requiring no input table of Ramsey numbers. Let $M=\binom q2-1$ and $D=\operatorname{lcm}(1,\ldots,M+1)$. The elementary bound $R(3,b)\le\binom{b+1}2$ justifies the order cut. Consider disjoint unions $F$ of nontrivial trees and odd cycles with $1\le |E(F)|\le M$, subject to the positivity test of Theorem~\ref{formula}. Take one representative of each isomorphism class, and let $c(F)$ be the sum of the component scores. Every denominator divides $D$.
+
+Fix $r\in\{0,1\}$ and $B=q-1-r$. Let $W$ be the family of unordered pairs of disjoint edges of $F$, and $\mathcal T$ the family of three-edge sets of triangles in the graph $(E(F),W)$. Write $F_S$ for the graph with edge set $S\subseteq E(F)$, and $\nu$ for matching number. For each $S$ satisfying $|S|\le B$ and $|S|+\nu(F_S)>B$, put $W\cap\binom S2$ in $\mathcal B$, retaining the empty set if it occurs. For $\mathcal I\subseteq\mathcal T$ and $\mathcal J\subseteq\mathcal B$ write $P=\bigcup\mathcal I$ and $Z=\bigcup\mathcal J$. Set
+\[
+ N_r(F)=\sum_{\substack{\mathcal I\subseteq\mathcal T,\ \mathcal J\subseteq\mathcal B\\P\cap Z=\varnothing}}
+ (-1)^{|\mathcal I|+|\mathcal J|}2^{|W|-|P|-|Z|},
+ \qquad P_q(z)=\sum_{r,F}N_r(F)z^{D(r+c(F))}.
+\]
+Then
+\[
+ \rho(3,q)=\frac12\left(1-\frac{D}{\deg P_q}\right).
+\]
+Indeed a choice of red edges is a subset of $W$ containing no member of $\mathcal T$ and meeting every member of $\mathcal B$. The cost test uses the fact that independent sets of the line graph are matchings of $F$. It suffices to consider $|S|\le B$, since every larger set contains a $B$-set of matching number at least one. Inclusion--exclusion now forces the edges of $P$ in and those of $Z$ out. Thus $N_r(F)$ counts valid choices, the coefficients are nonnegative, and a single-edge tree ensures a nonzero term. The degree gives exactly $D$ times the optimum.
+
+For $q=4$, merging the equivalent representations of a triangle by a three-leaf star and a three-cycle gives $D=60$ and
+\[
+ P_4(z)=z^{60}+z^{80}+2z^{120}+z^{140}+z^{144}+z^{150}+z^{160}+z^{180}.
+\]
+Hence $\rho(3,4)=1/3$. For $q=5$ the scale is $2520$ and the degree $12600$, giving $2/5$. Merging equivalent representations affects coefficients but preserves the degree. The script \rtfile{polynomial.py} checks the small instances by inclusion--exclusion. The alternative \rtfile{formula.py} need only find one red graph at each feasible score. Neither procedure identifies all $s$ for which the conjectured equality holds.
+
+\section{Asymptotic bounds}
+With natural logarithms, as $s\to\infty$,
+\[
+ \left(\tfrac12-o(1)\right)\frac{s^2}{\log s}\le\capn_{2s}
+ \le(1+o(1))\frac{s^2}{\log s}.
+\]
+The lower bound follows from $\capn_{2s}\ge R(3,s)$ and~\cite{HHKP}. We prove the upper bound by controlling the cost of the half-weight edges.
+
+For any red-independent set $S$, place independent exponential clocks of rates $y_i$ at its vertices. Vertices whose clocks ring first within their respective closed neighbourhoods in $L[S]$ form an independent set of $L$. From \eqref{grad},
+\[
+ \alpha(L[S])\ge\sum_{i\in S}\frac{y_i}{2-y_i}\ge\sum_{i\in S}(2y_i-1).
+\]
+Thus $2y(S)\le 2s-1$, and each red neighbourhood weighs at most $s$. The number of vertices is $O(s^2/\log s)$ by the classical upper bound on $R(3,2s-1)$, see e.g.~\cite{HHHKP}. Remove vertices with $y_i<1/\log s$, at total cost $o(s^2/\log s)$. The remaining maximum $L$-degree is at most $2\log s$. Independently retain each remaining vertex with probability $y_i$. Chernoff bounds and a union bound give a choice of $m\ge C-o(s^2/\log s)$ vertices with maximum red degree at most $d=s+s^{2/3}$.
+
+Every independent set in the resulting $G\cup L$ has size less than $s$. Choose an independent set $I$ with probability proportional to $\lambda^{|I|}$, where $\lambda=(\log s)^{-2}$. For an independently uniform vertex $v$, reveal all choices outside $\{v\}\cup N_G(v)$. Say that a vertex is available if it has no chosen neighbour in the revealed set. Let $E$ denote the event that $v$ is available. Every marginal probability is at most $\lambda$, so $\Pr(E)\ge1-2\lambda\log s$. Let $j$ be the number of available red neighbours of $v$. Only $L$-edges are possible among these neighbours. Conditional on the revealed choices with $E$ true, $v$ is chosen with probability at least $\lambda/(1+\lambda)^{j+1}$. The expected number of its chosen red neighbours is at least $(1-o(1))\lambda j$. Indeed each available red neighbour has at most $2\log s+1$ unrevealed neighbours, each conditionally chosen with probability at most $\lambda$. Given that none is chosen, its own inclusion probability is $\lambda/(1+\lambda)$.
+
+With $K=\mathbb E[j\mid E]$ and $p=\mathbb E|I|/m$, Jensen's inequality and double counting respectively give
+\[
+ p\ge(1-o(1))\lambda e^{-\lambda K},\qquad
+ dp\ge(1-o(1))\lambda K.
+\]
+Use the second bound if $\lambda K\ge \log s-4\log\log s$ and the first otherwise. Either gives $p\ge(1-o(1))\log s/s$. Since $mp<s$, we obtain the stated upper bound on $C+r$.
+
+\begin{thebibliography}{10}
+\bibitem{BE}
+B. Bollob\'as and P. Erd\H{o}s,
+On a Ramsey--Tur\'an type problem,
+\emph{J. Combin. Theory Ser. B} \textbf{21} (1976), 166--168.
+\bibitem{DC}
+M. Doob and D. Cvetkovi\'c,
+On spectral characterizations and embeddings of graphs, 
+\href{https://doi.org/10.1016/0024-3795(79)90028-4}{\emph{Linear Algebra Appl.} \textbf{27} (1979)}.
+\bibitem{EH}
+P. Erd\H{o}s, A. Hajnal, M. Simonovits, V. T. S\'os and E. Szemer\'edi,
+Tur\'an--Ramsey theorems and simple asymptotically extremal structures,
+\emph{Combinatorica} \textbf{13} (1993), 31--56.
+\bibitem{GR}
+J. Goedgebeur and S. P. Radziszowski,
+New computational upper bounds for Ramsey numbers $R(3,k)$,
+\href{https://doi.org/10.37236/2824}{\emph{Electron. J. Combin.} \textbf{20} (2013), P30}.
+\bibitem{HHHKP}
+S. Harris, Z. Hefty, P. Horn, D. King and F. Pfender,
+A short proof that $R(3,k)=\Theta(k^2/\log k)$,
+\href{https://arxiv.org/abs/2609.01782}{arXiv:2609.01782}.
+\bibitem{HHKP}
+Z. Hefty, P. Horn, D. King and F. Pfender,
+Improving $R(3,k)$ in just two bites,
+\href{https://arxiv.org/abs/2510.19718}{arXiv:2510.19718}.
+\bibitem{HL}
+X. Hu and Q. Lin, Two Ramsey--Tur\'an numbers involving triangles,
+\href{https://arxiv.org/abs/2212.07234}{arXiv:2212.07234}.
+\bibitem{Kery}
+G. K\'ery, On a theorem of Ramsey (Hungarian),
+\emph{Mat. Lapok} \textbf{15} (1964), 204--224.
+\bibitem{KKL}
+J. Kim, Y. Kim and H. Liu, Two conjectures in Ramsey--Tur\'an theory,
+\emph{SIAM J. Discrete Math.} \textbf{33} (2019), 564--586.
+\href{https://arxiv.org/abs/1803.04721}{arXiv:1803.04721}.
+\bibitem{McKay}
+B. D. McKay,
+\href{https://users.cecs.anu.edu.au/~bdm/data/ramsey.html}{Combinatorial data, Ramsey graphs},
+file \texttt{r37\_22.g6}.
+\end{thebibliography}
+
+\end{document}

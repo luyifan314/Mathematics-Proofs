@@ -1,0 +1,531 @@
+% !TeX program = xelatex
+% Run XeLaTeX twice. Chinese edition uses Noto Serif/Sans CJK SC.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{mathtools,amsthm,unicode-math,booktabs,tikz,enumitem}
+\usepackage[unicode,hidelinks]{hyperref}
+\setmonofont{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\newfontfamily\latin{Latin Modern Roman}
+\definecolor{ink}{gray}{0}
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1}\quad}
+\newcommand{\capn}{\mathcal D}
+\newcommand{\al}{\alpha}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ee}{\mathrm e}
+\providecommand{\sm}{\setminus}
+\setlist[enumerate]{nosep,leftmargin=2.35em,label=(\roman*)}
+\setlength{\parskip}{.2em}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\widowpenalty=6500
+\clubpenalty=6500
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex \@plus -.8ex \@minus -.3ex}{1.15ex \@plus .25ex}{\normalfont\centering\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.8ex \@plus -.4ex}{.65ex}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setmainfont[ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\renewcommand{\baselinestretch}{1.12}
+\setlength{\parindent}{2em}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{remark}[theorem]{注}
+\hypersetup{pdfauthor={Yifan Lu and ChatGPT},pdftitle={三角形与团的 Ramsey–Turán 密度 I · 有限模板与十二阶以内的精确值},pdfsubject={Ramsey–Turán theory},pdfkeywords={Ramsey-Turan, triangle, clique, Kim-Kim-Liu, extremal graph theory}}
+\begin{document}
+\begin{center}
+{\large\bfseries 三角形与团的 Ramsey--Turán 密度 I\\有限模板与十二阶以内的精确值\par}
+\medskip
+{\large {\latin Yifan Lu} 和 {\latin ChatGPT}\par}
+\smallskip
+2026 年 12 月 29 日
+\end{center}
+\begin{quotation}\small\noindent
+\textbf{摘要．} 我们把红三角形与蓝团的 Ramsey--Turán 密度化为树、奇圈和无三角形图上的有限最值问题。拆分开邻域互不相交的点，得到 Kim、Kim 与 Liu 猜想 8.1 在蓝团阶数为 $8,12,14,16$ 时的反例。八团和十二团的下界可直接手算证明。结合有限枚举，我们确定了八至十二团的五个精确密度。
+\end{quotation}
+\section*{引言}
+\para{问题} 在 $n$ 点图中要求独立数至多 $\delta n$，所有边可以染成红蓝两色，既无红 $K_3$，也无蓝 $K_q$。记最大边数为 $M_q(n,\delta)$。定义
+\[
+ \rho_q^+(\delta)=\limsup_{n\to\infty}\frac{M_q(n,\delta)}{n^2},\qquad
+ \rho_q^-(\delta)=\liminf_{n\to\infty}\frac{M_q(n,\delta)}{n^2}.
+\]
+由经典加权约化，$\rho(3,q)=\lim_{\delta\downarrow0}\rho_q^\pm(\delta)$ 与正负号无关。全文以 $n^2$ 为分母。为便于相加，记 $\capn_q=(1-2\rho(3,q))^{-1}$。
+\para{主要结论} Kim、Kim 与 Liu 在文献 [1] 第 8.2 节的猜想 8.1 提出 $\capn_{2s}=R(3,s)$。第 3 节用同一拆点引理证明，$s=4,6,7,8$ 均为反例。其中前两处还可确定精确值。
+\[
+ \boxed{\ \rho(3,8)=\frac{25}{56}=\frac49+\frac1{504}\ },\qquad
+ \boxed{\ \rho(3,12)=\frac{26}{55}=\frac{17}{36}+\frac1{1980}\ }.
+\]
+\begin{center}
+\begin{tabular}{cccccccc}
+\toprule
+$q$ & 6 &7& 8 &9&10 &11&12\\
+\midrule
+$\capn_q$ &6&8& $28/3$&13&14&17&$55/3$\\
+$\rho(3,q)$ &$5/12$&$7/16$&$25/56$&$6/13$&$13/28$&$8/17$&$26/55$\\
+\bottomrule
+\end{tabular}
+\end{center}
+前两项见 Hu 与 Lin [3]。其余五项均由下文的构造和上界得到。八团与十二团反例均有手算证明。精确上界使用有限计算，随文提供程序、整数证书及运行记录，便于独立核对。
+\para{更高阶的下界} 在临界图中找四个开邻域互不相交的点，将每个拆成一对，得到
+\[
+ \rho(3,14)\ge\frac{67}{140}=\frac{11}{23}+\frac1{3220},\qquad
+ \rho(3,16)\ge\frac{41}{85}=\frac{27}{56}+\frac1{4760}.
+\]
+这两项均未证明取等。第二篇将十六团下界提高到 $83/172$，并给出十三团精确值和十四、十六团的上界。本篇第 3 节末尾说明这一拆点方法在十八团上遇到的障碍。
+\para{一般阶数} 第 1、2 节把所有 $s$ 的常数项化为一个离散问题。只须考察树与奇圈，在其边集上再放一张无三角形图。每棵树贡献的数值由两侧大小确定。附录 A 用容斥把最大值写成一个显式多项式的次数，连经典 Ramsey 数也无需预先给定。公式对每个输入给出可终止的精确算法，计算量随阶数迅速增长。
+\para{核验材料} 本篇提及的 \texttt{checks}、\texttt{upper} 和 \texttt{formula} 均位于计算档案的 \texttt{previous} 目录下。固定正独立比的精确式及构造另见本专题的六团论文。
+\section{常数项的统一离散公式}
+\para{加权约化} 由 {\latin Erdős} 等 [2] 的定理 $2''$（亦见 [3] 定理 2.11），在有限完全图上给点与边分别染色，边权为 $1$ 或 $1/2$。一个色为 $c$ 的广义团先取边全为该色的点集 $S$，再将其中标色为 $c$ 且相互以满权边相连的点集 $J$ 加倍，团阶为 $|S|+|J|$。禁用相应的两种广义团后，最大化
+$\sum_{i<j}w_{ij}x_i x_j$，其中 $x_i\ge0,\ \sum_i x_i=1$。所得值恰为 $\rho(3,q)$。
+
+红标点不能接红边，否则该点加倍便出现红三团。红边与接触红标点的蓝边均可升为满权。两个红标点可同时改成两个蓝标点，并把二者之间改为满权红边。新蓝团在这两点中至多取两个单位，原来的两个红标点可以替代它们。新红边也不属于红三角形。故只需保留 $r=0$ 或 $1$ 个红标点。
+\para{树与奇圈公式} 取一个不交并 $F$，分量为有边的树或奇圈。对树 $T$，记左右两侧点数为 $p\le q'$。删任意边 $e$，含原左端的分支有 $a_e$ 个左点、$b_e$ 个右点，要求
+\[
+              q'a_e>p b_e .
+\]
+在 $F$ 的边集上作无三角形图 $G$，两条相交的边不得在 $G$ 中相邻。任一 $G$ 独立集 $S$ 都要满足
+\[
+  |S|+\nu(F_S)\le q-1-r=:B, \tag{1}
+\]
+其中 $F_S$ 仅取边集 $S$，$\nu$ 为匹配数。只需取 $|E(F)|\le R(3,q-1)-1$。则
+\[
+\boxed{\displaystyle
+ \capn_q=\max_{r,F,G}
+ \left(r+\sum_{T}\frac{2p_T q'_T}{p_T+q'_T}
+          +\sum_{C\ \text{为奇圈}}\frac{|C|}{2}\right).} \tag{2}
+\]
+其中树的和按分量计算。对 $q\ge4$，不取蓝标点的平凡模板不会提高答案。若不预先知道 Ramsey 数，可用 $\binom q2-1$ 作为边数上限。
+\para{从加权图到公式} 蓝标点的红图记为 $G$，半权蓝边图记为 $L$，其余边均为满权蓝边。蓝团条件即 $|S|+\alpha(L[S])\le B$。这给出 $\alpha(G)\le B-1$ 和上述点数上限。令 $m=|V(L)|$，并令
+\[
+ Q(x)=\sum_i x_i^2+\sum_{ij\in E(L)}x_ix_j,\qquad C=1/\min_{\sum x_i=1,\ x_i\ge0}Q(x).
+\]
+总有效阶数为 $r+C$，因为各独立分量的二次损失按分配质量的平方相加。令 $M=2I+A_L$。取最小支持的最优解，去掉零坐标后，$y=Cx$ 满足
+\[
+ 2y_i+\sum_{j\in N_L(i)}y_j=2,\qquad \sum_i y_i=C. \tag{3}
+\]
+在零和子空间上，$M$ 必正定，否则可以降低目标或等值移到边界。又 $Mx$ 平行于全一向量，故 $M$ 在全空间正定。第 2 节分类所有这样的分量。
+
+\section{为什么半权边图只需两类分量}
+固定 $L$ 的一个连通分量，暂仍记为 $L$，阶为 $m$。以下给出最小特征值大于 $-2$ 的图分类在正权条件下的直接证明，经典分类见 [6]。
+\para{整数格} 将 $M=2I+A_L$ 看作向量基 $v_1,\dots,v_m$ 的 Gram 矩阵。在它们张成的整格中，任一向量的长度平方均为偶数。称平方长度为 $2$ 的向量为根。根只有有限多个，取在所有根上均非零的线性泛函，按其符号划分正负根。不能写成两个正根之和的正根称为简单根。逐次分拆时泛函值严格下降，故每个正根都是简单根的非负整数和。
+
+两个不同简单根的内积只能是 $0$ 或 $-1$。若为 $1$，则它们之差也是根，按正负必有一个可以分拆。若有实线性关系，将正负系数移至两侧，公共向量的泛函值为正，但两侧内积非正，矛盾。故简单根构成同一整格的另一组格基，给出矩阵 $2I-A_D$。图 $D$ 连通，否则正交偶格分解使每个 $v_i$ 只能落在一个分量内，与 $L$ 连通及原基张成全格矛盾。
+\para{分支的限制} $D$ 不能含圈、四叶星或两个三度点。前两种情形分别在圈上取全 $1$、中心取 $2$ 且叶取 $1$。第三种情形在两三度点间的路径上取全 $2$，端点外的四个邻点取 $1$。其余坐标均置零，都使二次型非正。
+
+若有一个三度点，设三臂边数依次为 $a-1,b-1,c-1$，$2\le a\le b\le c$。路径行列式由递推为阶数加一，对三臂作 Schur 补得
+\[
+ d=\det M=\det(2I-A_D)=abc(1/a+1/b+1/c-1)>0 .
+\]
+于是只可能是 $(2,2,c)$ 或 $(2,3,c)$ 且后者 $c\le5$，相应 $d=4$ 或 $6-c$。由 (3) 和 Cramer 法则，$y_i\in(2/d)\mathbb Z$ 且 $0<y_i<1$。$d\le2$ 不可行，$d=3$ 强迫所有点度为 $1$，不可能。$d=4$ 强迫 $y_i=1/2$ 及所有点度为 $2$。偶圈会使交错向量落在核内，故得到奇圈。反过来奇圈以 $y_i=1/2$ 满足 (3)，容量为圈长的一半。
+\para{没有分支时} $D$ 是路径，可将简单根实现为 $e_i-e_{i+1}$。每个 $v_i$ 是坐标和为零、平方长度为 $2$ 的整向量，只能为 $e_u-e_v$。这 $m$ 条有向边无环，否则原基线性相关，故其底图是 $m+1$ 个点的树。两原根内积非负，故同一顶点的边全进或全出，内积为 $1$ 正好对应两条边相交。
+
+这就得到树 $T$ 的线图。用 $d_v$ 表示 $T$ 中关联边权 $y_e$ 的和，(3) 给出 $d_u+d_v=2$。两侧分别恒为 $2q'/(p+q')$ 与 $2p/(p+q')$。在删边分支上取左右权度之差便得
+\[
+ y_e=\frac{2(q'a_e-pb_e)}{p+q'},\qquad \sum_e y_e=\frac{2pq'}{p+q'}.
+\]
+树的无符号关联矩阵列满秩，故该解唯一，切边条件保证正性。奇圈亦为自身的线图。因此独立数变成匹配数。按各 $y$ 及红标点权 $1$ 归一化即可反向实现 (2)。
+
+\section{两个超过猜想的构造}
+\para{八团的十二点图} 下标按模 $4$ 计算。取 $a_i$ 及 $P_i=\{b_i,c_i\}$。红边为 $a_i a_{i+1}$、$a_i$ 到 $P_i$ 的全部边、$P_i$ 到 $P_{i+2}$ 的全部边以及 $b_i c_{i+1}$。仅 $b_i c_i$ 为半权蓝边，余边全为满权蓝边。图中实线为红边，虚线为半权蓝边。
+\begin{center}
+\begin{tikzpicture}[scale=.93,every node/.style={circle,draw,fill=white,inner sep=1.9pt,font=\small}]
+\foreach \i in {0,...,3}{
+ \coordinate (aa\i) at ({135-90*\i}:1.14);
+ \coordinate (bb\i) at ({145-90*\i}:2.52);
+ \coordinate (cc\i) at ({125-90*\i}:2.52);
+}
+\foreach \i in {0,...,3}{
+ \pgfmathtruncatemacro{\j}{mod(\i+1,4)}
+ \draw[thick] (aa\i)--(aa\j) (bb\i)--(aa\i)--(cc\i);
+ \draw[thick,dashed] (bb\i)--(cc\i);
+}
+\foreach \i in {0,...,3}{
+ \node at (aa\i) {$a_{\i}$};\node at (bb\i) {$b_{\i}$};\node at (cc\i) {$c_{\i}$};
+}
+\begin{scope}[xshift=7.9cm]
+\foreach \i in {0,...,3}{
+ \coordinate (b\i) at ({145-90*\i}:2.52);
+ \coordinate (c\i) at ({125-90*\i}:2.52);
+}
+\foreach \i/\j in {0/2,1/3}{
+ \draw[line width=.45pt] (b\i)--(c\j) (c\i)--(b\j) (b\i)--(b\j) (c\i)--(c\j);
+}
+\foreach \i in {0,...,3}{
+ \pgfmathtruncatemacro{\j}{mod(\i+1,4)}
+ \draw[line width=.9pt] (b\i) to[bend right=21] (c\j);
+}
+\foreach \i in {0,...,3}{
+ \node at (b\i) {$b_{\i}$};\node at (c\i) {$c_{\i}$};
+}
+\end{scope}
+\end{tikzpicture}
+
+{\small 左图给出四圈与四对半权边，右图补入各对之间的红边。}
+\end{center}
+$a_i$ 的红邻域独立。其余点上的红图是两个完全二部图加上连接两图的一组匹配，也无三角形。红独立集至多用两个 $a_i$，至多用两对 $P_i$。若用了两个 $a_i$，其指标相对，余下两对也相对，至多选其中一对。若用了两对，它们的指标相邻，边 $b_i c_{i+1}$ 使这两对合计至多取三点。于是红独立集至多四点，且每个四点独立集都含有一整对。
+
+放大时，$a_i$ 部内用蓝色无三角形小独立数图，$P_i$ 的两个部一起用蓝色 Bollobás--{\latin Erdős} 无四团图，其两侧内部无三角形，跨侧密度趋于 $1/2$。故一整对至多贡献三个蓝团顶点，蓝团阶至多七。部权依次为 $3/28,2/28,2/28$，计算得
+\[
+       \frac12\left(1-\frac{4\cdot 3^2+8\cdot 2^2+4\cdot 2^2}{28^2}\right)=\frac{25}{56}.
+\]
+\para{十二团的二十一点图} 点号为 $0,\ldots,20$，红邻接表第 $i$ 项为 $\sum_{j\sim i}2^j$，按点号给出。半权边为 $(10,17),(9,18),(6,19),(5,20)$。
+\begin{center}\small\ttfamily
+240640, 377600, 602304, 1134640, 297608, 557896, 1068068,\\
+148756, 1058978, 140338, 266945, 528721, 166924, 279301,\\
+532682, 1052723, 15, 1315457, 664594, 1329188, 688456.
+\end{center}
+两端红邻域在每条红边上不交。共 $120$ 个红独立六集，每个都含一对半权边，且没有红独立七集。各对端点权 $2/55$，其余权 $3/55$，得有效阶 $13+4\cdot4/3=55/3$。删去最后四点还得到一个十七点无三角形、无独立六集的图。核验见 \texttt{lower12.py}。
+
+\subsection*{二十一点反例的手算证明}
+把下标视为 $\mathbb Z_4$ 的元素。四个点上的三组完美匹配给出三个无不动点对合
+\[
+ f=(0\,1)(2\,3),\qquad g=(0\,3)(1\,2),\qquad h=(0\,2)(1\,3).
+\]
+将上文的二十一点重新命名。中央点为 $z=16$，其余各行第 $i$ 列对应下标 $i$。
+\begin{center}
+\begin{tabular}{c|rrrr@{\qquad\qquad}c|rrrr}
+\toprule
+$i$&0&1&2&3&$i$&0&1&2&3\\
+\midrule
+$a_i$&0&1&3&2&$b_i$&10&9&5&6\\
+$u_i$&7&4&8&11&$c_i$&17&18&20&19\\
+$v_i$&12&13&15&14&$z$&\multicolumn{4}{c}{16}\\
+\bottomrule
+\end{tabular}
+\end{center}
+令 $P_i=\{b_i,c_i\}$，其内边为半权蓝边。红边由以下规则给全。
+\begin{itemize}
+ \item $z$ 接全部 $a_i$。每个 $P_i$ 的两个点均接 $a_i,u_i,v_i$。
+ \item $P_i$ 与 $P_{f(i)}$ 之间全部连红。另连 $b_i b_{g(i)}$ 和 $c_i c_{h(i)}$。
+ \item $u_i$ 接 $u_{f(i)},u_{h(i)},a_{g(i)},v_{g(i)}$。另连 $v_i v_{h(i)}$ 以及 $a_i v_{i+1},a_i v_{i+2}$。
+\end{itemize}
+任意三个指标中有一对为 $f$ 配对，第三个指标与二者分别为 $g,h$ 配对。要经第三组形成红三角形就须在该组同时用 $b$ 和 $c$ 作同一个点，不可能。各组在外部的公共红邻点 $a_i,u_i,v_i$ 相互不红邻，各组的这三个点又互不重叠。剩余子图中 $z$ 和每个 $u_i$ 的红邻域均独立，最后 $a_i$ 所接两个 $v$ 点相邻于循环次序而非相对，故红图无三角形。
+
+设红独立集遇到 $t$ 个 $P_i$，其余指标集为 $J$。由 $f$ 配对，$t\le2$。若 $t=2$，这两组之间至少有一条红边，故两组合计至多取三点。现在证明从 $z$ 及 $J$ 中的 $a,u,v$ 点至多取 $|J|+1$ 点。
+
+若取了两个 $u$ 点，它们的指标必按 $g$ 配对，并排斥相同两个指标的全部 $a,v$ 点。若 $|J|\le3$，余下至多一个指标，该指标至多贡献两个点，选 $z$ 时不能选 $a$，故成立。若 $|J|=4$，余下两个指标至多贡献三个 $a,v$ 点，因为两个可同取的 $v$ 点指标必连续，合起来排斥三个 $a$ 点。选 $z$ 时亦成立。
+
+若至多取一个 $u$，选 $z$ 时还可取至多两个 $v$。不选 $z$ 且取了 $v$ 时，$a,v$ 合计至多三点。故只须检查 $|J|=2$。若 $J$ 是 $h$ 对，则至多一个 $v$，它排斥相对的 $a$。若 $J$ 是 $g$ 对，则一个 $u$ 排斥另一个指标的 $a,v$，而两个 $v$ 排斥全部 $u$。各情形合计均至多三点。
+
+于是 $t=0,1,2$ 时，代价分别至多为 $10,\ 2\cdot4+3,\ 2\cdot3+5$。这就手算验证了十二团下界。删去所有 $c_i$ 后，红独立集至多有 $|J|+1+t=5$ 点，同时给出十一团的下界。
+
+\subsection*{一个拆点引理与另外两个反例}
+\para{拆点引理} 设 $H$ 为 $r$ 点无三角形图，$\alpha(H)\le s-1$。若 $A\subseteq V(H)$ 有 $t$ 个点，且对任意不同的 $i,j\in A$ 均有 $N_H(i)\cap N_H(j)=\varnothing$，则
+\[
+ \boxed{\displaystyle \capn_{2s}\ge r+t/3 .}
+\]
+这种 $A$ 在图论中称为开打包（open packing）。特别地，若 $r=R(3,s)-1$ 且 $t\ge4$，则 Kim--Kim--Liu 猜想 8.1 在此 $s$ 上失效。
+
+每个 $i\in A$ 拆成两点，编号为 $0,1$，组内连半权蓝边。原红边在对应组之间全部连红，未拆点视为单点组。因开邻域两两不交，$H[A]$ 由独立的边及孤点组成。任意排列分量，在二点分量内给两个原点分别标 $0,1$，孤立点标 $0$。对不同分量中的两原点，靠前者的标号为 $i$，靠后者为 $j$，在前者的第 $j$ 个副本与后者的第 $1-i$ 个副本间补一条红边。余边全为满权蓝边。
+
+新红三角形不能含未拆点，因为补边两端在原图中没有公共邻点。若来自同一分量的两原点与另一分量的一点，则该点的两个副本分别接到前两个组，不能成三角形。若来自依次排列的三个分量，原点标号为 $i,j,k$，要成红三角形就须
+\[
+ j=k,\qquad 1-i=k,\qquad 1-i=1-j,
+\]
+不可能。任一红独立集投影回 $H$ 仍独立，且至多有一整对，因为任意两拆点组之间都有红边。因此代价至多 $2(s-1)+1$。每组由原来贡献 $1$ 改为 $4/3$，结论成立。
+
+\para{四个实例} 八点底图由四圈、两对相对指标间的匹配及逐点连接圈和匹配的四条边组成，取匹配四端点。十七点底图用上文删去 $c_i$，并删掉 $b_i b_{g(i)}$ 的两条边。上文对 $J$ 的估计仍适用，故其独立数至多五。两图的四个指定开邻域确实两两不交。
+\begin{center}
+\begin{tabular}{ccrrrrr}
+\toprule
+$s$&$R(3,s)$&底图点数&拆后点数&密度下界&超过猜想&本文的上界验证\\
+\midrule
+4&9&8&12&$25/56$&$1/504$&取等\\
+6&18&17&21&$26/55$&$1/1980$&取等\\
+7&23&22&26&$67/140$&$1/3220$&未确定\\
+8&28&27&31&$41/85$&$1/4760$&未确定\\
+\bottomrule
+\end{tabular}
+\end{center}
+四行的下界统一为 $\tfrac12(1-3/(3R(3,s)+1))$。特别地，超过猜想的量均为 $1/(2R(3,s)(3R(3,s)+1))$。下文给出最后两行的全部数据和适用范围。这里仅需检验一张指定的图。证明上界时则须处理全部可能的半权图及点权。
+
+\subsection*{十四团和十六团的证书}
+与前例相同，按零起点编号，用 $\sum_{j\sim i}2^j$ 记录第 $i$ 个红邻域。给出的都是拆点前的图。程序 \texttt{checks/packing.py} 只用下列整数即可独立复建拆点后的全部红边，并以有理数重算密度。
+\para{十四团} 取 $A=(21,17,16,1)$。二十二点底图的红邻域依次为
+\begin{center}\small\ttfamily
+362048, 85008, 600448, 1119008, 295586, 534616, 147873,\\
+1053780, 296012, 149529, 532867, 1053222, 428168, 1197092,\\
+795202, 1577233, 15, 2110016, 2117905, 2147364, 2140296, 1966080.
+\end{center}
+\para{十六团} 取 $A=(26,22,10,0)$。二十七点底图的红邻域依次为
+\begin{center}\small\ttfamily
+3245056, 15229056, 5281920, 26609728, 4997280, 10625104,\\
+37818920, 50332950, 5964416, 10536256, 14977, 36242444,\\
+9307204, 18121762, 18022930, 664069, 8669505, 33607976,\\
+35729432, 16816402, 33579277, 17041955, 67109206, 67179050,\\
+69755016, 68552896, 62914560.
+\end{center}
+后一图从 McKay 数据库 [9] 中 \texttt{r37\_22.g6} 的第十八张图出发构造。底图检验只需对每条边检查两端的邻域不交，再从空集开始枚举独立集。处理点 $v$ 时，保留全部旧集，并对每个与 $N(v)$ 不交的旧集附加 $v$ 得到新集。两张底图的独立数分别为六、七，最大独立集数分别为 $242,602$。拆点后最大独立集数分别为 $304,737$，每一个都含一整对。最大代价分别为 $13,15$。
+\para{十八团的障碍} 这里 $R(3,9)=36$，且三十五点临界图在同构意义下唯一 [10]。这使拆点引理无法给出严格反例。事实上，若 $r=35$，任两不邻点有共同邻点，否则补一条边仍是临界图，与唯一性矛盾。故 $t\le2$。若 $30\le r\le34$，每点度至少 $r-28$，否则非邻点中有独立八集。开邻域互不相交使 $t(r-28)\le r$，逐一代入有 $r+t/3\le36$。若 $r\le29$，由 $\alpha(H[A])\ge t/2$ 可知 $t\le16$，亦不足够。
+
+更一般地，十八团若有严格改进的模板，则第 4 节中的核心最多只有三十四点。若有三十五点，核心红图必为八正则图，由 [10]，这是模 $35$ 上以循环距离 $1,7,11,16$ 连边的图。若另有红标点，任何外点与核心在红图中产生独立九集，其中至少八点可加倍，矛盾。否则，对每个单邻点用它替换锚点后仍得到三十五点临界图。由正则性，单邻点的核心红邻集必与锚点相同。各核心点最多再接 $17-2\cdot8=1$ 个外部红邻点，于是这些锚点互异且开邻域不交，至多两个。由 (5)，$C\le35+2/3$，矛盾。这个结论只排除了最大核心的情形。
+
+\section{上界的两种估计与核心枚举}
+下文称 $|S|+\alpha(L[S])$ 为红独立集 $S$ 的代价。若诱导子集 $U$ 内所有红独立集的代价都不超过 $B$，就说它的限额为 $B$。用 $y(U)$ 表示 (3) 中各点的权之和。限制到任何 $U$ 后，(3) 的等号可以换成小于等于号。
+\para{均分估计} 设 $n=|U|$，$\alpha(L[U])\le h$。将 $n$ 尽量平均地分为 $h$ 个非负整数 $d_1,\ldots,d_h$。则
+\[
+ y(U)\le\tau(n,h):=\sum_i\frac{2d_i}{d_i+1}\le\frac{2nh}{n+h}. \tag{4}
+\]
+事实上，将 (3) 分别乘以 $y_i$ 并在 $U$ 内求和，得 $Q(y|_U)\le y(U)$。固定权，令 $L[U]$ 的补图中边权积之和尽量大。取加权度最大的点 $v$，将其所有非邻点改为与 $v$ 邻域相同、彼此不邻的点。原来这些点涉及的总边权至多为其总点权乘 $v$ 的加权度，故总边权不降。在邻域中递归，便得到至多 $h$ 部的完全多部图，且 $Q$ 不增。第 $i$ 部有 $d_i$ 点、总权 $W_i$ 时，对 $Q$ 的贡献至少为 $(d_i+1)W_i^2/(2d_i)$，空部略去。柯西不等式及 $2d/(d+1)$ 的凹性即给出 (4)。
+\para{单邻点估计} 在 $L[U]$ 中取最大独立集 $A$，等大时选 $y(A)$ 最大者。称之为核心，记 $k=|A|$。外点 $x$ 在 $A$ 中的半权邻点数记为 $\ell_x\ge1$。若 $\ell_x=1$，称 $x$ 为单邻点，唯一的邻点 $i$ 称为其锚点。以 $x$ 替换 $i$ 可知 $y_x\le y_i$，故 $y_x\le2/3$。设锚在 $i$ 的点数为 $h_i$，其总权至多为 $\min(h_i y_i,2-2y_i)$。在 $A$ 上求和得
+\[
+ y(U)\le k+\sum_{x\in U\setminus A}(1-\ell_x/2)y_x
+ \le k+\sum_{i\in A}\frac{h_i}{h_i+2}
+ \le k+\frac13\sum_i h_i . \tag{5}
+\]
+\para{枚举的共同规则} 令 $a=\lfloor B/2\rfloor$。红图 $G[A]$ 无三角形且独立数至多 $a$。从单点起逐点添加，新增点的红邻集必须独立且交到每个旧的独立 $a$ 集。这覆盖全部核心。即使要求末点为最小度点也不漏图，因为可以反向删除最小度点。合并时仅按顶点置换重标号。
+
+记单邻点 $x$ 的核心红邻集为 $X$，它在红图中独立。若 $B=2a$，则 $X$ 交到每个红独立 $a$ 集 $T$。若 $B=2a+1$，则 $X$ 与锚点之并交到每个 $T$，且同漏一个 $T$ 的两个外点被迫红邻。理由是 $T$ 可全部加倍。被迫红邻的两点不能有共同红邻点，被迫的红边也不能构成三角形。
+
+核心点 $i$ 的红度为 $d_i$ 时，至多 $B-2d_i$ 个外点的 $X$ 含 $i$，因为其红邻域独立，核心邻点还能加倍。同理，对任一核心红独立集 $P$，漏掉 $P$ 且含同一个 $i$ 的 $X$ 至多 $B-2|P|$ 个。
+
+\section{八团、九团与十团}
+所用初等界为 $R(3,j)\le6,9,14,20,27,35,44,54,65$，依次对应 $j=3,\dots,11$。首项用六人定理。若九点图无三角形、无独立四集，则各点度至多三，亦至少三，否则六个非邻点中有独立三集。这与度数之和为偶数矛盾。其余各项用通常递推。
+\para{八团上界} 假设 $r+C>28/3$。若 $r=1$，蓝标点满足七团限制，故 $C\le8$，见 [3]，或见附录文件 \texttt{K8-proof.md} 的初等论证。设 $r=0$，令 $n$ 为蓝标点数。红图独立数至多六，故 $n\le26$。若 $k\le6$，由 (4) 得 $n\ge22$。每点至少有十五个红非邻点，从中选红独立五集，加上该点得到红独立六集。因限额为七，该六集在 $L$ 中为团。于是 $L$ 最小度至少五，求和得 $7C\le2n\le52$，矛盾。
+
+仅余 $k=7,8$。由 (5) 分别至少有八个、五个单邻点。对每个核心按固定次序尝试红邻集 $X$ 的多重集，允许重复。检查上文的交集条件、被迫的红边、三角形，以及 $|P|=2$ 时共同红邻点的限制。文件 \texttt{verify.py} 得到下表。
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$k$ & 核心数 & 目标数 $t$ & 到达 $t-1$ 的多重集数 & 到达 $t$ 的数目\\
+\midrule
+7&9&8&46&0\\
+8&3&5&21&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+故 $\capn_8=28/3$。进一步的等号分析见英文稿及 \texttt{matching.py}。这给出了最小支撑的取等模板的唯一性，并未证明任意近极值序列的稳定性。
+\para{十团上界} 假设 $C+r>14$。若 $r=1$ 且 $k\le8$，则 $n\le34$，故 $C\le272/21<13$。若 $r=0$ 且 $k\le9$，则 $n\ge32$。半权度的加权平均满足
+\[
+ \frac{\sum_i d_L(i)y_i}{C}=\frac{2(n-C)}{C}<n/7-2<n-29 .
+\]
+取 $d_L(v)\le n-30$。红邻域大小 $j\le8$，权至多 $\tau(j,9-j)\le9/2$。去掉它和 $v$ 的半权闭邻域后，余集 $U$ 至少有 $21$ 点。因可添回并加倍 $v$，$U$ 的限额为七，故 $|U|\le26$。在 $U$ 内每点至少有十四个红非邻点，重用上段的六集论证，得 $7y(U)\le52$。由 (3)，
+\[
+ C\le(2-y_v)+9/2+52/7\le195/14<14 .
+\]
+余下 $k\ge10-r$，需 $t=3(14-r-k)+1$ 个单邻点。按第 4 节规则枚举。$k=9,\ldots,13$ 时分别有 $290,313,105,12,1$ 个核心，十四点已无核心。程序 \texttt{verify\_K10.cpp} 给出所有目标计数为零。\texttt{second.py} 以另一种顺序复核八团和十团。
+
+模 $13$ 上以差 $\pm1,\pm5$ 连红边，得无三角形、独立数为四的图。全取满权给 $\capn_9\ge13$，添一个红标点给 $\capn_{10}\ge14$。任何模板均可这样添点，故 $\capn_{q+1}\ge\capn_q+1$，从而两处等号都成立。
+
+\section{十一团与十二团的局部界}
+已知 $\capn_{10}=14$，故十一团有一个红标点时总有效阶至多 $15$。同理一旦证得 $\capn_{11}=17$，十二团有一个红标点时至多 $18$。余下只研究蓝标点。分别令
+\[
+ (B,C_0)=(10,17)\quad\text{或}\quad(11,55/3).
+\]
+假设 $C>C_0$。本节给出一个可在删去邻域后使用的局部界，第 7 节借此限制顶点数。
+\para{有限局部界} 限额为 $b$ 的子图 $U$ 若含一个半权独立 $h$ 集 $A$，则 $m=|U|$ 有如下上界。这里不要求 $h$ 最大。
+\begin{center}
+\begin{tabular}{c|rrrr|rr}
+\toprule
+$b$ &9&9&9&9&8&8\\
+$h$ &7&8&9&10&7&8\\
+\midrule
+$m$ 上界 &28&25&23&21&22&19\\
+\bottomrule
+\end{tabular}
+\end{center}
+此外，$b=9$ 时，若 $h=8$ 且至多两个外点不是单邻点，则 $m\le24$。若 $h=9$ 且外点全为单邻点，则 $m\le22$。
+
+以下说明表格及加强项的验证。将每类红邻集 $X$ 的重数作为非负变量，先列第 4 节的核心点红邻域约束。若 $b=8$，所有 $X$ 必须交到所有核心红独立四集。对任一核心红独立集 $P$，$|P|\ge2$，令 $l=b-2|P|$。漏掉 $P$ 的外点数至多 $R(3,l+1)-1$，否则可以在其中选 $l+1$ 个红独立点，再加倍 $P$。当 $l\le3$ 时还使用其中含指定红邻点的外点数至多 $l$。
+
+加强项中再标出单邻点的锚点，执行第 4 节的相交条件。令 $W$ 为 $P$ 外所有与 $P$ 无红边相连的点，包含符合条件的核心点。若 $|P|=4$，则 $|W|\le2$，每个红邻域与它至多交于一点。若 $|P|=3$，在 $W$ 内标记核心点与锚在 $P$ 外的单邻点，标记集为 $Z$。此时 $\alpha(G[W])\le3$，且红独立三集不能含标记点，否则该点可与 $P$ 一起加倍。对任何红邻域与 $W$ 的交集 $V$，有
+\[
+  5|W|+3|Z|\le40,\qquad 2|V|+|V\cap Z|\le6.
+\]
+确实，$|W|\le8$。有标记时，该点在 $W$ 内红度至多三，余下的非邻点成红团，故 $|W|\le6$。若恰为六，每个标记点的三个红邻点均未标记，故标记点彼此红独立，至多两个。第二式则因 $V$ 红独立而成立。
+
+文件 \texttt{duals.json} 对各情形列出约束行的正整数乘数。加总后每个变量系数至少 $10^6$，右端严格小于首个要排除的外点数乘 $10^6$。\texttt{small.py} 在重新生成的核心上逐项验算，共 $1103$ 份基本证书、$10$ 份加强证书，无需调用求解器。
+
+回到 $h=\alpha(L[U])$。将表中结果与 (4)、(5) 合并，可得
+\begin{center}
+\begin{tabular}{c|ccccc|cc}
+\toprule
+$b$&9&9&9&9&9&8&8\\
+$m$ 至少 &26&25&24&23&22&23&20\\
+$y(U)$ 至多 &$56/5$&$35/3$&$12$&$38/3$&$13$&$51/5$&$11$\\
+\bottomrule
+\end{tabular}
+\end{center}
+其中 $(m,h)=(25,8),(23,9)$ 若超界，由 (5) 均分 $h_i$ 得至少 $15,14$ 个单邻点，正好触发加强项。$h\le6$ 时用 $m\le43,34$。其余直接代入，详见 \texttt{upper/proof.md}。
+
+\section{删去两个邻域，再枚举大核心}
+\para{控制总点数} 以下 $n$ 表示蓝标点数。我们证明若 $C>C_0$，就有
+\[
+ B=10\ \Longrightarrow\ n\le30,\qquad
+ B=11\ \Longrightarrow\ n\le32\text{，且 }n=32\text{ 时 }L\text{ 无孤点} . \tag{6}
+\]
+反设结论失败。任取 $v$，记 $j=d_G(v)$，则 $j\le B-1$，$y(N_G(v))\le\tau(j,B-j)$。从全图去掉 $v$、红邻域和半权邻域，余集 $U$ 的限额为 $B-2$，且
+\[
+ m=|U|=n-1-j-d_L(v),\qquad y(U)>C_0-2+y_v-\tau(j,B-j).
+\]
+若半权最小度至多一，选取该度数的 $v$。由 (3)，$y_v\ge2/3$。当 $B=10$ 时，$m\ge29-j$。若 $j\le6$，则 $m\ge23$，$\tau\le5$。若 $j\ge7$，则 $m\ge20$，$\tau\le25/6$。分别与上文的 $51/5,11$ 相悖。
+
+当 $B=11$ 时，$m\ge31-j$，这也包括 $n=32$ 且 $v$ 孤立的情形。此时 $y(U)>17-\tau(j,11-j)$，而下表逐列给出矛盾。末列用十团结论，因为 $Q(y|_U)\le y(U)$ 使 $y(U)$ 至多为该子图的容量。
+\begin{center}
+\begin{tabular}{c|rrrrrr}
+\toprule
+$j$ & $\le5$&6&7&8&9&10\\
+$\tau$ 上界 &5&$16/3$&5&$13/3$&$49/15$&$20/11$\\
+$y(U)$ 上界 &$56/5$&$35/3$&12&$38/3$&13&14\\
+\bottomrule
+\end{tabular}
+\end{center}
+若半权最小度至少二，则 $2(n-C)\ge2C$。两种情形依次有 $35\le n\le53$ 和 $37\le n\le64$。分别置 $a=33,35$。存在 $y_v\ge1/5$ 且 $d_L(v)\le n-a$ 的点，否则
+\[
+ 2(n-C)\ge2C+(n-a-1)(C-n/5).
+\]
+以 $C_0$ 代 $C$ 后，右减左是关于 $n$ 的凹函数，在两个区间各自的两端均为正，矛盾。故 $m\ge a-1-j$。若 $B=10$，则 $m\ge23$ 且 $y(U)>51/5$。若 $B=11$，则 $j\le8$ 时 $m\ge26$ 且 $y(U)>56/5$，$j\ge9$ 时 $m\ge24$ 且 $y(U)>12$。均不可能，证得 (6)。
+\para{大核心} 因 $\tau(30,12)=17$、$\tau(32,13)=55/3$，故 $k$ 分别至少为 $13,14$。生成无三角形、无独立六集的核心，再用第 4 节的多重集搜索，结果如下。表中两行 $t$ 为反例由 (5) 至少需要的单邻点数。所有列出目标的搜索均无解。
+\begin{center}
+\begin{tabular}{c|rrrrrr}
+\toprule
+$k$ &13&14&15&16&17&18\\
+核心数 &275086&263520&64732&2576&7&0\\
+$t$，$B=10$ &13&10&7&4&1&---\\
+$t$，$B=11$ &---&待证&11&8&5&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+这就证明了 $\capn_{11}=17$。十二团尚余 $k=14$。以下先补充搜索细节，再给出这一边界情形的独立论证。
+
+\section{从半权分量中抽出十对点}
+\para{第 7 节的枚举细节} 对每个核心，按大小非降枚举 $X$，允许重复。若所有点尚可容纳的红邻点次数之和小于当前大小乘待选个数，则此支不可能完成。每个红独立五集至少要被 $t$ 个或 $t-2$ 个候选集交到，分别对应 $B=10,11$。这是因为同漏该集的外点必须两两红邻。
+
+再取红独立四集 $P$。若 $B=10$，同漏 $P$ 的两个单邻点只要彼此不红邻，两个锚点都须在 $P$ 内，否则代价至少 $6+5$。若所有同漏四集的交集为空，就迫使两点红邻。一个非空 $X$ 的各个副本因共享红邻点而相互不红邻，只要漏掉某个 $P$，其重数至多二。若 $B=11$，相同理由给重数至多三，且达到三时三个锚点都在每个漏掉的 $P$ 内。
+
+\texttt{verify\_large.cpp} 逐次检查这些条件，所选多重集的任何子族也必须合格。十五点核心序号 $36269$ 改用 $25$ 条整数不等式，逐项检查得到 $30t\le293$，排除 $t=11$。乘数与点集见程序，完整规则见 \texttt{upper/proof\_large.md}。
+\para{配对引理} 现在令 $B=11,\ k=14$。取最小支撑最优模板。对 $L$ 的每个分量，记其点数为 $m$，独立数为 $p$，容量减去 $p$ 为 $g$。我们在分量内取诱导子图，由 $z$ 条独立的边和 $p-z$ 个孤点组成，满足
+\[
+ 6g\le m-p+z,\qquad
+ 6g\le m-p+z-\tfrac12(p-z)\quad\text{若原分量非孤点}. \tag{7}
+\]
+奇圈 $C_{2p+1}$ 中取编号 $0,1,3,5,\ldots,2p-1$ 的点，$z=1,\ g=1/2$ 即可。若为树的线图，暂以 $p,p+h$ 记两侧大小，下面同时验证较小侧的大小即为独立数。将第 2 节的边权除以右侧权度，便得到每个右点向左侧邻点分配一单位、每个左点共收 $1+h/p$ 的分数方案。允许每个左点的接收量在此数的下取整与上取整之间，二部网络流的整数性给出整数方案。
+
+每个左点保留一条分到的边，若有第二条也保留。不同左点所取的边没有公共端点，每个左点至少分到一条边，故匹配数确为 $p$。回到线图可得
+\[
+ m=2p+h-1,\qquad z=\min(p,h),\qquad g=\frac{ph}{2p+h}.
+\]
+若 $h=0$，叶边已耗尽其邻点的全权，正权性迫使树只有一条边。若 $h\ge p$，(7) 的右减左乘 $2p+h$ 为 $(h-p)^2+3p^2-2p-h$，当 $p=1$ 为 $(h-1)(h-2)$，当 $p\ge2$ 亦非负。若 $1\le h<p$，较强一式的右减左乘 $2(2p+h)$ 为
+\[
+ 6h(h-1)+(3h-4)(p-h)+2(p-h)^2\ge0 .
+\]
+令 $z$ 改指所有分量取出的边数之和。因 $6(C-14)>26$，$n\le31$ 时由 (7) 得 $26<17+z$。$n=32$ 时由 (6) 无孤点，得 $26<11+3z/2$。故至少得到十对。多余各对删去一端，余下恰为十对、四个孤点。只需排除该诱导子图上存在合法红图。
+
+\section{十四点核心的横截集检验}
+把每对及每个孤点各看作一组。由于半权图只剩匹配，红独立集 $S$ 的代价恰为 $|S|$ 加上它涉及的组数。下文只用这个必要条件，不再用点权。
+\para{最优横截集} 每组任取一点组成 $A$，先使 $G[A]$ 的边数最多，再使其度数平方和最大。它必属于先前生成的 $263520$ 个十四点核心之一。令 $N_a$、$d_a$ 为核心红邻集、红度。对锚点 $a$ 配对的外点 $x$，记 $X=N_G(x)\cap A$。必有
+\[
+ a\notin X,\qquad X\text{ 红独立},\qquad
+ (X\cup\{a\})\cap T\ne\varnothing
+ \quad\text{对每个核心红独立五集 }T .
+\]
+以 $x$ 替换 $a$ 得 $|X|\le d_a$。若等号成立，比较度数平方和，得到
+\[
+ |X\setminus N_a|+\sum_{u\in X}d_u-\sum_{u\in N_a}d_u\le0 .
+\]
+这是因为增度与减度的点数均为 $|X\setminus N_a|$。特别地，若 $u\in X$ 且 $d_u=5$，则 $a\in N_u$，否则红邻域已涉及六组。一般地，对任一点，当前已知的红邻点有 $w$ 个、涉及 $g$ 组时，必须 $w+g\le11$ 且 $g\le5$。红邻域的每个子集均可使用这一条件。
+\para{两个外点} 设另一外点 $y$ 属于锚点 $b$，核心红邻集为 $Y$。若 $X\cup Y$ 漏掉一个红独立五集，或 $X\cup Y\cup\{a,b\}$ 漏掉一个红独立四集，则 $xy$ 必红，否则相应集合添上 $x,y$ 就有代价至少十二。同时替换 $a,b$，比较红边数，得
+\[
+ |X|+|Y|+\one_{ab\in G}+\one_{xy\in G}
+ \le d_a+d_b+\one_{b\in X}+\one_{a\in Y}. \tag{8}
+\]
+若加入红边 $xy$ 会违反 (8)、产生红三角形或使一个红邻域涉及超过五组，则 $xy$ 一定非红。对被迫红边也要检查上述邻域代价及三角形限制。
+\para{三个外点} 对已经确定彼此均不红邻的三个外点，记它们的核心红邻集之并为 $D$，锚点集为 $P$。任何与 $D$ 不交的核心红独立集 $T$ 必须满足
+\[
+                 6+2|T|-|T\cap P|\le11.
+\]
+程序检查 $|T|=3,4$。这些限制只排除必然不合法的部分选择，毋须决定其余外点边的颜色。
+\para{穷尽性} \texttt{transversal.cpp} 为每个锚点列全候选 $X$。每步选剩余候选最少的组，逐一尝试该组候选，再试跳过该组。按已选的点删去两两冲突或会形成被迫红三角形的候选。若还可选的组数不足以凑满十组，就退回上层。任何合法的十组都沿某条分支保留。
+
+六个区间连续覆盖 $1$ 至 $263520$，末端均没有可行选择。故 $k=14$ 也不可能。合并第 3、6--9 节，得
+\[
+ \boxed{\ \capn_{11}=17,\quad \rho(3,11)=8/17,\qquad
+         \capn_{12}=55/3,\quad \rho(3,12)=26/55.\ }
+\]
+\appendix
+\section{无需输入 Ramsey 数的求值公式}
+式 (2) 中仍要找一张合适的红图。可以把它消去，得到一个仅含有限集合、整数运算和多项式次数的表达式。令
+\[
+ M=\binom q2-1,\qquad D=\operatorname{lcm}(1,2,\ldots,M+1).
+\]
+取第 1 节中的树与奇圈之不交并 $F$，满足正权切边条件，$1\le |E(F)|\le M$。每个同构类取一次即可。也可在至多 $2M$ 个带标号的顶点上枚举，忽略无边分量且允许重复。记 $c(F)$ 为式 (2) 两个分量和之和。每个分母整除 $D$。
+
+固定 $r\in\{0,1\}$，令 $B=q-1-r$。将 $F$ 中任意两条互不相交的边组成的无序对收集成集合 $W$。在顶点集 $E(F)$、边集 $W$ 的图中，记所有三角形的三边集组成的族为 $\mathcal T$。对每个 $S\subseteq E(F)$，若
+\[
+       |S|\le B,\qquad |S|+\nu(F_S)>B,
+\]
+将 $W\cap\binom{S}{2}$ 放入族 $\mathcal B$。即使该交集为空也要保留。对于 $\mathcal I\subseteq\mathcal T$ 和 $\mathcal J\subseteq\mathcal B$，写 $P=\bigcup\mathcal I,\ Z=\bigcup\mathcal J$。定义
+\[
+ N_r(F)=
+ \sum_{\substack{\mathcal I\subseteq\mathcal T,\ \mathcal J\subseteq\mathcal B\\P\cap Z=\varnothing}}
+ (-1)^{|\mathcal I|+|\mathcal J|}2^{|W|-|P|-|Z|},
+ \qquad
+ P_q(z)=\sum_{r,F}N_r(F)\,z^{D(r+c(F))}.
+\]
+则对每个 $q\ge4$，
+\[
+ \boxed{\displaystyle \rho(3,q)=\frac12\left(1-\frac{D}{\deg P_q}\right).} \tag{9}
+\]
+\para{证明} 选择红边相当于选 $W$ 的一个子集。它不能包含 $\mathcal T$ 的任何成员，还须交到 $\mathcal B$ 的每个成员。只检查 $|S|\le B$ 即可，因为更大的集合含一个大小为 $B$ 的子集，且该子集的匹配数至少为一。容斥时指定一批三角形全红，又指定一批应交集合全部非红，恰有 $P$ 必选、$Z$ 必不选。交叠时为零，否则余下的每条边有两种选择。这就证明 $N_r(F)$ 恰为许可红图数。因此各系数非负，最高非零次正好给出式 (2) 的最大值乘 $D$。单条边已给非零项，故次数有定义。\hfill\qedsymbol
+
+这一公式解决了对任意给定阶数的有限求值问题。它仍有很高的组合复杂度，也没有判明哪些 $s$ 满足原猜想的等号。实际核验时，\texttt{formula.py} 直接分支寻找一张红图，找到后即可停止计数。独立的 \texttt{polynomial.py} 在小阶上核对容斥和次数。较高阶数可使用正文的核心方法。
+\para{小阶验算} 例如 $q=4$ 时，$D=60$。省去由度数与匹配数立即排除的零项，并将给出同一线图的三叶星和三角形合并一次，程序算得
+\[
+ P_4(z)=z^{60}+z^{80}+2z^{120}+z^{140}+z^{144}+z^{150}
+       +z^{160}+z^{180}.
+\]
+故 $\rho(3,4)=(1-60/180)/2=1/3$。同法，$q=5$ 时 $D=2520$，次数 $12600$，给出 $2/5$。这里的多项式系数依赖于是否合并等价表示，次数不变。
+
+
+
+\section{一般阶数的量级与常数}
+写 $R_s=R(3,s)$。取 $R_s-1$ 个蓝标点的 Ramsey 图并添一个红标点，再对上界使用 (4) 和 $k\le R_s-1$，可得
+\[
+ R_s\le\capn_{2s}\le 1+\frac{2(R_s-1)(R_{2s-1}-1)}{R_s+R_{2s-1}-2}.
+\]
+下面进一步证明当 $s\to\infty$ 时，
+\[
+ \left(\frac12-o(1)\right)\frac{s^2}{\log s}
+ \le \capn_{2s}\le(1+o(1))\frac{s^2}{\log s}.
+\]
+下界由 [7] 直接得到。上界的困难是半权边会使红独立集不能全部加倍。以下对蓝标点使用 (3)，记 $y(S)=\sum_{i\in S}y_i$。
+
+任取红独立集 $S$，每点置独立的指数时钟，速率分别为 $y_i$。时钟值在 $L[S]$ 的闭邻域中最小的点构成半权独立集。故
+\[
+ \alpha(L[S])\ge\sum_{i\in S}\frac{y_i}{2-y_i}
+ \ge\sum_{i\in S}(2y_i-1).
+\]
+从而 $2y(S)\le2s-1$。特别地，每个红邻域的总权至多 $s$。由经典 Ramsey 上界 [8]，共 $O(s^2/\log s)$ 个点。丢弃 $y_i<1/\log s$ 的点后，损失 $o(s^2/\log s)$，半权最大度至多 $2\log s$。以概率 $y_i$ 独立保留余下各点。Chernoff 界与并集界表明，可使所得图有 $m\ge C-o(s^2/\log s)$ 个点，且红最大度至多 $d=s+s^{2/3}$。
+
+在所取的 $G\cup L$ 中，独立集大小均小于 $s$。以正比于 $\lambda^{|I|}$ 的概率取独立集 $I$，其中 $\lambda=(\log s)^{-2}$。均匀选点 $v$，揭示 $\{v\}\cup N_G(v)$ 外的选择。设事件 $E$ 为 $v$ 尚可选。因各点被选概率至多 $\lambda$，$\Pr(E)\ge1-2\lambda\log s$。令 $j$ 为尚可选的红邻点数。它们之间只有半权边。给定外部选择且 $E$ 成立时，$v$ 被选概率至少为 $\lambda/(1+\lambda)^{j+1}$，被选红邻点期望数至少为 $(1-o(1))\lambda j$。后一估计是因为每个可选邻点至多有 $2\log s+1$ 个未揭示邻点，各以至多 $\lambda$ 的概率被选，若均未被选，则自身被选概率为 $\lambda/(1+\lambda)$。
+
+令 $K=\mathbb E[j\mid E]$，$p=\mathbb E|I|/m$。用 Jensen 不等式并双计数，得
+\[
+ p\ge(1-o(1))\lambda e^{-\lambda K},\qquad dp\ge(1-o(1))\lambda K .
+\]
+按 $\lambda K$ 是否达到 $\log s-4\log\log s$，分别用第二式或第一式，均得 $p\ge(1-o(1))\log s/s$。由 $mp<s$ 即得所需的上界。这里 $\log$ 为自然对数。
+\medskip
+\par\noindent{\sffamily\bfseries\color{ink}参考文献}\par
+{\footnotesize\latin\setlength{\parskip}{1pt}\setlength{\parindent}{0pt}
+[1] J. Kim, Y. Kim and H. Liu. Two conjectures in Ramsey--Turán theory. \href{https://arxiv.org/abs/1803.04721}{arXiv:1803.04721}, §§8.1--8.2.\par
+[2] P. Erdős, A. Hajnal, M. Simonovits, V. T. Sós and E. Szemerédi. Turán--Ramsey theorems and simple asymptotically extremal structures. Combinatorica 13 (1993), 31--56.\par
+[3] X. Hu and Q. Lin. Two Ramsey--Turán numbers involving triangles. \href{https://arxiv.org/abs/2212.07234}{arXiv:2212.07234}.\par
+[4] X. Hu and Q. Lin. A step towards the Ramsey--Turán conjecture for $K_3$ and $K_6$. \href{https://arxiv.org/abs/2409.04042v3}{arXiv:2409.04042v3}.\par
+[5] Y. Lu and ChatGPT. \href{https://luyifan314.github.io/Mathematics-Proofs/web/ramsey-turan-k3-k6.html}{The Ramsey--Turán density of $(K_3,K_6)$ and a counterexample to the Kim--Kim--Liu conjecture}. Mathematics-Proofs, 29 December 2026.\par
+[6] M. Doob and D. Cvetković. On spectral characterizations and embeddings of graphs. \href{https://doi.org/10.1016/0024-3795(79)90028-4}{Linear Algebra Appl. 27 (1979)}.\par}
+{\footnotesize\latin\setlength{\parskip}{1pt}\setlength{\parindent}{0pt}
+[7] Z. Hefty, P. Horn, D. King and F. Pfender. Improving $R(3,k)$ in just two bites. \href{https://arxiv.org/abs/2510.19718}{arXiv:2510.19718}.\par
+[8] S. Harris, Z. Hefty, P. Horn, D. King and F. Pfender. A short proof that $R(3,k)=\Theta(k^2/\log k)$. \href{https://arxiv.org/abs/2609.01782}{arXiv:2609.01782}.\par}
+{\footnotesize\latin\setlength{\parskip}{1pt}\setlength{\parindent}{0pt}
+[9] B. D. McKay. \href{https://users.cecs.anu.edu.au/~bdm/data/ramsey.html}{Combinatorial data, Ramsey graphs}. Data on Ramsey$(3,7)$ graphs of order 22.\par
+[10] J. Goedgebeur and S. P. Radziszowski. New computational upper bounds for Ramsey numbers $R(3,k)$. \href{https://doi.org/10.37236/2824}{Electron. J. Combin. 20 (2013), P30}, Theorem 3.\par}
+
+\end{document}

@@ -1,0 +1,323 @@
+% !TeX program = xelatex
+% Run XeLaTeX twice. Chinese edition uses Noto Serif/Sans CJK SC.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{mathtools,amsthm,unicode-math,booktabs,tikz,enumitem}
+\usepackage[unicode,hidelinks]{hyperref}
+\setmonofont{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\newfontfamily\latin{Latin Modern Roman}
+\definecolor{ink}{gray}{0}
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1}\quad}
+\newcommand{\capn}{\mathcal D}
+\newcommand{\al}{\alpha}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ee}{\mathrm e}
+\providecommand{\sm}{\setminus}
+\setlist[enumerate]{nosep,leftmargin=2.35em,label=(\roman*)}
+\setlength{\parskip}{.2em}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\widowpenalty=6500
+\clubpenalty=6500
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex \@plus -.8ex \@minus -.3ex}{1.15ex \@plus .25ex}{\normalfont\centering\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.8ex \@plus -.4ex}{.65ex}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setmainfont[ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\renewcommand{\baselinestretch}{1.12}
+\setlength{\parindent}{2em}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{remark}[theorem]{注}
+\numberwithin{equation}{section}
+\hypersetup{pdfauthor={Yifan Lu and ChatGPT},pdftitle={三角形与六团的 Ramsey–Turán 密度 · 固定独立比下的精确公式},pdfsubject={Ramsey–Turán theory},pdfkeywords={Ramsey-Turan, triangle, clique, Kim-Kim-Liu, extremal graph theory}}
+\begin{document}
+\begin{center}
+{\large\bfseries 三角形与六团的 Ramsey--Turán 密度\\固定独立比下的精确公式\par}
+\medskip
+{\large {\latin Yifan Lu} 和 {\latin ChatGPT}\par}
+\smallskip
+2026 年 12 月 29 日
+\end{center}
+\begin{quotation}\small\noindent
+\textbf{摘要．} 在独立数至多为 $\delta n$ 的 $n$ 点图中，要求边能染成红蓝两色且既无红三角形也无蓝六团。对每个充分小的固定 $\delta>0$，最大边数除以 $n^2$ 的极限恰为 $5/12+\delta/2+(161/80)\delta^2$。带标记的无三角形构造消去了原有下界中的三阶损失。对一般偶团，我们还证明了固定独立比下极限的存在性，并给出两类下界。
+\end{quotation}
+\providecommand{\rw}{\mathrm{r}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\sm}{\setminus}
+\section{固定独立比下的极限}
+
+设 $s\ge2$，$0<\delta\le1$。在独立数至多为 $\delta n$ 的 $n$ 点简单图中，考虑能将边染成红蓝两色而不出现红三角形和蓝 $K_{2s}$ 的图，记其最大边数为 $M_s(n,\delta)$。以 $n^2$ 归一化，记
+\[
+ \rho_s(\delta)=\lim_{n\to\infty}\frac{M_s(n,\delta)}{n^2}.
+\]
+在这里，先固定 $s$ 和 $\delta$，再让 $n$ 趋于无穷。我们先说明极限的存在性，再研究它对 $\delta$ 的依赖。
+
+\begin{proposition}\label{pr:limit}
+上述极限存在，且当 $0<\delta'<\delta\le1$ 时，
+\[
+ (\delta'/\delta)^2\rho_s(\delta)\le\rho_s(\delta')\le\rho_s(\delta).
+\]
+\end{proposition}
+\begin{proof}
+对每个充分大的 $m$，存在独立数为 $o(m)$ 的 $m$ 点无三角形图。事实上，在边概率为 $m^{-3/4}$ 的随机图中，三角形数的期望为 $O(m^{3/4})$，存在大小为 $\lceil m^{9/10}\rceil$ 的独立集的概率至多为 $2^m\exp(-\Omega(m^{21/20}))$。故可取一张图，将每个三角形中的一个点孤立起来，独立数仍为 $o(m)$。
+
+固定 $\varepsilon>0$。取一张合乎要求的 $n$ 点图，在外面不交地添加一张上述类型的蓝图，阶数取 $\lceil\varepsilon n\rceil$。当 $n$ 足够大时，新图的独立比严格小于 $\delta$。固定这张新图，将每个点换为大小尽量相等的独立集，原有每条边换成相应两部之间同色的完全二部图。由于团在投影下不合并顶点，且取整引起的独立比误差趋于零，便得到所有充分大阶数上的可行图。因此下极限至少为新图的归一化边数。沿原图实现上极限的子列取极限，下极限至少为上极限的 $(1+\varepsilon)^{-2}$ 倍。令 $\varepsilon\downarrow0$ 即得极限存在。比较 $\delta$ 和 $\delta'$ 时，取 $1+\varepsilon>\delta/\delta'$ 再让它降至 $\delta/\delta'$，即得左侧不等式。右侧由单调性成立。
+\end{proof}
+
+\begin{theorem}\label{thm:exact}
+存在 $\delta_0>0$，使得对每个 $0<\delta<\delta_0$ 都有
+\[
+ \rho_3(\delta)=\frac5{12}+\frac\delta2+\frac{161}{80}\delta^2.
+\]
+其中下界在整个区间 $0<\delta\le10/597$ 上成立。
+\end{theorem}
+
+Kim、Kim 与 Liu \cite[\S8.1]{KKL} 猜想上式的二次项系数为 $2$。我们的前作 \cite[定理 A]{Lu} 已得到上述上界，而下界还差 $400\delta^3$。要在固定 $\delta$ 时得到等式，必须消去这项损失。我们保留前作 \cite[第 3 节]{Lu} 的顶点复制方法，将加权 Mycielski 迭代改为在二部图上稀疏加边。这样就能在保持总点权不变的同时，使所有顶点的加权度一致趋于一。
+
+第~\ref{sec:stab}、\ref{sec:upper} 节列出前作 \cite[第 4、5 节]{Lu} 的上界论证，所用的外部结果是 Hu 与 Lin \cite{HL} 的彩色稳定性引理。下述构造适用于所有偶数阶，而稳定性论证用到了 $s=3$ 特有的五圈结构。
+
+\begin{theorem}\label{thm:lower}
+设 $s\ge2$，$a=s-1$。给定无三角形图 $H$，设其有 $r\ge1$ 个顶点、$m$ 条边，且 $\alpha(H)\le a$。取 $0\le b\le1/(a+1)$，记
+\[
+ u=1-(a+1)b,\qquad x=\frac{1-b}{a},\qquad d=rx-u,\qquad
+ T=\frac{1}{(r+1)\delta}.
+\]
+将 $H$ 的顶点划分为 $t$ 个团，允许单点团。若 $T\ge6$ 且 $T-d\ge2\max\{4,t+u+rb\}$，则
+\begin{equation}\label{eq:lower}
+ \rho_s(\delta)\ge\frac r{2(r+1)}+\frac\delta2+
+ \underbrace{\left(\frac d2+mx^2+rbx\right)}_{C(b)}\delta^2.
+\end{equation}
+\end{theorem}
+
+可以取 $r=R(3,s)-1$。例如 $s=2$ 时取 $H=K_2$，$b=0$ 得 $C(0)=3/2$。当 $s=3$ 且 $H=C_5$ 时，
+\[
+ C(b)=2+\frac b4-\frac54 b^2=\frac{161}{80}-\frac54\left(b-\frac1{10}\right)^2.
+\]
+取 $b=1/10$ 得 $u=7/10$，$x=9/20$，$d=31/20$。把五圈划为两条不交边和一个单点，得 $t=3$。于是只需 $T\ge199/20$，这就给出了定理~\ref{thm:exact} 所述的下界区间。
+
+固定 $H$，可写 $C(b)=C(0)+Lb-Qb^2$，其中 $L=(a+1+r/a)/2-2m/a^2$，$Q=r/a-m/a^2$。由于每个邻域都是独立集，$2m\le ra$，故 $Q>0$。当 $\delta$ 充分小时，取区间 $[0,1/(a+1)]$ 中离 $L/(2Q)$ 最近的点就得到此构造中最佳的 $b$。
+
+\section{在指定删边条件下控制加权度}\label{sec:seed}
+
+设顶点权为 $w_v$。记 $w(I)=\sum_{v\in I}w_v$，$d_w(v)=w(N(v))$，$e_w(F)=\sum_{uv\in E(F)}w_uw_v$，把独立集的最大权记为 $\alpha_w(F)$。对独立权暂时允许 $o(1)$ 的误差，最后在放大成 $n$ 点图之前将它吸收。
+
+\begin{lemma}\label{lem:seed}
+设标号图 $P$ 的顶点带有有理权 $c_i\in[0,1]$，可分成 $t$ 个独立类。设 $\mathcal P$ 是一族包含 $P$ 本身的 $P$ 的生成子图，每个 $P'\in\mathcal P$ 均有 $\alpha_c(P')\le1$。对任意满足
+\[
+ R/2\ge\max\{4,t+\textstyle\sum_i c_i\}
+\]
+的有理数 $R$，存在一列总权为 $R$ 的有理点权无三角形图 $F$，具有互不相交的标记独立集 $C_i$，权为 $c_i$。标记集间只允许在 $P$ 的相邻标号间连边。对所有顶点一致地有 $d_w(v)=1+o(1)$。对每个 $P'\in\mathcal P$，删去所有满足 $ij\in E(P)\sm E(P')$ 的 $C_i,C_j$ 间的边后，仍有 $\alpha_w\le1+o(1)$。没有标号时只需 $R\ge6$。
+\end{lemma}
+
+\begin{proof}
+取正整数 $k$，使 $N=kR/2$ 和各 $kc_i$ 都是整数。构造二部图 $J$，两侧均以 $\Z_N$ 编号，左侧 $z$ 与右侧的 $z,z+1,\ldots,z+k-1$ 相邻。称 $J$ 的顶点为类型。左侧给每个标号 $i$ 标记 $kc_i$ 个类型，同一独立类排成连续的一段。由于每个独立类权至多一，每段长至多 $k$。在相邻两段之间至少留 $k$ 个未标记的位置，首尾也如此。由 $R$ 的条件，位置足够。
+
+对每个 $P'$，称两个不同类型允许相连，若它们在 $J$ 中没有公共邻点，且当两者均有标记时，其标号在 $P'$ 中相邻。允许相连的类型对构成一张包含 $J$ 的图 $Q(P')$。断言 $\alpha(Q(P'))\le k$。若某个独立集全由标记类型组成，其所用标号在 $P'$ 中独立，结论由 $\alpha_c(P')\le1$ 得到。否则平移一未标记类型至位置零。由于左右两侧之间的任意一对均允许相连，入选类型必在同侧，且相对于零都能提升到区间 $[-k+1,k-1]$ 中。若所占位置的跨度 $D$ 小于 $k$，则至多有 $k$ 个位置。若 $D\ge k$，由 $N\ge3k$，两端的循环距离至少为 $k$，故必为不同段的标记类型。两端之间至少有 $k$ 个未标记位置，所以入选的标记位置至多有 $D+1-k$ 个。入选的未标记位置在提升后离两端都至多 $k-1$，因为从另一方向绕行的距离至少为 $N-2k+2>k$。故这类位置至多有 $2k-1-D$ 个。两者之和为 $k$，断言得证。
+
+每个类型换成含 $L$ 个点的独立集，称为簇。对 $J$ 的每条边，在对应簇间连满边，称为稠密边。对 $Q(P)\sm J$ 中的每一对簇，以概率 $p=L^{-3/4}$ 独立地加入各条边，称为稀疏边。由公共邻点的限制，三角形不可能含两条稠密边。固定 $J$，含零条和一条稠密边的三角形数的期望分别为 $O(L^3p^3)$ 和 $O(L^3p^2)$。由 Markov 不等式，以趋于一的概率，两种三角形数分别不超过 $L^{4/5}$ 和 $L^{8/5}$。对每个三角形，若有稠密边则删去该边，否则任删一边。
+
+在任一允许稀疏加边的簇对中，各取至少 $L^{9/10}$ 个点，则删边前两集合间有至少 $L^{21/20}/2$ 条边的性质以趋于一的概率同时成立。由二项分布的尾界和并集界，失败概率至多为 $O(4^L)\exp(-\Omega(L^{21/20}))$。因此删边后仍有边相连。稠密簇对也有此性质，因为 $L^{9/5}>L^{8/5}$。于是按 $P'$ 作指定删除后，一个独立集占用至少 $L^{9/10}$ 个点的簇所对应的类型在 $Q(P')$ 中独立，至多 $k$ 个。其余簇共贡献 $O(L^{9/10})$ 个点。每个点赋权 $1/(kL)$，即得 $\alpha_w\le1+O(L^{-1/10})$。
+
+最后，由同样的二项分布尾界，以趋于一的概率，最大稀疏度为 $O(L^{1/4})$。对任一顶点，删去的每条关联稠密边都对应从该点出发的一条稀疏二步走。因此每个点的度均为 $kL+O(L^{1/2})$，故加权度一致趋于一。
+\end{proof}
+
+
+\section{任意偶数阶的下界}
+\begin{proof}[定理~\ref{thm:lower} 的证明]
+先设 $b,\delta$ 均为有理数，置 $R=T-d$。取标号 $U$ 及 $B_i$（$i\in V(H)$），权分别为 $u$ 和 $b$。在标号图 $P$ 中，$U$ 为孤点，$B_i$ 与 $B_j$ 相邻当且仅当 $i\ne j$ 且 $ij\notin E(H)$。将 $H$ 的 $t$ 个团用作标号的独立类，$U$ 可放入任意一类。
+
+对每个 $H$ 的独立集 $S$，规定删去 $P$ 中满足 $i,j\in S$ 的所有 $B_iB_j$ 边。考虑删边后的一个标号独立集。它至多用到 $S$ 中的 $a$ 个指标。若用到其中一个，就不能再用到 $S$ 外的两个指标，否则三者在 $H$ 中构成三角形。若未用到 $S$ 内的指标，所用指标在 $H$ 中构成团。故两种情形都至多用到 $a+1$ 个指标，且 $u+(a+1)b=1$。引理~\ref{lem:seed} 的条件成立，其中 $S=\varnothing$ 对应 $P$ 自身。
+
+\smallskip\noindent\textbf{特殊部的构造}\quad
+将引理所得的图 $F$ 染红，仍以标号表示相应的标记集。按下述步骤构造特殊部 $Y$。
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+\item 将 $U$ 替换成 $r$ 份副本 $U_i$，每个点权除以 $a$，并保留各副本到 $U$ 外原顶点的所有红边。
+\item 保留每个 $B_i$，并添加一份同权副本 $P_i$。每个副本顶点只向其原像在 $F-U$ 中的原邻点连红边。副本之间无红边。
+\item 令 $A_i=U_i\cup P_i$。对每条 $ij\in E(H)$，在 $A_i,A_j$ 间连满蓝边。另对每个 $i$ 在 $A_i,B_i$ 间连满蓝边。
+\end{enumerate}
+没有边被染成两种颜色。红图有到 $F$ 的同态，蓝图去掉孤点后有到 $H$ 的每个顶点各加一片叶所得图的同态，故两色均无三角形。又 $w(A_i)=u/a+b=x$，所以 $w(Y)=R+rx-u=T$。
+
+若 $I$ 是 $Y$ 的独立集，则 $S=\{i:I\cap A_i\ne\varnothing\}$ 在 $H$ 中独立。$U$ 的每个顶点至多有 $a$ 份副本出现在 $I$ 中，$B_i$ 中的点也不会和它的副本同时出现。故将 $I$ 投影回 $F$ 时总权不减。像中若有边，必来自两份副本 $P_i,P_j$，其中 $i,j\in S$。按 $S$ 作指定删除后，像成为独立集，故 $w(I)\le1+o(1)$。
+
+由加权度的一致估计，$Y$ 内红边总权为
+\[
+ \frac R2+\left(\frac ra-1\right)u+rb+o(1)=\frac T2+\frac d2+o(1).
+\]
+每条新红边只有一个端点属于副本，所以加权度求和时无重复计数。蓝边总权为 $mx^2+rbx$。
+
+\smallskip\noindent\textbf{普通部及其连接}\quad
+对每个 $i$，用引理~\ref{lem:seed} 的无标记情形构造一个总权 $T$ 的普通部 $X_i$，内部边全染蓝。不同部之间连满边。普通部 $X_i,X_j$ 间染红当且仅当 $ij\in E(H)$。从 $Y$ 中一点向普通部连边，若该点属于 $A_i$、$B_i$ 或 $Y\sm\bigcup_i(A_i\cup B_i)$，则外部红邻点所在部的指标集依次为 $N_H(i)$、$\{i\}$ 或空集。其余跨部边均染蓝。
+
+各外部红邻指标集均在 $H$ 中独立。$Y$ 内一条红边若两端的外部红邻指标集均非空，则其类型只能是 $B_iB_j$ 或 $P_iB_j$，其中 $i,j$ 不同且在 $H$ 中不邻，故这两个指标集不交。这就排除了红三角形。一个蓝团至多涉及 $a$ 个普通部，且每部至多取两点。若有 $2a+2$ 点，它在 $Y$ 中必须用到蓝边 $A_iB_i$ 或 $A_iA_j$。此时共同的外部蓝邻指标避开 $N_H[i]$，其中至多有 $a-1$ 个指标在 $H$ 中独立，因为还能添入 $i$。故蓝 $K_{2s}$ 也不可能出现。
+
+每个独立集都局限在一部之内，故权至多 $1+o(1)$。全部边权之和为
+\[
+ \binom{r+1}{2}T^2+(r+1)T/2+C(b)+o(1).
+\]
+除以 $((r+1)T)^2$，就得到式 \eqref{eq:lower} 的右端加上 $o(1)$。
+
+对实参数，先用稍小的有理数 $\delta'<\delta$ 逼近 $\delta$，再在允许的区间内用有理数逼近 $b$。由于 $T$ 严格增加，可以保持定理的假设。固定这两个有理参数并取充分大的 $L$，使独立比严格小于 $\delta$。将各顶点放大为大小与权成比例的独立集，取整至总点数 $n$。单色团可单射地投影回原图，独立比和密度只改变 $O_F(1/n)$。依次令 $n\to\infty$、$L\to\infty$，再取参数极限即得结论。
+\end{proof}
+
+\section{六团上界的稳定性归约}\label{sec:stab}
+
+本节起取 $s=3$，给出前作 \cite[第 4、5 节]{Lu} 的上界证明。以下出现的 $X_i,Y,A_i,B_i$ 都是根据假设存在的反例定义的，与下界构造无关。令 $h=\delta n$，
+\[
+ g(k)=\frac5{12}k^2+\frac h2 k+\frac{161}{80}h^2.
+\]
+假设某个合乎条件的 $n$ 点图有多于 $g(n)$ 条边。始终固定 $h$，若当前的 $k$ 点图含有度小于 $5k/6$ 的顶点，就将它删去。因为
+\[
+ g(k)-g(k-1)=5k/6-5/12+h/2,
+\]
+当 $h\ge5/2$ 时，每步使边数超出 $g$ 的量至少增加 $h/3$。因此不会删到空图。设剩下的图 $G$ 有 $N$ 个顶点，则最小度至少为 $5N/6$，$\alpha(G)\le h$，且 $e(G)>g(N)$。若 $N<n/2$，则 $N^2/2>nh/6$，故总有
+\[
+ h/N\le\max\{2\delta,\sqrt{3\delta}\}.
+\]
+
+\subsection*{稳定性引理的应用}
+固定 $\eta=10^{-4}$，使用 Hu 与 Lin \cite[引理 3.1]{HL} 的以下推论，参见前作 \cite[第 4.2 节]{Lu}。将引理中的颜色一、二分别解作红、蓝。先取充分小的引理误差参数，使各项误差不超过 $\eta N/10$，再据上式取充分小的 $\delta$，最后取充分大的 $n$。固定 $\delta$ 时，上式保证 $N$ 随 $n$ 趋于无穷。所得划分包括 $X_i$（$i\in\Z_5$）及 $Y$，具有下列性质。
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+\item 每部大小为 $(1/6\pm\eta)N$。每个顶点在其余每一部中至少有 $(1/6-\eta)N$ 个邻点。后一断言由最小度、引理中的部内度上界和其余四部的大小得出。
+\item 各 $X_i$ 内蓝图的独立数至多为 $\eta N$。
+\item 对每个 $X_i$ 中的点，在 $X_{i\pm2}$ 的每一部中至多有 $\eta N$ 个点未与它红连，在 $X_{i\pm1}$ 及 $Y$ 的每一部中至多有 $\eta N$ 个点未与它蓝连。
+\item 对 $v\in Y$，集合 $S(v)=\{i:d_{\rw}(v,X_i)>\eta N\}$ 不含两个相差二的指标，其中 $d_{\rw}$ 记红度。
+\end{enumerate}
+$X_i$ 内无红边，否则两端在 $X_{i+2}$ 中有公共红邻点。若 $X_i$ 内有蓝三角形，则在 $X_{i+1}$ 中有多于 $\eta N$ 个公共蓝邻点，因而可以从中取一条蓝边，得到蓝五团。再从 $Y$ 中取公共蓝邻点即成蓝六团，矛盾。故 $G[X_i]$ 无三角形，各个邻域大小至多为 $h$，从而
+\begin{equation}\label{eq:ordinary}
+ e(X_i)\le h|X_i|/2.
+\end{equation}
+
+
+\subsection*{第六部中的蓝边}
+对 $v\in Y$，记 $L(v)=\{i:d_{\rw}(v,X_i)\ge N/10\}\subseteq S(v)$。对 $Y$ 内蓝边 $uv$，令
+\[
+ K=L(u)\cup L(v)\cup(S(u)\cap S(v)).
+\]
+若 $j\notin K$，两端在 $X_j$ 中的红度都小于 $N/10$，且至少有一端的红度至多为 $\eta N$。故它们在 $X_j$ 中的公共蓝邻点数至少为
+\[
+ 2(1/6-\eta)N-(1/6+\eta)N-N/10-\eta N=(1/15-4\eta)N>N/20.
+\]
+若 $j,j+1$ 均不在 $K$ 中，先在第一部的公共蓝邻域中选一条蓝边，再从第二部的公共蓝邻域删去至多 $2\eta N$ 个点，保证余点均与该边两端蓝连。再取一条蓝边即成蓝六团。因此 $\Z_5\sm K$ 中无相邻指标，特别地 $|K|\ge3$。
+
+令 $A_i=\{v\in Y:L(v)=\{i,i+1\}\}$，$A=\bigcup_i A_i$，$W=Y\sm A$，并令 $B_i$ 为 $W$ 中在 $A_i$ 内有蓝邻点的顶点集。对 $v\in W$ 有 $|L(v)|\le1$。若 $W$ 内有蓝边 $uv$，由 $|K|\ge3$，交集 $S(u)\cap S(v)$ 必非空，且两个 $L$ 集各贡献交集外的不同指标。于是 $S(u),S(v)$ 是两个不同且交于一点的连续指标对。其并为三个连续指标，余下两个连续指标均在 $K$ 外，矛盾。故 $W$ 内的边均为红边。
+
+对 $u\in A_i$ 有 $S(u)=L(u)$。若 $uv$ 为蓝边且 $v\in W$，要使 $\{i,i+1\}\cup L(v)$ 的补集不含相邻指标，只能有 $L(v)=\{i+3\}$，故各 $B_i$ 互不相交。进一步有
+\begin{equation}\label{eq:independent}
+ A_i\cup A_{i+1}\qquad\text{与}\qquad B_i\cup A_{i+2}\cup A_{i+3}
+ \quad\text{都是独立集。}
+\end{equation}
+事实上，每个并集中所有顶点的 $L$ 集都含有一个公共指标。由 $2N/10>|X_j|$，任意两点都有公共红邻点，因而没有红边。第一个并集中任意两点的 $K$ 都包含在三个连续指标中，因此没有蓝边。第二个并集也没有蓝边，这是由第一个断言、$W$ 内没有蓝边以及各 $B_i$ 互不相交得到的。
+
+\section{第六部的边数估计}\label{sec:upper}
+本节重新使用字母 $a$。令
+\[
+ x_i=|A_i|/h,\quad z_i=|B_i|/h,\quad a=\sum_i x_i,\quad
+ M=\max_i x_i,\quad P=\sum_i x_ix_{i+2},\quad Q=\sum_i x_i z_i.
+\]
+由 \eqref{eq:independent}，
+\begin{equation}\label{eq:constraints}
+ x_i+x_{i+1}\le1,\qquad z_i+x_{i+2}+x_{i+3}\le1.
+\end{equation}
+$A$ 内边数至多为 $Ph^2$，$A$ 与 $W$ 间蓝边数至多为 $Qh^2$。
+
+固定 $i$，令 $C=A_i\cup A_{i+1}$，$Z=B_i\cup B_{i+1}$。集合 $(W\sm Z)\cup C$ 不含蓝边。任一红邻域与此集合的交都是独立集。对 $v\in W$ 求和即得 Hu 与 Lin \cite[断言 3.23]{HL} 的邻域不等式，下面按前作 \cite[引理 5.1]{Lu} 保留自由指标 $i$。
+\[
+ 2e(W)-\sum_{v\in Z}d(v,W)+e_{\rw}(C,W)\le h|W|.
+\]
+每个顶点在 $W$ 中至多有 $h$ 个红邻点，故上式中被减去的和至多为 $h|Z|$，且
+\[
+ 2e_{\rw}(A,W)-e_{\rw}(C,W)=e_{\rw}(A,W)+e_{\rw}(A\sm C,W)
+ \le h(2|A|-|C|).
+\]
+将这些估计相加，并由 \eqref{eq:constraints} 用 $Q\le a-2P$ 及 $z_i+z_{i+1}\le2-a+x_i+x_{i+1}-x_{i+3}$ 代入，得到
+\begin{align*}
+ \frac{e(Y)-h|Y|/2}{h^2}
+ &\le P+Q+\frac{a+z_i+z_{i+1}-x_i-x_{i+1}}2\\
+ &\le 1+a-P-\frac{x_{i+3}}2.
+\end{align*}
+现在选取 $i$ 使得 $x_{i+3}=M$。
+
+函数 $a-P$ 在可行域内对每个坐标单调不减，因为它对 $x_i$ 的偏导数为 $1-x_{i+2}-x_{i+3}\ge0$。若 $M\le1/2$，将所有坐标增至 $M$，得
+\[
+ 1+a-P-M/2\le1+\tfrac92 M-5M^2
+ =\frac{161}{80}-5\left(M-\frac9{20}\right)^2.
+\]
+若 $M>1/2$，循环重排使 $x_0=M$。将 $x_1,x_4$ 增至 $1-M$，再增大 $x_2,x_3$ 至二者之和为一，同时保持各自不超过 $M$。这样所有相邻约束仍成立。此时 $a=3-M$，$P=1+(1-M)^2$，于是原式至多为 $2+M/2-M^2\le2$。
+
+综上，$e(Y)\le h|Y|/2+(161/80)h^2$。由柯西不等式，六部之间至多有 $5N^2/12$ 条边。结合 \eqref{eq:ordinary} 得 $e(G)\le g(N)$，矛盾。定理~\ref{thm:exact} 的上界得证。
+
+\subsection*{数值估计的等号条件}
+上式取等时必有 $M=9/20$。在将各坐标增至 $M$ 的过程中，所有偏导数至少为 $1-2M=1/10$，故一开始所有 $x_i$ 就都等于 $9/20$。又必须有 $Q=a-2P$，而 $x_i>0$，所以 \eqref{eq:constraints} 中第二个不等式处处取等，给出 $z_i=1/10$。这恰好是下界构造中的两个权值。
+
+\section{更高阶的两种下界}
+
+定理~\ref{thm:lower} 在一个特殊部中复制顶点。另一种构造则从任意加权模板出发，完整保留它的常数项。两者的优劣随 $s$ 而变。
+
+\subsection*{十团的一个实例}
+在 $\Z_{13}$ 上取循环距离为 $1,5$ 的图 $H$。集合 $\{\pm1,\pm5\}$ 中任意两数的和模 $13$ 均不属于该集合，故 $H$ 无三角形。若有独立五集，按循环顺序相邻两点的五个间距均至少为二，总和为十三。间距五不允许。余下的两种多重集 $\{4,3,2,2,2\}$ 和 $\{3,3,3,2,2\}$ 都迫使间距二与间距三相邻，仍产生距离五。故 $\alpha(H)\le4$。在十三圈中取六条不交边与一个单点，得 $t=7$。令 $s=5$，$r=13$，$m=26$，$b=1/5$，则 $u=0$，$x=1/5$，$d=13/5$。当 $T\ge109/5$ 时，由定理~\ref{thm:lower} 得
+\[
+ \rho_5(\delta)\ge \frac{13}{28}+\frac{\delta}{2}+\frac{143}{50}\delta^2
+ \qquad(0<\delta\le5/1526).
+\]
+
+\subsection*{从含半权边的模板出发}
+取一个有限完全图，以每个顶点代表一部，质量 $p_i>0$ 的和为一。给各点标红或蓝，给各边染红或蓝。红边构成无三角形图 $G$，且不接红标点。蓝标点之间有一张由半权蓝边组成的图 $L$，其余边权均为一。记蓝标点集为 $V_{\mathrm b}$，假设对 $G$ 中每个独立集 $S$ 均有
+\[
+ |S|+\alpha(L[S\cap V_{\mathrm b}])\le2s-1.
+\]
+记模板密度为 $D=\sum_{i<j}w_{ij}p_ip_j$。
+\begin{proposition}\label{pr:template}
+对所有充分小的 $\delta>0$，
+\[
+ \rho_s(\delta)\ge D+
+ \frac{\delta}{2}\sum_i p_i\max\{1,d_L(i)\}
+ -\frac{|E(L)|}{2}\delta^2.
+\]
+\end{proposition}
+\begin{proof}
+固定 $0<\delta'<\delta<\min_i p_i/6$。在每个半权度为正的部预留 $\lfloor\delta'n\rfloor$ 个点。对这些部中余下的点，采用经典加权约化 \cite[定理 $2''$]{EH} 中基于 \cite{BE} 的下界构造。所用性质为各部内部是独立数 $o(n)$ 的蓝色无三角形图，半权两部之间蓝边密度为 $1/2+o(1)$，且不能从这两部各取两点构成蓝四团。每个预留点不接本部任何点，对别的部则全部相连，颜色依照模板。所有满权部对都连满边。
+
+对半权度为零的部 $i$，取目标总权 $p_i/\delta'$，应用引理~\ref{lem:seed} 的无标记情形，内部边染成该部的标色。由定理~\ref{thm:lower} 证明中的有理逼近与放大方法，部内独立数至多为 $\delta'n+o(n)$，边数为 $p_i\delta'n^2/2+o(n^2)$。若目标总权为无理数，可先固定有理近似值，再取对角序列。
+
+标点和染色条件排除了红三角形。蓝团所涉及各部的指标在 $G$ 中构成独立集 $S$。只有蓝标部可贡献两个点，且若该部半权度为正，这两点均不能是预留点。两个各贡献两点的部不能构成半权部对。因此没有蓝 $K_{2s}$。含预留点或半权度为零部中顶点的独立集，都局限于一部之内。其余独立集的大小按部求和，仅为 $o(n)$，故充分大时独立比满足要求。
+
+每条半权边 $ij$ 贡献的密度增量为
+\[
+ \tfrac12\bigl(p_ip_j-(p_i-\delta')(p_j-\delta')\bigr)+o(1).
+\]
+将这些增量与半权度为零各部的贡献相加，再令 $\delta'\uparrow\delta$ 即得结论。
+\end{proof}
+
+若 $L$ 由 $t$ 条不交边及若干孤点组成，上式即 $D+\delta/2-t\delta^2/2$。利用配套证书中的模板（\texttt{previous/checks/packing.py} 和 \texttt{lower/K16.py}），对充分小的 $\delta$ 得
+\[
+\begin{aligned}
+ \rho_4(\delta)&\ge25/56+\delta/2-2\delta^2,&
+ \rho_6(\delta)&\ge26/55+\delta/2-2\delta^2,\\
+ \rho_7(\delta)&\ge67/140+\delta/2-2\delta^2,&
+ \rho_8(\delta)&\ge83/172+\delta/2-5\delta^2/2.
+\end{aligned}
+\]
+常数项的改善可以抵消二次项的损失。这些固定独立比下界的相应上界仍有待证明。
+
+{\latin
+\begin{thebibliography}{9}
+\bibitem{BE} B. Bollob\'as and P. Erd\H{o}s, \emph{On a Ramsey--Tur\'an type problem}, J. Combin. Theory Ser. B \textbf{21} (1976), 166--168.
+\bibitem{EH} P. Erd\H{o}s, A. Hajnal, M. Simonovits, V. T. S\'os and E. Szemer\'edi, \emph{Tur\'an--Ramsey theorems and simple asymptotically extremal structures}, Combinatorica \textbf{13} (1993), 31--56.
+\bibitem{HL} X. Hu and Q. Lin, \emph{A step towards the Ramsey--Tur\'an conjecture for $K_3$ and $K_6$}, preprint, \href{https://arxiv.org/abs/2409.04042v3}{arXiv:2409.04042v3}.
+\bibitem{KKL} J. Kim, Y. Kim and H. Liu, \emph{Two conjectures in Ramsey--Tur\'an theory}, SIAM J. Discrete Math. \textbf{33} (2019), 564--586. \href{https://doi.org/10.1137/18M1186708}{doi:10.1137/18M1186708}.
+\bibitem{Lu} Y. Lu and ChatGPT, \emph{The Ramsey--Tur\'an density of $(K_3,K_6)$ and a counterexample to the Kim--Kim--Liu conjecture}, \href{https://luyifan314.github.io/Mathematics-Proofs/web/ramsey-turan-k3-k6.html}{Mathematics-Proofs, G05 preprint}, 29 December 2026.
+\end{thebibliography}
+
+}
+\end{document}
